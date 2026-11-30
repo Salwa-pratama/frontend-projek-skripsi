@@ -1,0 +1,1 @@
+konektivitas ke backend menggunakan "Lazy Fetching On-Demand + TanStack Query Caching"

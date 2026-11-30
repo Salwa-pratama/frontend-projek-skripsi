@@ -1,0 +1,866 @@
+{
+  "slug": "fungsi",
+  "docVersion": "3.13",
+  "generatedAt": "2026-11-03T23:37:06+00:00",
+  "groups": [
+    {
+      "source": {
+        "doc": "tutorial/controlflow",
+        "title": "More Control Flow Tools",
+        "label": "The Python Tutorial · Defining Functions",
+        "url": "https://docs.python.org/3.13/tutorial/controlflow.html"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "defining-functions",
+          "html": "Mendefinisikan Fungsi (def)",
+          "text": "Mendefinisikan Fungsi (def)"
+        },
+        {
+          "type": "paragraph",
+          "html": "Kita dapat membuat sebuah fungsi yang mencetak deret Fibonacci hingga batas tertentu:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">fib</span><span class=\"p\">(</span><span class=\"n\">n</span><span class=\"p\">):</span>    <span class=\"c1\"># write Fibonacci series less than n</span>\n<span class=\"w\">    </span><span class=\"sd\">\"\"\"Print a Fibonacci series less than n.\"\"\"</span>\n    <span class=\"n\">a</span><span class=\"p\">,</span> <span class=\"n\">b</span> <span class=\"o\">=</span> <span class=\"mi\">0</span><span class=\"p\">,</span> <span class=\"mi\">1</span>\n    <span class=\"k\">while</span> <span class=\"n\">a</span> <span class=\"o\">&lt;</span> <span class=\"n\">n</span><span class=\"p\">:</span>\n        <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">a</span><span class=\"p\">,</span> <span class=\"n\">end</span><span class=\"o\">=</span><span class=\"s1\">' '</span><span class=\"p\">)</span>\n        <span class=\"n\">a</span><span class=\"p\">,</span> <span class=\"n\">b</span> <span class=\"o\">=</span> <span class=\"n\">b</span><span class=\"p\">,</span> <span class=\"n\">a</span><span class=\"o\">+</span><span class=\"n\">b</span>\n    <span class=\"nb\">print</span><span class=\"p\">()</span>\n\n<span class=\"c1\"># Now call the function we just defined:</span>\n<span class=\"n\">fib</span><span class=\"p\">(</span><span class=\"mi\">2000</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597</span>",
+          "text": "def fib(n):    # write Fibonacci series less than n\n    \"\"\"Print a Fibonacci series less than n.\"\"\"\n    a, b = 0, 1\n    while a < n:\n        print(a, end=' ')\n        a, b = b, a+b\n    print()\n\n# Now call the function we just defined:\nfib(2000)\n# 0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597"
+        },
+        {
+          "type": "paragraph",
+          "html": "Kata kunci <a href=\"https://docs.python.org/3.13/reference/compound_stmts.html#def\" rel=\"noopener noreferrer\" target=\"_blank\"><code>def</code></a> memperkenalkan sebuah pendefinisian fungsi baru. Kata kunci ini harus diikuti oleh nama fungsi dan daftar parameter formal di dalam tanda kurung. Baris pernyataan yang membentuk badan fungsi dimulai pada baris berikutnya, dan harus berindentasi."
+        },
+        {
+          "type": "paragraph",
+          "html": "Pernyataan pertama dari badan fungsi dapat berupa literal string opsional; string ini merupakan string dokumentasi fungsi, atau <a href=\"https://docs.python.org/3.13/glossary.html#term-docstring\" rel=\"noopener noreferrer\" target=\"_blank\">docstring</a>. Docstring digunakan oleh berbagai perkakas otomatis untuk menghasilkan dokumentasi daring interaktif."
+        },
+        {
+          "type": "paragraph",
+          "html": "<em>Eksekusi</em> suatu fungsi memperkenalkan tabel simbol baru yang digunakan untuk variabel-variabel lokal fungsi tersebut. Lebih tepatnya, semua penugasan variabel di dalam fungsi disimpan dalam tabel simbol lokal; sedangkan referensi variabel pertama-tama dicari di tabel simbol lokal, lalu di tabel simbol lokal fungsi penutup, kemudian di tabel simbol global, dan terakhir di tabel nama-nama bawaan (built-in)."
+        },
+        {
+          "type": "paragraph",
+          "html": "Parameter aktual (argumen) pada pemanggilan fungsi diperkenalkan ke dalam tabel simbol lokal dari fungsi yang dipanggil saat fungsi tersebut dieksekusi; dengan demikian, argumen diteruskan menggunakan prinsip <em>call by value</em> (di mana <em>nilai</em> yang diteruskan selalu berupa <em>referensi objek</em>, bukan nilai objek itu sendiri)."
+        },
+        {
+          "type": "paragraph",
+          "html": "Definisi fungsi mengaitkan nama fungsi dengan objek fungsi di dalam tabel simbol saat ini. Interpreter mengenali objek yang ditunjuk oleh nama tersebut sebagai fungsi yang ditentukan pengguna (user-defined function)."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"n\">fib</span>\n<span class=\"c1\"># </span><span class=\"go\">&lt;function fib at 10042ed0&gt;</span>\n<span class=\"n\">f</span> <span class=\"o\">=</span> <span class=\"n\">fib</span>\n<span class=\"n\">f</span><span class=\"p\">(</span><span class=\"mi\">100</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">0 1 1 2 3 5 8 13 21 34 55 89</span>",
+          "text": "fib\n# <function fib at 10042ed0>\nf = fib\nf(100)\n# 0 1 1 2 3 5 8 13 21 34 55 89"
+        },
+        {
+          "type": "paragraph",
+          "html": "Bagi pembelajar dari bahasa lain, Anda mungkin menganggap bahwa <code>fib</code> bukanlah fungsi melainkan sebuah prosedur karena tidak mengembalikan nilai secara eksplisit. Faktanya di Python, bahkan fungsi tanpa pernyataan <code>return</code> tetap mengembalikan nilai khusus bernama <code>None</code> (nama bawaan bawaan Python)."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"n\">fib</span><span class=\"p\">(</span><span class=\"mi\">0</span><span class=\"p\">)</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">fib</span><span class=\"p\">(</span><span class=\"mi\">0</span><span class=\"p\">))</span>\n<span class=\"c1\"># </span><span class=\"go\">None</span>",
+          "text": "fib(0)\nprint(fib(0))\n# None"
+        },
+        {
+          "type": "paragraph",
+          "html": "Sangat mudah menulis fungsi yang mengembalikan list angka deret Fibonacci, alih-alih langsung mencetaknya:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">fib2</span><span class=\"p\">(</span><span class=\"n\">n</span><span class=\"p\">):</span>  <span class=\"c1\"># return Fibonacci series up to n</span>\n<span class=\"w\">    </span><span class=\"sd\">\"\"\"Return a list containing the Fibonacci series up to n.\"\"\"</span>\n    <span class=\"n\">result</span> <span class=\"o\">=</span> <span class=\"p\">[]</span>\n    <span class=\"n\">a</span><span class=\"p\">,</span> <span class=\"n\">b</span> <span class=\"o\">=</span> <span class=\"mi\">0</span><span class=\"p\">,</span> <span class=\"mi\">1</span>\n    <span class=\"k\">while</span> <span class=\"n\">a</span> <span class=\"o\">&lt;</span> <span class=\"n\">n</span><span class=\"p\">:</span>\n        <span class=\"n\">result</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">(</span><span class=\"n\">a</span><span class=\"p\">)</span>    <span class=\"c1\"># see below</span>\n        <span class=\"n\">a</span><span class=\"p\">,</span> <span class=\"n\">b</span> <span class=\"o\">=</span> <span class=\"n\">b</span><span class=\"p\">,</span> <span class=\"n\">a</span><span class=\"o\">+</span><span class=\"n\">b</span>\n    <span class=\"k\">return</span> <span class=\"n\">result</span>\n\n<span class=\"n\">f100</span> <span class=\"o\">=</span> <span class=\"n\">fib2</span><span class=\"p\">(</span><span class=\"mi\">100</span><span class=\"p\">)</span>    <span class=\"c1\"># call it</span>\n<span class=\"n\">f100</span>                <span class=\"c1\"># write the result</span>\n<span class=\"c1\"># </span><span class=\"go\">[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]</span>",
+          "text": "def fib2(n):  # return Fibonacci series up to n\n    \"\"\"Return a list containing the Fibonacci series up to n.\"\"\"\n    result = []\n    a, b = 0, 1\n    while a < n:\n        result.append(a)    # see below\n        a, b = b, a+b\n    return result\n\nf100 = fib2(100)    # call it\nf100                # write the result\n# [0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]"
+        },
+        {
+          "type": "paragraph",
+          "html": "This example, as usual, demonstrates some new Python features:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": null,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "html": "The <code>return</code> statement returns with a value from a function.\n<code>return</code> without an expression argument returns <code>None</code>. Falling off\nthe end of a function also returns <code>None</code>."
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "html": "The statement <code>result.append(a)</code> calls a <em>method</em> of the list object\n<code>result</code>.  A method is a function that ‘belongs’ to an object and is named\n<code>obj.methodname</code>, where <code>obj</code> is some object (this may be an expression),\nand <code>methodname</code> is the name of a method that is defined by the object’s type.\nDifferent types define different methods.  Methods of different types may have\nthe same name without causing ambiguity.  (It is possible to define your own\nobject types and methods, using <em>classes</em>, see <a href=\"https://docs.python.org/3.13/tutorial/classes.html#tut-classes\" rel=\"noopener noreferrer\" target=\"_blank\">Classes</a>)\nThe method <code>append()</code> shown in the example is defined for list objects; it\nadds a new element at the end of the list.  In this example it is equivalent to\n<code>result = result + [a]</code>, but more efficient."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "more-on-defining-functions",
+          "html": "Lebih Lanjut tentang Mendefinisikan Fungsi",
+          "text": "Lebih Lanjut tentang Mendefinisikan Fungsi"
+        },
+        {
+          "type": "paragraph",
+          "html": "Dimungkinkan pula untuk mendefinisikan fungsi yang menerima sejumlah argumen yang fleksibel. Terdapat tiga bentuk umum yang dapat digabungkan: nilai argumen default, argumen kata kunci (keyword arguments), dan daftar argumen arbitrer."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "default-argument-values",
+          "html": "Nilai Argumen Default",
+          "text": "Nilai Argumen Default"
+        },
+        {
+          "type": "paragraph",
+          "html": "Bentuk yang paling bermanfaat adalah menentukan nilai default untuk satu atau beberapa parameter. Ini menciptakan fungsi yang dapat dipanggil dengan argumen yang lebih sedikit daripada yang didefinisikan:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">ask_ok</span><span class=\"p\">(</span><span class=\"n\">prompt</span><span class=\"p\">,</span> <span class=\"n\">retries</span><span class=\"o\">=</span><span class=\"mi\">4</span><span class=\"p\">,</span> <span class=\"n\">reminder</span><span class=\"o\">=</span><span class=\"s1\">'Please try again!'</span><span class=\"p\">):</span>\n    <span class=\"k\">while</span> <span class=\"kc\">True</span><span class=\"p\">:</span>\n        <span class=\"n\">reply</span> <span class=\"o\">=</span> <span class=\"nb\">input</span><span class=\"p\">(</span><span class=\"n\">prompt</span><span class=\"p\">)</span>\n        <span class=\"k\">if</span> <span class=\"n\">reply</span> <span class=\"ow\">in</span> <span class=\"p\">{</span><span class=\"s1\">'y'</span><span class=\"p\">,</span> <span class=\"s1\">'ye'</span><span class=\"p\">,</span> <span class=\"s1\">'yes'</span><span class=\"p\">}:</span>\n            <span class=\"k\">return</span> <span class=\"kc\">True</span>\n        <span class=\"k\">if</span> <span class=\"n\">reply</span> <span class=\"ow\">in</span> <span class=\"p\">{</span><span class=\"s1\">'n'</span><span class=\"p\">,</span> <span class=\"s1\">'no'</span><span class=\"p\">,</span> <span class=\"s1\">'nop'</span><span class=\"p\">,</span> <span class=\"s1\">'nope'</span><span class=\"p\">}:</span>\n            <span class=\"k\">return</span> <span class=\"kc\">False</span>\n        <span class=\"n\">retries</span> <span class=\"o\">=</span> <span class=\"n\">retries</span> <span class=\"o\">-</span> <span class=\"mi\">1</span>\n        <span class=\"k\">if</span> <span class=\"n\">retries</span> <span class=\"o\">&lt;</span> <span class=\"mi\">0</span><span class=\"p\">:</span>\n            <span class=\"k\">raise</span> <span class=\"ne\">ValueError</span><span class=\"p\">(</span><span class=\"s1\">'invalid user response'</span><span class=\"p\">)</span>\n        <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">reminder</span><span class=\"p\">)</span>",
+          "text": "def ask_ok(prompt, retries=4, reminder='Please try again!'):\n    while True:\n        reply = input(prompt)\n        if reply in {'y', 'ye', 'yes'}:\n            return True\n        if reply in {'n', 'no', 'nop', 'nope'}:\n            return False\n        retries = retries - 1\n        if retries < 0:\n            raise ValueError('invalid user response')\n        print(reminder)"
+        },
+        {
+          "type": "paragraph",
+          "html": "Fungsi ini dapat dipanggil dengan beberapa cara:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": null,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "html": "giving only the mandatory argument:\n<code>ask_ok('Do you really want to quit?')</code>"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "html": "giving one of the optional arguments:\n<code>ask_ok('OK to overwrite the file?', 2)</code>"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "html": "or even giving all arguments:\n<code>ask_ok('OK to overwrite the file?', 2, 'Come on, only yes or no!')</code>"
+              }
+            ]
+          ]
+        },
+        {
+          "type": "paragraph",
+          "html": "This example also introduces the <a href=\"https://docs.python.org/3.13/reference/expressions.html#in\" rel=\"noopener noreferrer\" target=\"_blank\"><code>in</code></a> keyword. This tests whether or\nnot a sequence contains a certain value."
+        },
+        {
+          "type": "paragraph",
+          "html": "Nilai-nilai argumen bawaan (default) dievaluasi pada saat pendefinisian fungsi di dalam lingkup (scope) pendefinisian asalnya, bukan saat fungsi tersebut dipanggil."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"n\">i</span> <span class=\"o\">=</span> <span class=\"mi\">5</span>\n\n<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">f</span><span class=\"p\">(</span><span class=\"n\">arg</span><span class=\"o\">=</span><span class=\"n\">i</span><span class=\"p\">):</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">arg</span><span class=\"p\">)</span>\n\n<span class=\"n\">i</span> <span class=\"o\">=</span> <span class=\"mi\">6</span>\n<span class=\"n\">f</span><span class=\"p\">()</span>",
+          "text": "i = 5\n\ndef f(arg=i):\n    print(arg)\n\ni = 6\nf()"
+        },
+        {
+          "type": "paragraph",
+          "html": "will print <code>5</code>."
+        },
+        {
+          "type": "paragraph",
+          "html": "<strong>Peringatan penting:</strong> Nilai default hanya dievaluasi satu kali saat pendefinisian fungsi. Ini memberikan perbedaan signifikan ketika nilai default berupa objek yang dapat diubah (mutable), seperti list, dictionary, atau instans kelas."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">f</span><span class=\"p\">(</span><span class=\"n\">a</span><span class=\"p\">,</span> <span class=\"n\">L</span><span class=\"o\">=</span><span class=\"p\">[]):</span>\n    <span class=\"n\">L</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">(</span><span class=\"n\">a</span><span class=\"p\">)</span>\n    <span class=\"k\">return</span> <span class=\"n\">L</span>\n\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">f</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">))</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">f</span><span class=\"p\">(</span><span class=\"mi\">2</span><span class=\"p\">))</span>\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">f</span><span class=\"p\">(</span><span class=\"mi\">3</span><span class=\"p\">))</span>",
+          "text": "def f(a, L=[]):\n    L.append(a)\n    return L\n\nprint(f(1))\nprint(f(2))\nprint(f(3))"
+        },
+        {
+          "type": "paragraph",
+          "html": "This will print"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">]</span>\n<span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">]</span>\n<span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"mi\">3</span><span class=\"p\">]</span>",
+          "text": "[1]\n[1, 2]\n[1, 2, 3]"
+        },
+        {
+          "type": "paragraph",
+          "html": "Jika Anda tidak ingin nilai default digunakan bersama (shared) di antara pemanggilan fungsi berikutnya, Anda dapat menuliskan fungsi tersebut dengan nilai awal <code>None</code>:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">f</span><span class=\"p\">(</span><span class=\"n\">a</span><span class=\"p\">,</span> <span class=\"n\">L</span><span class=\"o\">=</span><span class=\"kc\">None</span><span class=\"p\">):</span>\n    <span class=\"k\">if</span> <span class=\"n\">L</span> <span class=\"ow\">is</span> <span class=\"kc\">None</span><span class=\"p\">:</span>\n        <span class=\"n\">L</span> <span class=\"o\">=</span> <span class=\"p\">[]</span>\n    <span class=\"n\">L</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">(</span><span class=\"n\">a</span><span class=\"p\">)</span>\n    <span class=\"k\">return</span> <span class=\"n\">L</span>",
+          "text": "def f(a, L=None):\n    if L is None:\n        L = []\n    L.append(a)\n    return L"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "keyword-arguments",
+          "html": "Argumen Kata Kunci (Keyword Arguments)",
+          "text": "Argumen Kata Kunci (Keyword Arguments)"
+        },
+        {
+          "type": "paragraph",
+          "html": "Fungsi juga dapat dipanggil menggunakan <a href=\"https://docs.python.org/3.13/glossary.html#term-keyword-argument\" rel=\"noopener noreferrer\" target=\"_blank\">argumen kata kunci (keyword arguments)</a>\ndalam bentuk <code>kwarg=value</code>. Sebagai contoh, fungsi berikut:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">parrot</span><span class=\"p\">(</span><span class=\"n\">voltage</span><span class=\"p\">,</span> <span class=\"n\">state</span><span class=\"o\">=</span><span class=\"s1\">'a stiff'</span><span class=\"p\">,</span> <span class=\"n\">action</span><span class=\"o\">=</span><span class=\"s1\">'voom'</span><span class=\"p\">,</span> <span class=\"nb\">type</span><span class=\"o\">=</span><span class=\"s1\">'Norwegian Blue'</span><span class=\"p\">):</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"-- This parrot wouldn't\"</span><span class=\"p\">,</span> <span class=\"n\">action</span><span class=\"p\">,</span> <span class=\"n\">end</span><span class=\"o\">=</span><span class=\"s1\">' '</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"if you put\"</span><span class=\"p\">,</span> <span class=\"n\">voltage</span><span class=\"p\">,</span> <span class=\"s2\">\"volts through it.\"</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"-- Lovely plumage, the\"</span><span class=\"p\">,</span> <span class=\"nb\">type</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"-- It's\"</span><span class=\"p\">,</span> <span class=\"n\">state</span><span class=\"p\">,</span> <span class=\"s2\">\"!\"</span><span class=\"p\">)</span>",
+          "text": "def parrot(voltage, state='a stiff', action='voom', type='Norwegian Blue'):\n    print(\"-- This parrot wouldn't\", action, end=' ')\n    print(\"if you put\", voltage, \"volts through it.\")\n    print(\"-- Lovely plumage, the\", type)\n    print(\"-- It's\", state, \"!\")"
+        },
+        {
+          "type": "paragraph",
+          "html": "menerima satu argumen wajib (<code>voltage</code>) dan tiga argumen opsional (<code>state</code>, <code>action</code>, dan <code>type</code>)."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"n\">parrot</span><span class=\"p\">(</span><span class=\"mi\">1000</span><span class=\"p\">)</span>                                          <span class=\"c1\"># 1 positional argument</span>\n<span class=\"n\">parrot</span><span class=\"p\">(</span><span class=\"n\">voltage</span><span class=\"o\">=</span><span class=\"mi\">1000</span><span class=\"p\">)</span>                                  <span class=\"c1\"># 1 keyword argument</span>\n<span class=\"n\">parrot</span><span class=\"p\">(</span><span class=\"n\">voltage</span><span class=\"o\">=</span><span class=\"mi\">1000000</span><span class=\"p\">,</span> <span class=\"n\">action</span><span class=\"o\">=</span><span class=\"s1\">'VOOOOOM'</span><span class=\"p\">)</span>             <span class=\"c1\"># 2 keyword arguments</span>\n<span class=\"n\">parrot</span><span class=\"p\">(</span><span class=\"n\">action</span><span class=\"o\">=</span><span class=\"s1\">'VOOOOOM'</span><span class=\"p\">,</span> <span class=\"n\">voltage</span><span class=\"o\">=</span><span class=\"mi\">1000000</span><span class=\"p\">)</span>             <span class=\"c1\"># 2 keyword arguments</span>\n<span class=\"n\">parrot</span><span class=\"p\">(</span><span class=\"s1\">'a million'</span><span class=\"p\">,</span> <span class=\"s1\">'bereft of life'</span><span class=\"p\">,</span> <span class=\"s1\">'jump'</span><span class=\"p\">)</span>         <span class=\"c1\"># 3 positional arguments</span>\n<span class=\"n\">parrot</span><span class=\"p\">(</span><span class=\"s1\">'a thousand'</span><span class=\"p\">,</span> <span class=\"n\">state</span><span class=\"o\">=</span><span class=\"s1\">'pushing up the daisies'</span><span class=\"p\">)</span>  <span class=\"c1\"># 1 positional, 1 keyword</span>",
+          "text": "parrot(1000)                                          # 1 positional argument\nparrot(voltage=1000)                                  # 1 keyword argument\nparrot(voltage=1000000, action='VOOOOOM')             # 2 keyword arguments\nparrot(action='VOOOOOM', voltage=1000000)             # 2 keyword arguments\nparrot('a million', 'bereft of life', 'jump')         # 3 positional arguments\nparrot('a thousand', state='pushing up the daisies')  # 1 positional, 1 keyword"
+        },
+        {
+          "type": "paragraph",
+          "html": "but all the following calls would be invalid:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"n\">parrot</span><span class=\"p\">()</span>                     <span class=\"c1\"># required argument missing</span>\n<span class=\"n\">parrot</span><span class=\"p\">(</span><span class=\"n\">voltage</span><span class=\"o\">=</span><span class=\"mf\">5.0</span><span class=\"p\">,</span> <span class=\"s1\">'dead'</span><span class=\"p\">)</span>  <span class=\"c1\"># non-keyword argument after a keyword argument</span>\n<span class=\"n\">parrot</span><span class=\"p\">(</span><span class=\"mi\">110</span><span class=\"p\">,</span> <span class=\"n\">voltage</span><span class=\"o\">=</span><span class=\"mi\">220</span><span class=\"p\">)</span>     <span class=\"c1\"># duplicate value for the same argument</span>\n<span class=\"n\">parrot</span><span class=\"p\">(</span><span class=\"n\">actor</span><span class=\"o\">=</span><span class=\"s1\">'John Cleese'</span><span class=\"p\">)</span>  <span class=\"c1\"># unknown keyword argument</span>",
+          "text": "parrot()                     # required argument missing\nparrot(voltage=5.0, 'dead')  # non-keyword argument after a keyword argument\nparrot(110, voltage=220)     # duplicate value for the same argument\nparrot(actor='John Cleese')  # unknown keyword argument"
+        },
+        {
+          "type": "paragraph",
+          "html": "Pada pemanggilan fungsi, argumen kata kunci (keyword arguments) harus selalu diletakkan setelah argumen posisi (positional arguments). Semua argumen kata kunci yang diberikan harus cocok dengan salah satu nama parameter yang diterima oleh fungsi."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">function</span><span class=\"p\">(</span><span class=\"n\">a</span><span class=\"p\">):</span>\n    <span class=\"k\">pass</span>\n\n<span class=\"n\">function</span><span class=\"p\">(</span><span class=\"mi\">0</span><span class=\"p\">,</span> <span class=\"n\">a</span><span class=\"o\">=</span><span class=\"mi\">0</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"gt\">Traceback (most recent call last):</span>\n<span class=\"c1\"># </span>  File <span class=\"nb\">\"&lt;stdin&gt;\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"c1\"># </span><span class=\"gr\">TypeError</span>: <span class=\"n\">function() got multiple values for argument 'a'</span>",
+          "text": "def function(a):\n    pass\n\nfunction(0, a=0)\n# Traceback (most recent call last):\n#   File \"<stdin>\", line 1, in <module>\n# TypeError: function() got multiple values for argument 'a'"
+        },
+        {
+          "type": "paragraph",
+          "html": "Ketika parameter formal terakhir memiliki format <code>**nama</code>, parameter tersebut menerima sebuah dictionary yang berisi semua argumen kata kunci yang tidak ada dalam daftar parameter formal lainnya. Hal ini dapat digabungkan dengan parameter formal <code>*nama</code> yang menerima tuple berisi argumen posisi di luar daftar parameter formal."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">cheeseshop</span><span class=\"p\">(</span><span class=\"n\">kind</span><span class=\"p\">,</span> <span class=\"o\">*</span><span class=\"n\">arguments</span><span class=\"p\">,</span> <span class=\"o\">**</span><span class=\"n\">keywords</span><span class=\"p\">):</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"-- Do you have any\"</span><span class=\"p\">,</span> <span class=\"n\">kind</span><span class=\"p\">,</span> <span class=\"s2\">\"?\"</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"-- I'm sorry, we're all out of\"</span><span class=\"p\">,</span> <span class=\"n\">kind</span><span class=\"p\">)</span>\n    <span class=\"k\">for</span> <span class=\"n\">arg</span> <span class=\"ow\">in</span> <span class=\"n\">arguments</span><span class=\"p\">:</span>\n        <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">arg</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"-\"</span> <span class=\"o\">*</span> <span class=\"mi\">40</span><span class=\"p\">)</span>\n    <span class=\"k\">for</span> <span class=\"n\">kw</span> <span class=\"ow\">in</span> <span class=\"n\">keywords</span><span class=\"p\">:</span>\n        <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">kw</span><span class=\"p\">,</span> <span class=\"s2\">\":\"</span><span class=\"p\">,</span> <span class=\"n\">keywords</span><span class=\"p\">[</span><span class=\"n\">kw</span><span class=\"p\">])</span>",
+          "text": "def cheeseshop(kind, *arguments, **keywords):\n    print(\"-- Do you have any\", kind, \"?\")\n    print(\"-- I'm sorry, we're all out of\", kind)\n    for arg in arguments:\n        print(arg)\n    print(\"-\" * 40)\n    for kw in keywords:\n        print(kw, \":\", keywords[kw])"
+        },
+        {
+          "type": "paragraph",
+          "html": "It could be called like this:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"n\">cheeseshop</span><span class=\"p\">(</span><span class=\"s2\">\"Limburger\"</span><span class=\"p\">,</span> <span class=\"s2\">\"It's very runny, sir.\"</span><span class=\"p\">,</span>\n           <span class=\"s2\">\"It's really very, VERY runny, sir.\"</span><span class=\"p\">,</span>\n           <span class=\"n\">shopkeeper</span><span class=\"o\">=</span><span class=\"s2\">\"Michael Palin\"</span><span class=\"p\">,</span>\n           <span class=\"n\">client</span><span class=\"o\">=</span><span class=\"s2\">\"John Cleese\"</span><span class=\"p\">,</span>\n           <span class=\"n\">sketch</span><span class=\"o\">=</span><span class=\"s2\">\"Cheese Shop Sketch\"</span><span class=\"p\">)</span>",
+          "text": "cheeseshop(\"Limburger\", \"It's very runny, sir.\",\n           \"It's really very, VERY runny, sir.\",\n           shopkeeper=\"Michael Palin\",\n           client=\"John Cleese\",\n           sketch=\"Cheese Shop Sketch\")"
+        },
+        {
+          "type": "paragraph",
+          "html": "and of course it would print:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span>-- Do you have any Limburger ?\n-- I'm sorry, we're all out of Limburger\nIt's very runny, sir.\nIt's really very, VERY runny, sir.\n----------------------------------------\nshopkeeper : Michael Palin\nclient : John Cleese\nsketch : Cheese Shop Sketch",
+          "text": "-- Do you have any Limburger ?\n-- I'm sorry, we're all out of Limburger\nIt's very runny, sir.\nIt's really very, VERY runny, sir.\n----------------------------------------\nshopkeeper : Michael Palin\nclient : John Cleese\nsketch : Cheese Shop Sketch"
+        },
+        {
+          "type": "paragraph",
+          "html": "Perlu diperhatikan bahwa urutan argumen kata kunci yang dicetak dijamin cocok dengan urutan argumen tersebut diberikan pada saat pemanggilan fungsi."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "special-parameters",
+          "html": "Parameter Khusus",
+          "text": "Parameter Khusus"
+        },
+        {
+          "type": "paragraph",
+          "html": "Secara default, argumen dapat diteruskan ke fungsi Python baik berdasarkan posisi maupun secara eksplisit menggunakan kata kunci (keyword). Untuk keterbacaan dan performa, pengembang dapat membatasi bagaimana argumen boleh diteruskan."
+        },
+        {
+          "type": "paragraph",
+          "html": "A function definition may look like:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span>def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):\n      -----------    ----------     ----------\n        |             |                  |\n        |        Positional or keyword   |\n        |                                - Keyword only\n         -- Positional only",
+          "text": "def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):\n      -----------    ----------     ----------\n        |             |                  |\n        |        Positional or keyword   |\n        |                                - Keyword only\n         -- Positional only"
+        },
+        {
+          "type": "paragraph",
+          "html": "di mana tanda <code>/</code> dan <code>*</code> bersifat opsional. Jika digunakan, simbol-simbol ini menunjukkan jenis parameter berdasarkan cara argumen dapat diteruskan ke fungsi: hanya posisi, posisi atau kata kunci, dan hanya kata kunci."
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "positional-or-keyword-arguments",
+          "html": "Argumen Posisi atau Kata Kunci",
+          "text": "Argumen Posisi atau Kata Kunci"
+        },
+        {
+          "type": "paragraph",
+          "html": "Jika tanda <code>/</code> dan <code>*</code> tidak ada dalam definisi fungsi, argumen dapat diteruskan ke fungsi baik berdasarkan posisi maupun berdasarkan kata kunci."
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "positional-only-parameters",
+          "html": "Parameter Hanya-Posisi",
+          "text": "Parameter Hanya-Posisi"
+        },
+        {
+          "type": "paragraph",
+          "html": "Melihat lebih detail, kita dapat menandai parameter tertentu sebagai <em>positional-only</em> (hanya posisi). Jika ditandai sebagai hanya posisi, parameter tersebut tidak dapat diteruskan menggunakan sintaks argumen kata kunci."
+        },
+        {
+          "type": "paragraph",
+          "html": "Parameters following the <code>/</code> may be <em>positional-or-keyword</em> or <em>keyword-only</em>."
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "keyword-only-arguments",
+          "html": "Argumen Hanya-Kata-Kunci",
+          "text": "Argumen Hanya-Kata-Kunci"
+        },
+        {
+          "type": "paragraph",
+          "html": "Untuk menandai parameter sebagai <em>keyword-only</em> (hanya kata kunci), letakkan simbol <code>*</code> di dalam daftar parameter sebelum parameter kata kunci pertama."
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "function-examples",
+          "html": "Contoh Penggunaan Fungsi",
+          "text": "Contoh Penggunaan Fungsi"
+        },
+        {
+          "type": "paragraph",
+          "html": "Consider the following example function definitions paying close attention to the\nmarkers <code>/</code> and <code>*</code>:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">standard_arg</span><span class=\"p\">(</span><span class=\"n\">arg</span><span class=\"p\">):</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">arg</span><span class=\"p\">)</span>\n\n<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">pos_only_arg</span><span class=\"p\">(</span><span class=\"n\">arg</span><span class=\"p\">,</span> <span class=\"o\">/</span><span class=\"p\">):</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">arg</span><span class=\"p\">)</span>\n\n<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">kwd_only_arg</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"p\">,</span> <span class=\"n\">arg</span><span class=\"p\">):</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">arg</span><span class=\"p\">)</span>\n\n<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">combined_example</span><span class=\"p\">(</span><span class=\"n\">pos_only</span><span class=\"p\">,</span> <span class=\"o\">/</span><span class=\"p\">,</span> <span class=\"n\">standard</span><span class=\"p\">,</span> <span class=\"o\">*</span><span class=\"p\">,</span> <span class=\"n\">kwd_only</span><span class=\"p\">):</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">pos_only</span><span class=\"p\">,</span> <span class=\"n\">standard</span><span class=\"p\">,</span> <span class=\"n\">kwd_only</span><span class=\"p\">)</span>",
+          "text": "def standard_arg(arg):\n    print(arg)\n\ndef pos_only_arg(arg, /):\n    print(arg)\n\ndef kwd_only_arg(*, arg):\n    print(arg)\n\ndef combined_example(pos_only, /, standard, *, kwd_only):\n    print(pos_only, standard, kwd_only)"
+        },
+        {
+          "type": "paragraph",
+          "html": "Definisi fungsi pertama, <code>standard_arg</code>, bentuk yang paling umum digunakan, tidak membatasi pemanggilan argumen—argumen dapat diteruskan berdasarkan posisi maupun kata kunci."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"n\">standard_arg</span><span class=\"p\">(</span><span class=\"mi\">2</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">2</span>\n\n<span class=\"n\">standard_arg</span><span class=\"p\">(</span><span class=\"n\">arg</span><span class=\"o\">=</span><span class=\"mi\">2</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">2</span>",
+          "text": "standard_arg(2)\n# 2\n\nstandard_arg(arg=2)\n# 2"
+        },
+        {
+          "type": "paragraph",
+          "html": "Fungsi kedua <code>pos_only_arg</code> dibatasi hanya menggunakan parameter posisi karena terdapat tanda <code>/</code> dalam definisi fungsinya."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"n\">pos_only_arg</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">1</span>\n\n<span class=\"n\">pos_only_arg</span><span class=\"p\">(</span><span class=\"n\">arg</span><span class=\"o\">=</span><span class=\"mi\">1</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"gt\">Traceback (most recent call last):</span>\n<span class=\"c1\"># </span>  File <span class=\"nb\">\"&lt;stdin&gt;\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"c1\"># </span><span class=\"gr\">TypeError</span>: <span class=\"n\">pos_only_arg() got some positional-only arguments passed as keyword arguments: 'arg'</span>",
+          "text": "pos_only_arg(1)\n# 1\n\npos_only_arg(arg=1)\n# Traceback (most recent call last):\n#   File \"<stdin>\", line 1, in <module>\n# TypeError: pos_only_arg() got some positional-only arguments passed as keyword arguments: 'arg'"
+        },
+        {
+          "type": "paragraph",
+          "html": "Fungsi ketiga <code>kwd_only_arg</code> hanya mengizinkan argumen kata kunci sebagaimana ditunjukkan oleh tanda <code>*</code> dalam definisi fungsinya."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"n\">kwd_only_arg</span><span class=\"p\">(</span><span class=\"mi\">3</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"gt\">Traceback (most recent call last):</span>\n<span class=\"c1\"># </span>  File <span class=\"nb\">\"&lt;stdin&gt;\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"c1\"># </span><span class=\"gr\">TypeError</span>: <span class=\"n\">kwd_only_arg() takes 0 positional arguments but 1 was given</span>\n\n<span class=\"n\">kwd_only_arg</span><span class=\"p\">(</span><span class=\"n\">arg</span><span class=\"o\">=</span><span class=\"mi\">3</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">3</span>",
+          "text": "kwd_only_arg(3)\n# Traceback (most recent call last):\n#   File \"<stdin>\", line 1, in <module>\n# TypeError: kwd_only_arg() takes 0 positional arguments but 1 was given\n\nkwd_only_arg(arg=3)\n# 3"
+        },
+        {
+          "type": "paragraph",
+          "html": "And the last uses all three calling conventions in the same function\ndefinition:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"n\">combined_example</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"mi\">3</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"gt\">Traceback (most recent call last):</span>\n<span class=\"c1\"># </span>  File <span class=\"nb\">\"&lt;stdin&gt;\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"c1\"># </span><span class=\"gr\">TypeError</span>: <span class=\"n\">combined_example() takes 2 positional arguments but 3 were given</span>\n\n<span class=\"n\">combined_example</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"n\">kwd_only</span><span class=\"o\">=</span><span class=\"mi\">3</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">1 2 3</span>\n\n<span class=\"n\">combined_example</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"n\">standard</span><span class=\"o\">=</span><span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"n\">kwd_only</span><span class=\"o\">=</span><span class=\"mi\">3</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">1 2 3</span>\n\n<span class=\"n\">combined_example</span><span class=\"p\">(</span><span class=\"n\">pos_only</span><span class=\"o\">=</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"n\">standard</span><span class=\"o\">=</span><span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"n\">kwd_only</span><span class=\"o\">=</span><span class=\"mi\">3</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"gt\">Traceback (most recent call last):</span>\n<span class=\"c1\"># </span>  File <span class=\"nb\">\"&lt;stdin&gt;\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"c1\"># </span><span class=\"gr\">TypeError</span>: <span class=\"n\">combined_example() got some positional-only arguments passed as keyword arguments: 'pos_only'</span>",
+          "text": "combined_example(1, 2, 3)\n# Traceback (most recent call last):\n#   File \"<stdin>\", line 1, in <module>\n# TypeError: combined_example() takes 2 positional arguments but 3 were given\n\ncombined_example(1, 2, kwd_only=3)\n# 1 2 3\n\ncombined_example(1, standard=2, kwd_only=3)\n# 1 2 3\n\ncombined_example(pos_only=1, standard=2, kwd_only=3)\n# Traceback (most recent call last):\n#   File \"<stdin>\", line 1, in <module>\n# TypeError: combined_example() got some positional-only arguments passed as keyword arguments: 'pos_only'"
+        },
+        {
+          "type": "paragraph",
+          "html": "Terakhir, pertimbangkan definisi fungsi berikut yang memiliki potensi tabrakan nama antara argumen posisi dan argumen kata kunci:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">foo</span><span class=\"p\">(</span><span class=\"n\">name</span><span class=\"p\">,</span> <span class=\"o\">**</span><span class=\"n\">kwds</span><span class=\"p\">):</span>\n    <span class=\"k\">return</span> <span class=\"s1\">'name'</span> <span class=\"ow\">in</span> <span class=\"n\">kwds</span>",
+          "text": "def foo(name, **kwds):\n    return 'name' in kwds"
+        },
+        {
+          "type": "paragraph",
+          "html": "Tidak ada pemanggilan yang mungkin mengembalikan nilai <code>True</code> karena kata kunci <code>'name'</code> akan selalu terikat ke parameter pertama."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"n\">foo</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"o\">**</span><span class=\"p\">{</span><span class=\"s1\">'name'</span><span class=\"p\">:</span> <span class=\"mi\">2</span><span class=\"p\">})</span>\n<span class=\"c1\"># </span><span class=\"gt\">Traceback (most recent call last):</span>\n<span class=\"c1\"># </span>  File <span class=\"nb\">\"&lt;stdin&gt;\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"c1\"># </span><span class=\"gr\">TypeError</span>: <span class=\"n\">foo() got multiple values for argument 'name'</span>\n",
+          "text": "foo(1, **{'name': 2})\n# Traceback (most recent call last):\n#   File \"<stdin>\", line 1, in <module>\n# TypeError: foo() got multiple values for argument 'name'\n"
+        },
+        {
+          "type": "paragraph",
+          "html": "Namun dengan menggunakan <code>/</code> (hanya argumen posisi), hal ini menjadi mungkin karena memperbolehkan <code>name</code> sebagai argumen posisi dan <code>**kwds</code> menerima kunci 'name':"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">foo</span><span class=\"p\">(</span><span class=\"n\">name</span><span class=\"p\">,</span> <span class=\"o\">/</span><span class=\"p\">,</span> <span class=\"o\">**</span><span class=\"n\">kwds</span><span class=\"p\">):</span>\n    <span class=\"k\">return</span> <span class=\"s1\">'name'</span> <span class=\"ow\">in</span> <span class=\"n\">kwds</span>\n\n<span class=\"n\">foo</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"o\">**</span><span class=\"p\">{</span><span class=\"s1\">'name'</span><span class=\"p\">:</span> <span class=\"mi\">2</span><span class=\"p\">})</span>\n<span class=\"c1\"># </span><span class=\"go\">True</span>",
+          "text": "def foo(name, /, **kwds):\n    return 'name' in kwds\n\nfoo(1, **{'name': 2})\n# True"
+        },
+        {
+          "type": "paragraph",
+          "html": "Dengan kata lain, nama-nama parameter posisi-saja dapat digunakan di dalam <code>**kwds</code> tanpa menimbulkan ambiguitas."
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "recap",
+          "html": "Recap",
+          "text": "Recap"
+        },
+        {
+          "type": "paragraph",
+          "html": "Kebutuhan kasus penggunaan menentukan parameter mana yang harus digunakan dalam definisi fungsi:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">f</span><span class=\"p\">(</span><span class=\"n\">pos1</span><span class=\"p\">,</span> <span class=\"n\">pos2</span><span class=\"p\">,</span> <span class=\"o\">/</span><span class=\"p\">,</span> <span class=\"n\">pos_or_kwd</span><span class=\"p\">,</span> <span class=\"o\">*</span><span class=\"p\">,</span> <span class=\"n\">kwd1</span><span class=\"p\">,</span> <span class=\"n\">kwd2</span><span class=\"p\">):</span>",
+          "text": "def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):"
+        },
+        {
+          "type": "paragraph",
+          "html": "As guidance:"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "start": null,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "html": "Use positional-only if you want the name of the parameters to not be\navailable to the user. This is useful when parameter names have no real\nmeaning, if you want to enforce the order of the arguments when the function\nis called or if you need to take some positional parameters and arbitrary\nkeywords."
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "html": "Use keyword-only when names have meaning and the function definition is\nmore understandable by being explicit with names or you want to prevent\nusers relying on the position of the argument being passed."
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "html": "For an API, use positional-only to prevent breaking API changes\nif the parameter’s name is modified in the future."
+              }
+            ]
+          ]
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "arbitrary-argument-lists",
+          "html": "Daftar Argumen Arbitrer (*args, **kwargs)",
+          "text": "Daftar Argumen Arbitrer (*args, **kwargs)"
+        },
+        {
+          "type": "paragraph",
+          "html": "Terakhir, opsi yang sangat fleksibel adalah menentukan bahwa suatu fungsi dapat dipanggil dengan jumlah argumen sembarang menggunakan parameter arbitrer <code>*args</code>."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">write_multiple_items</span><span class=\"p\">(</span><span class=\"n\">file</span><span class=\"p\">,</span> <span class=\"n\">separator</span><span class=\"p\">,</span> <span class=\"o\">*</span><span class=\"n\">args</span><span class=\"p\">):</span>\n    <span class=\"n\">file</span><span class=\"o\">.</span><span class=\"n\">write</span><span class=\"p\">(</span><span class=\"n\">separator</span><span class=\"o\">.</span><span class=\"n\">join</span><span class=\"p\">(</span><span class=\"n\">args</span><span class=\"p\">))</span>",
+          "text": "def write_multiple_items(file, separator, *args):\n    file.write(separator.join(args))"
+        },
+        {
+          "type": "paragraph",
+          "html": "Biasanya, argumen <em>variadik</em> ini diletakkan paling akhir dalam daftar parameter formal, karena mereka mengumpulkan semua argumen posisi yang tersisa."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">concat</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"n\">args</span><span class=\"p\">,</span> <span class=\"n\">sep</span><span class=\"o\">=</span><span class=\"s2\">\"/\"</span><span class=\"p\">):</span>\n    <span class=\"k\">return</span> <span class=\"n\">sep</span><span class=\"o\">.</span><span class=\"n\">join</span><span class=\"p\">(</span><span class=\"n\">args</span><span class=\"p\">)</span>\n\n<span class=\"n\">concat</span><span class=\"p\">(</span><span class=\"s2\">\"earth\"</span><span class=\"p\">,</span> <span class=\"s2\">\"mars\"</span><span class=\"p\">,</span> <span class=\"s2\">\"venus\"</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">'earth/mars/venus'</span>\n<span class=\"n\">concat</span><span class=\"p\">(</span><span class=\"s2\">\"earth\"</span><span class=\"p\">,</span> <span class=\"s2\">\"mars\"</span><span class=\"p\">,</span> <span class=\"s2\">\"venus\"</span><span class=\"p\">,</span> <span class=\"n\">sep</span><span class=\"o\">=</span><span class=\"s2\">\".\"</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">'earth.mars.venus'</span>",
+          "text": "def concat(*args, sep=\"/\"):\n    return sep.join(args)\n\nconcat(\"earth\", \"mars\", \"venus\")\n# 'earth/mars/venus'\nconcat(\"earth\", \"mars\", \"venus\", sep=\".\")\n# 'earth.mars.venus'"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "unpacking-argument-lists",
+          "html": "Membongkar Daftar Argumen (Unpacking)",
+          "text": "Membongkar Daftar Argumen (Unpacking)"
+        },
+        {
+          "type": "paragraph",
+          "html": "Situasi sebaliknya terjadi ketika argumen sudah berada di dalam list atau tuple tetapi perlu dibongkar (unpacked) untuk pemanggilan fungsi yang membutuhkan argumen posisi terpisah. Gunakan operator <code>*</code> untuk membongkarnya:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"nb\">list</span><span class=\"p\">(</span><span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"mi\">3</span><span class=\"p\">,</span> <span class=\"mi\">6</span><span class=\"p\">))</span>            <span class=\"c1\"># normal call with separate arguments</span>\n<span class=\"c1\"># </span><span class=\"go\">[3, 4, 5]</span>\n<span class=\"n\">args</span> <span class=\"o\">=</span> <span class=\"p\">[</span><span class=\"mi\">3</span><span class=\"p\">,</span> <span class=\"mi\">6</span><span class=\"p\">]</span>\n<span class=\"nb\">list</span><span class=\"p\">(</span><span class=\"nb\">range</span><span class=\"p\">(</span><span class=\"o\">*</span><span class=\"n\">args</span><span class=\"p\">))</span>            <span class=\"c1\"># call with arguments unpacked from a list</span>\n<span class=\"c1\"># </span><span class=\"go\">[3, 4, 5]</span>",
+          "text": "list(range(3, 6))            # normal call with separate arguments\n# [3, 4, 5]\nargs = [3, 6]\nlist(range(*args))            # call with arguments unpacked from a list\n# [3, 4, 5]"
+        },
+        {
+          "type": "paragraph",
+          "html": "Dengan cara yang sama, dictionary dapat membongkar argumen kata kunci menggunakan operator <code>**</code>:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">parrot</span><span class=\"p\">(</span><span class=\"n\">voltage</span><span class=\"p\">,</span> <span class=\"n\">state</span><span class=\"o\">=</span><span class=\"s1\">'a stiff'</span><span class=\"p\">,</span> <span class=\"n\">action</span><span class=\"o\">=</span><span class=\"s1\">'voom'</span><span class=\"p\">):</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"-- This parrot wouldn't\"</span><span class=\"p\">,</span> <span class=\"n\">action</span><span class=\"p\">,</span> <span class=\"n\">end</span><span class=\"o\">=</span><span class=\"s1\">' '</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"if you put\"</span><span class=\"p\">,</span> <span class=\"n\">voltage</span><span class=\"p\">,</span> <span class=\"s2\">\"volts through it.\"</span><span class=\"p\">,</span> <span class=\"n\">end</span><span class=\"o\">=</span><span class=\"s1\">' '</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"E's\"</span><span class=\"p\">,</span> <span class=\"n\">state</span><span class=\"p\">,</span> <span class=\"s2\">\"!\"</span><span class=\"p\">)</span>\n\n<span class=\"n\">d</span> <span class=\"o\">=</span> <span class=\"p\">{</span><span class=\"s2\">\"voltage\"</span><span class=\"p\">:</span> <span class=\"s2\">\"four million\"</span><span class=\"p\">,</span> <span class=\"s2\">\"state\"</span><span class=\"p\">:</span> <span class=\"s2\">\"bleedin' demised\"</span><span class=\"p\">,</span> <span class=\"s2\">\"action\"</span><span class=\"p\">:</span> <span class=\"s2\">\"VOOM\"</span><span class=\"p\">}</span>\n<span class=\"n\">parrot</span><span class=\"p\">(</span><span class=\"o\">**</span><span class=\"n\">d</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">-- This parrot wouldn't VOOM if you put four million volts through it. E's bleedin' demised !</span>",
+          "text": "def parrot(voltage, state='a stiff', action='voom'):\n    print(\"-- This parrot wouldn't\", action, end=' ')\n    print(\"if you put\", voltage, \"volts through it.\", end=' ')\n    print(\"E's\", state, \"!\")\n\nd = {\"voltage\": \"four million\", \"state\": \"bleedin' demised\", \"action\": \"VOOM\"}\nparrot(**d)\n# -- This parrot wouldn't VOOM if you put four million volts through it. E's bleedin' demised !"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "lambda-expressions",
+          "html": "Ekspresi Lambda",
+          "text": "Ekspresi Lambda"
+        },
+        {
+          "type": "paragraph",
+          "html": "Fungsi anonim berukuran ringkas dapat dibuat dengan kata kunci <a href=\"https://docs.python.org/3.13/reference/expressions.html#lambda\" rel=\"noopener noreferrer\" target=\"_blank\"><code>lambda</code></a>. Fungsi lambda secara sintaksis dibatasi pada satu ekspresi tunggal saja:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">make_incrementor</span><span class=\"p\">(</span><span class=\"n\">n</span><span class=\"p\">):</span>\n    <span class=\"k\">return</span> <span class=\"k\">lambda</span> <span class=\"n\">x</span><span class=\"p\">:</span> <span class=\"n\">x</span> <span class=\"o\">+</span> <span class=\"n\">n</span>\n\n<span class=\"n\">f</span> <span class=\"o\">=</span> <span class=\"n\">make_incrementor</span><span class=\"p\">(</span><span class=\"mi\">42</span><span class=\"p\">)</span>\n<span class=\"n\">f</span><span class=\"p\">(</span><span class=\"mi\">0</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">42</span>\n<span class=\"n\">f</span><span class=\"p\">(</span><span class=\"mi\">1</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">43</span>",
+          "text": "def make_incrementor(n):\n    return lambda x: x + n\n\nf = make_incrementor(42)\nf(0)\n# 42\nf(1)\n# 43"
+        },
+        {
+          "type": "paragraph",
+          "html": "Contoh di atas menggunakan ekspresi lambda untuk mengembalikan fungsi kecil anonim. Penggunaan lainnya adalah meneruskan fungsi kecil sebagai argumen ke fungsi lain (seperti pada <code>sort()</code>)."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"n\">pairs</span> <span class=\"o\">=</span> <span class=\"p\">[(</span><span class=\"mi\">1</span><span class=\"p\">,</span> <span class=\"s1\">'one'</span><span class=\"p\">),</span> <span class=\"p\">(</span><span class=\"mi\">2</span><span class=\"p\">,</span> <span class=\"s1\">'two'</span><span class=\"p\">),</span> <span class=\"p\">(</span><span class=\"mi\">3</span><span class=\"p\">,</span> <span class=\"s1\">'three'</span><span class=\"p\">),</span> <span class=\"p\">(</span><span class=\"mi\">4</span><span class=\"p\">,</span> <span class=\"s1\">'four'</span><span class=\"p\">)]</span>\n<span class=\"n\">pairs</span><span class=\"o\">.</span><span class=\"n\">sort</span><span class=\"p\">(</span><span class=\"n\">key</span><span class=\"o\">=</span><span class=\"k\">lambda</span> <span class=\"n\">pair</span><span class=\"p\">:</span> <span class=\"n\">pair</span><span class=\"p\">[</span><span class=\"mi\">1</span><span class=\"p\">])</span>\n<span class=\"n\">pairs</span>\n<span class=\"c1\"># </span><span class=\"go\">[(4, 'four'), (1, 'one'), (3, 'three'), (2, 'two')]</span>",
+          "text": "pairs = [(1, 'one'), (2, 'two'), (3, 'three'), (4, 'four')]\npairs.sort(key=lambda pair: pair[1])\npairs\n# [(4, 'four'), (1, 'one'), (3, 'three'), (2, 'two')]"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "documentation-strings",
+          "html": "String Dokumentasi (Docstrings)",
+          "text": "String Dokumentasi (Docstrings)"
+        },
+        {
+          "type": "paragraph",
+          "html": "Berikut adalah beberapa konvensi mengenai isi dan pemformatan string dokumentasi (docstring):"
+        },
+        {
+          "type": "paragraph",
+          "html": "Baris pertama dari docstring harus selalu berupa ringkasan singkat dan padat mengenai tujuan fungsi. Jangan menyatakan ulang nama atau tipe objek secara berlebihan."
+        },
+        {
+          "type": "paragraph",
+          "html": "Jika ada baris lanjutan dalam string dokumentasi (docstring), baris kedua harus dikosongkan untuk memisahkan ringkasan visual dari penjelasan detail berikutnya."
+        },
+        {
+          "type": "paragraph",
+          "html": "Pengurai Python tidak memotong indentasi dari string literal multi-baris, sehingga alat pemroses dokumentasi dapat membersihkan indentasi sesuai kebutuhan."
+        },
+        {
+          "type": "paragraph",
+          "html": "Berikut adalah contoh dari docstring multibaris:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">my_function</span><span class=\"p\">():</span>\n<span class=\"w\">    </span><span class=\"sd\">\"\"\"Do nothing, but document it.</span>\n\n<span class=\"sd\">    No, really, it doesn't do anything.</span>\n<span class=\"sd\">    \"\"\"</span>\n    <span class=\"k\">pass</span>\n\n<span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">my_function</span><span class=\"o\">.</span><span class=\"vm\">__doc__</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">Do nothing, but document it.</span>\n\n<span class=\"c1\"># </span><span class=\"go\">No, really, it doesn't do anything.</span>",
+          "text": "def my_function():\n    \"\"\"Do nothing, but document it.\n\n    No, really, it doesn't do anything.\n    \"\"\"\n    pass\n\nprint(my_function.__doc__)\n# Do nothing, but document it.\n\n# No, really, it doesn't do anything."
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "function-annotations",
+          "html": "Anotasi Fungsi (Type Hints)",
+          "text": "Anotasi Fungsi (Type Hints)"
+        },
+        {
+          "type": "paragraph",
+          "html": "<a href=\"https://docs.python.org/3.13/reference/compound_stmts.html#function\" rel=\"noopener noreferrer\" target=\"_blank\">Anotasi fungsi (function annotations)</a> adalah informasi metadata yang sepenuhnya opsional mengenai tipe data yang digunakan oleh fungsi buatan pengguna (lihat <a href=\"https://peps.python.org/pep-3107/\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>PEP 3107</strong></a> dan <a href=\"https://peps.python.org/pep-0484/\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>PEP 484</strong></a> untuk rincian selengkapnya)."
+        },
+        {
+          "type": "paragraph",
+          "html": "<a href=\"https://docs.python.org/3.13/glossary.html#term-function-annotation\" rel=\"noopener noreferrer\" target=\"_blank\">Anotasi fungsi (annotations)</a> disimpan di dalam atribut <code>__annotations__</code> dari fungsi sebagai dictionary dan tidak memiliki efek samping pada bagian fungsi lainnya. Anotasi parameter didefinisikan dengan tanda titik dua setelah nama parameter, diikuti oleh ekspresi nilai evaluasi anotasi. Anotasi nilai kembalian fungsi didefinisikan oleh tanda literal <code>-&gt;</code> yang diikuti oleh ekspresi tipe, di antara daftar parameter dan tanda titik dua akhir dari pernyataan <a href=\"https://docs.python.org/3.13/reference/compound_stmts.html#def\" rel=\"noopener noreferrer\" target=\"_blank\"><code>def</code></a>. Contoh berikut memperlihatkan argumen posisi wajib, argumen opsional berparameter default, serta anotasi nilai kembalian:"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">f</span><span class=\"p\">(</span><span class=\"n\">ham</span><span class=\"p\">:</span> <span class=\"nb\">str</span><span class=\"p\">,</span> <span class=\"n\">eggs</span><span class=\"p\">:</span> <span class=\"nb\">str</span> <span class=\"o\">=</span> <span class=\"s1\">'eggs'</span><span class=\"p\">)</span> <span class=\"o\">-&gt;</span> <span class=\"nb\">str</span><span class=\"p\">:</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Annotations:\"</span><span class=\"p\">,</span> <span class=\"n\">f</span><span class=\"o\">.</span><span class=\"vm\">__annotations__</span><span class=\"p\">)</span>\n    <span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s2\">\"Arguments:\"</span><span class=\"p\">,</span> <span class=\"n\">ham</span><span class=\"p\">,</span> <span class=\"n\">eggs</span><span class=\"p\">)</span>\n    <span class=\"k\">return</span> <span class=\"n\">ham</span> <span class=\"o\">+</span> <span class=\"s1\">' and '</span> <span class=\"o\">+</span> <span class=\"n\">eggs</span>\n\n<span class=\"n\">f</span><span class=\"p\">(</span><span class=\"s1\">'spam'</span><span class=\"p\">)</span>\n<span class=\"c1\"># </span><span class=\"go\">Annotations: {'ham': &lt;class 'str'&gt;, 'return': &lt;class 'str'&gt;, 'eggs': &lt;class 'str'&gt;}</span>\n<span class=\"c1\"># </span><span class=\"go\">Arguments: spam eggs</span>\n<span class=\"c1\"># </span><span class=\"go\">'spam and eggs'</span>",
+          "text": "def f(ham: str, eggs: str = 'eggs') -> str:\n    print(\"Annotations:\", f.__annotations__)\n    print(\"Arguments:\", ham, eggs)\n    return ham + ' and ' + eggs\n\nf('spam')\n# Annotations: {'ham': <class 'str'>, 'return': <class 'str'>, 'eggs': <class 'str'>}\n# Arguments: spam eggs\n# 'spam and eggs'"
+        }
+      ]
+    },
+    {
+      "source": {
+        "doc": "reference/compound_stmts",
+        "title": "Compound statements",
+        "label": "The Python Language Reference · Function definitions",
+        "url": "https://docs.python.org/3.13/reference/compound_stmts.html"
+      },
+      "blocks": [
+        {
+          "type": "heading",
+          "level": 2,
+          "id": "function-definitions",
+          "html": "Definisi Fungsi",
+          "text": "Definisi Fungsi"
+        },
+        {
+          "type": "paragraph",
+          "html": "A function definition defines a user-defined function object (see section\n<a href=\"https://docs.python.org/3.13/reference/datamodel.html#types\" rel=\"noopener noreferrer\" target=\"_blank\">The standard type hierarchy</a>):"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<strong id=\"grammar-token-python-grammar-funcdef\">funcdef</strong>                   ::= [<a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-decorators\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">decorators</span></code></a>] \"def\" <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-funcname\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">funcname</span></code></a> [<a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-type_params\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">type_params</span></code></a>] \"(\" [<a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-parameter_list\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">parameter_list</span></code></a>] \")\"\n                              [\"-&gt;\" <a class=\"reference internal\" href=\"../expressions/#grammar-token-python-grammar-expression\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">expression</span></code></a>] \":\" <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-suite\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">suite</span></code></a>\n<strong id=\"grammar-token-python-grammar-decorators\">decorators</strong>                ::= <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-decorator\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">decorator</span></code></a>+\n<strong id=\"grammar-token-python-grammar-decorator\">decorator</strong>                 ::= \"@\" <a class=\"reference internal\" href=\"../expressions/#grammar-token-python-grammar-assignment_expression\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">assignment_expression</span></code></a> NEWLINE\n<strong id=\"grammar-token-python-grammar-parameter_list\">parameter_list</strong>            ::= <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-defparameter\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">defparameter</span></code></a> (\",\" <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-defparameter\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">defparameter</span></code></a>)* \",\" \"/\" [\",\" [<a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-parameter_list_no_posonly\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">parameter_list_no_posonly</span></code></a>]]\n                              | <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-parameter_list_no_posonly\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">parameter_list_no_posonly</span></code></a>\n<strong id=\"grammar-token-python-grammar-parameter_list_no_posonly\">parameter_list_no_posonly</strong> ::= <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-defparameter\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">defparameter</span></code></a> (\",\" <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-defparameter\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">defparameter</span></code></a>)* [\",\" [<a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-parameter_list_starargs\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">parameter_list_starargs</span></code></a>]]\n                              | <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-parameter_list_starargs\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">parameter_list_starargs</span></code></a>\n<strong id=\"grammar-token-python-grammar-parameter_list_starargs\">parameter_list_starargs</strong>   ::= \"*\" [<a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-star_parameter\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">star_parameter</span></code></a>] (\",\" <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-defparameter\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">defparameter</span></code></a>)* [\",\" [<a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-parameter_star_kwargs\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">parameter_star_kwargs</span></code></a>]]\n                              | \"*\" (\",\" <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-defparameter\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">defparameter</span></code></a>)+ [\",\" [<a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-parameter_star_kwargs\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">parameter_star_kwargs</span></code></a>]]\n                              | <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-parameter_star_kwargs\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">parameter_star_kwargs</span></code></a>\n<strong id=\"grammar-token-python-grammar-parameter_star_kwargs\">parameter_star_kwargs</strong>     ::= \"**\" <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-parameter\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">parameter</span></code></a> [\",\"]\n<strong id=\"grammar-token-python-grammar-parameter\">parameter</strong>                 ::= <code class=\"xref docutils literal notranslate\"><span class=\"pre\">identifier</span></code> [\":\" <a class=\"reference internal\" href=\"../expressions/#grammar-token-python-grammar-expression\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">expression</span></code></a>]\n<strong id=\"grammar-token-python-grammar-star_parameter\">star_parameter</strong>            ::= <code class=\"xref docutils literal notranslate\"><span class=\"pre\">identifier</span></code> [\":\" [\"*\"] <a class=\"reference internal\" href=\"../expressions/#grammar-token-python-grammar-expression\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">expression</span></code></a>]\n<strong id=\"grammar-token-python-grammar-defparameter\">defparameter</strong>              ::= <a class=\"reference internal\" href=\"https://docs.python.org/3.13/reference/compound_stmts.html#grammar-token-python-grammar-parameter\" rel=\"noopener noreferrer\" target=\"_blank\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">parameter</span></code></a> [\"=\" <a class=\"reference internal\" href=\"../expressions/#grammar-token-python-grammar-expression\"><code class=\"xref docutils literal notranslate\"><span class=\"pre\">expression</span></code></a>]\n<strong id=\"grammar-token-python-grammar-funcname\">funcname</strong>                  ::= <code class=\"xref docutils literal notranslate\"><span class=\"pre\">identifier</span></code>",
+          "text": "\nfuncdef                   ::= [decorators] \"def\" funcname [type_params] \"(\" [parameter_list] \")\"\n                              [\"->\" expression] \":\" suite\ndecorators                ::= decorator+\ndecorator                 ::= \"@\" assignment_expression NEWLINE\nparameter_list            ::= defparameter (\",\" defparameter)* \",\" \"/\" [\",\" [parameter_list_no_posonly]]\n                              | parameter_list_no_posonly\nparameter_list_no_posonly ::= defparameter (\",\" defparameter)* [\",\" [parameter_list_starargs]]\n                              | parameter_list_starargs\nparameter_list_starargs   ::= \"*\" [star_parameter] (\",\" defparameter)* [\",\" [parameter_star_kwargs]]\n                              | \"*\" (\",\" defparameter)+ [\",\" [parameter_star_kwargs]]\n                              | parameter_star_kwargs\nparameter_star_kwargs     ::= \"**\" parameter [\",\"]\nparameter                 ::= identifier [\":\" expression]\nstar_parameter            ::= identifier [\":\" [\"*\"] expression]\ndefparameter              ::= parameter [\"=\" expression]\nfuncname                  ::= identifier"
+        },
+        {
+          "type": "paragraph",
+          "html": "Definisi fungsi merupakan pernyataan yang dapat dieksekusi. Eksekusinya mengikat nama fungsi dalam tabel simbol lokal saat ini ke objek fungsi yang membungkus kode tersebut."
+        },
+        {
+          "type": "paragraph",
+          "html": "Definisi fungsi tidak langsung mengeksekusi isi tubuh fungsi; badan fungsi hanya dieksekusi saat fungsi tersebut dipanggil."
+        },
+        {
+          "type": "paragraph",
+          "html": "Definisi fungsi dapat dibungkus oleh satu atau lebih ekspresi <a href=\"https://docs.python.org/3.13/glossary.html#term-decorator\" rel=\"noopener noreferrer\" target=\"_blank\">dekorator</a>. Ekspresi dekorator dievaluasi saat fungsi didefinisikan di dalam lingkup yang bersangkutan."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"nd\">@f1</span><span class=\"p\">(</span><span class=\"n\">arg</span><span class=\"p\">)</span>\n<span class=\"nd\">@f2</span>\n<span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">func</span><span class=\"p\">():</span> <span class=\"k\">pass</span>",
+          "text": "@f1(arg)\n@f2\ndef func(): pass"
+        },
+        {
+          "type": "paragraph",
+          "html": "is roughly equivalent to"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">func</span><span class=\"p\">():</span> <span class=\"k\">pass</span>\n<span class=\"n\">func</span> <span class=\"o\">=</span> <span class=\"n\">f1</span><span class=\"p\">(</span><span class=\"n\">arg</span><span class=\"p\">)(</span><span class=\"n\">f2</span><span class=\"p\">(</span><span class=\"n\">func</span><span class=\"p\">))</span>",
+          "text": "def func(): pass\nfunc = f1(arg)(f2(func))"
+        },
+        {
+          "type": "paragraph",
+          "html": "kecuali bahwa fungsi aslinya tidak terikat secara sementara ke nama <code>func</code>."
+        },
+        {
+          "type": "note",
+          "kind": "versionchanged",
+          "html": "Perubahan pada versi 3.9: Fungsi dapat didekorasi dengan <a href=\"https://docs.python.org/3.13/reference/expressions.html#grammar-token-python-grammar-assignment_expression\" rel=\"noopener noreferrer\" target=\"_blank\"><code>assignment_expression</code></a> yang valid. Sebelumnya, tata bahasa jauh lebih ketat; lihat <a href=\"https://peps.python.org/pep-0614/\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>PEP 614</strong></a> untuk rincian lebih lanjut."
+        },
+        {
+          "type": "paragraph",
+          "html": "Daftar <a href=\"https://docs.python.org/3.13/reference/compound_stmts.html#type-params\" rel=\"noopener noreferrer\" target=\"_blank\">parameter tipe</a> dapat diberikan di dalam tanda kurung siku di antara nama fungsi dan tanda kurung parameter."
+        },
+        {
+          "type": "note",
+          "kind": "versionchanged",
+          "html": "Changed in version 3.12: Type parameter lists are new in Python 3.12."
+        },
+        {
+          "type": "paragraph",
+          "html": "Ketika satu atau lebih <a href=\"https://docs.python.org/3.13/glossary.html#term-parameter\" rel=\"noopener noreferrer\" target=\"_blank\">parameter</a> memiliki format <em>parameter</em> <code>=</code> <em>ekspresi</em>, fungsi tersebut dikatakan memiliki nilai parameter bawaan (default parameter values)."
+        },
+        {
+          "type": "paragraph",
+          "html": "Nilai parameter default dievaluasi dari kiri ke kanan saat definisi fungsi dieksekusi. Ini berarti ekspresi default dievaluasi satu kali saja saat fungsi dibuat."
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "html": "<span></span><span class=\"k\">def</span><span class=\"w\"> </span><span class=\"nf\">whats_on_the_telly</span><span class=\"p\">(</span><span class=\"n\">penguin</span><span class=\"o\">=</span><span class=\"kc\">None</span><span class=\"p\">):</span>\n    <span class=\"k\">if</span> <span class=\"n\">penguin</span> <span class=\"ow\">is</span> <span class=\"kc\">None</span><span class=\"p\">:</span>\n        <span class=\"n\">penguin</span> <span class=\"o\">=</span> <span class=\"p\">[]</span>\n    <span class=\"n\">penguin</span><span class=\"o\">.</span><span class=\"n\">append</span><span class=\"p\">(</span><span class=\"s2\">\"property of the zoo\"</span><span class=\"p\">)</span>\n    <span class=\"k\">return</span> <span class=\"n\">penguin</span>",
+          "text": "def whats_on_the_telly(penguin=None):\n    if penguin is None:\n        penguin = []\n    penguin.append(\"property of the zoo\")\n    return penguin"
+        },
+        {
+          "type": "paragraph",
+          "html": "Semantik pemanggilan fungsi dijelaskan secara lebih detail pada bagian <a href=\"https://docs.python.org/3.13/reference/expressions.html#calls\" rel=\"noopener noreferrer\" target=\"_blank\">Pemanggilan</a>. Pemanggilan fungsi selalu menetapkan nilai ke semua parameter yang ditentukan."
+        },
+        {
+          "type": "note",
+          "kind": "versionchanged",
+          "html": "Perubahan pada versi 3.8: Sintaks parameter fungsi <code>/</code> dapat digunakan untuk menandai parameter posisi-saja (positional-only). Lihat <a href=\"https://peps.python.org/pep-0570/\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>PEP 570</strong></a> untuk rincian."
+        },
+        {
+          "type": "paragraph",
+          "html": "Parameter dapat memiliki <a href=\"https://docs.python.org/3.13/glossary.html#term-function-annotation\" rel=\"noopener noreferrer\" target=\"_blank\">anotasi</a> dalam format “<code>: ekspresi</code>” mengikuti nama parameter sebagai petunjuk tipe data."
+        },
+        {
+          "type": "note",
+          "kind": "versionchanged",
+          "html": "Perubahan pada versi 3.11: Parameter berbentuk “<code>*identifier</code>” dapat memiliki anotasi “<code>: *expression</code>”. Lihat <a href=\"https://peps.python.org/pep-0646/\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>PEP 646</strong></a>."
+        },
+        {
+          "type": "paragraph",
+          "html": "Dimungkinkan juga untuk membuat fungsi anonim (fungsi yang tidak terikat pada nama tertentu) untuk langsung digunakan dalam ekspresi. Pendekatan ini memanfaatkan ekspresi lambda sebagaimana diuraikan pada bagian <a href=\"https://docs.python.org/3.13/reference/expressions.html#lambda\" rel=\"noopener noreferrer\" target=\"_blank\">Lambda</a>. Perlu dicatat bahwa ekspresi lambda hanyalah singkatan untuk definisi fungsi sederhana; fungsi yang didefinisikan dengan pernyataan “<a href=\"https://docs.python.org/3.13/reference/compound_stmts.html#def\" rel=\"noopener noreferrer\" target=\"_blank\"><code>def</code></a>” tetap dapat dioperasikan atau ditugaskan ke nama lain persis seperti fungsi yang didefinisikan oleh ekspresi lambda. Bentuk “<code>def</code>” sesungguhnya jauh lebih kaya karena mendukung eksekusi multi-pernyataan serta anotasi."
+        },
+        {
+          "type": "paragraph",
+          "html": "<strong>Catatan pemrogram:</strong> Fungsi di Python adalah objek kelas utama (first-class objects). Pernyataan “<code>def</code>” yang dieksekusi di dalam definisi fungsi menghasilkan fungsi lokal yang dapat dikembalikan atau diteruskan ke fungsi lain."
+        },
+        {
+          "type": "admonition",
+          "kind": "seealso",
+          "titleHtml": "See also",
+          "blocks": [
+            {
+              "type": "definition",
+              "items": [
+                {
+                  "id": null,
+                  "termHtml": "<a href=\"https://peps.python.org/pep-3107/\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>PEP 3107</strong></a> - Function Annotations",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "html": "The original specification for function annotations."
+                    }
+                  ]
+                },
+                {
+                  "id": null,
+                  "termHtml": "<a href=\"https://peps.python.org/pep-0484/\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>PEP 484</strong></a> - Type Hints",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "html": "Definition of a standard meaning for annotations: type hints."
+                    }
+                  ]
+                },
+                {
+                  "id": null,
+                  "termHtml": "<a href=\"https://peps.python.org/pep-0526/\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>PEP 526</strong></a> - Syntax for Variable Annotations",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "html": "Ability to type hint variable declarations, including class\nvariables and instance variables."
+                    }
+                  ]
+                },
+                {
+                  "id": null,
+                  "termHtml": "<a href=\"https://peps.python.org/pep-0563/\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>PEP 563</strong></a> - Postponed Evaluation of Annotations",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "html": "Support for forward references within annotations by preserving\nannotations in a string form at runtime instead of eager evaluation."
+                    }
+                  ]
+                },
+                {
+                  "id": null,
+                  "termHtml": "<a href=\"https://peps.python.org/pep-0318/\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>PEP 318</strong></a> - Decorators for Functions and Methods",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "html": "Function and method decorators were introduced.\nClass decorators were introduced in <a href=\"https://peps.python.org/pep-3129/\" rel=\"noopener noreferrer\" target=\"_blank\"><strong>PEP 3129</strong></a>."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "blockCount": 132,
+  "wordCount": 4359,
+  "title": "Fungsi dengan def",
+  "order": 4,
+  "api": [
+    {
+      "name": "len",
+      "role": "py:function",
+      "url": "https://docs.python.org/3.13/library/functions/#len",
+      "display": "len",
+      "doc": "library/functions"
+    },
+    {
+      "name": "print",
+      "role": "py:function",
+      "url": "https://docs.python.org/3.13/library/functions/#print",
+      "display": "print",
+      "doc": "library/functions"
+    },
+    {
+      "name": "help",
+      "role": "py:function",
+      "url": "https://docs.python.org/3.13/library/functions/#help",
+      "display": "help",
+      "doc": "library/functions"
+    },
+    {
+      "name": "dir",
+      "role": "py:function",
+      "url": "https://docs.python.org/3.13/library/functions/#dir",
+      "display": "dir",
+      "doc": "library/functions"
+    },
+    {
+      "name": "callable",
+      "role": "py:function",
+      "url": "https://docs.python.org/3.13/library/functions/#callable",
+      "display": "callable",
+      "doc": "library/functions"
+    },
+    {
+      "name": "sorted",
+      "role": "py:function",
+      "url": "https://docs.python.org/3.13/library/functions/#sorted",
+      "display": "sorted",
+      "doc": "library/functions"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "ep-1-def-docstring",
+      "title": "Episode 1: Mendefinisikan Fungsi (def) & Docstring",
+      "concept": "Mendeklarasikan fungsi baru dengan def, parameter formal, dan dokumentasi docstring",
+      "targetSection": "defining-functions"
+    },
+    {
+      "id": "ep-2-argumen-default",
+      "title": "Episode 2: Nilai Argumen Default & Keyword Arguments",
+      "concept": "Argumen opsional bernilai bawaan dan pemanggilan berdasarkan nama parameter",
+      "targetSection": "default-argument-values"
+    },
+    {
+      "id": "ep-3-parameter-return",
+      "title": "Episode 3: Parameter Khusus (*args, **kwargs) & Return",
+      "concept": "Menerima argumen arbitrer dan mengembalikan nilai komputasi dengan return",
+      "targetSection": "special-parameters"
+    }
+  ]
+}

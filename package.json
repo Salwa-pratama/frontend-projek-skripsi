@@ -1,0 +1,41 @@
+{
+  "name": "pyjourney",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Belajar Python 3 dari dokumentasi resmi CPython — dengan arsitektur modular ala FE Magang.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "validate": "npm run format:check && npm run lint && npm run typecheck",
+    "content:build": "bash tools/build-content.sh",
+    "content:build:fast": "bash tools/build-content.sh --skip-sphinx"
+  },
+  "dependencies": {
+    "@t3-oss/env-nextjs": "^0.11.1",
+    "@tanstack/react-query": "^5.90.16",
+    "axios": "^1.13.2",
+    "clsx": "^2.1.1",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "tailwind-merge": "^3.4.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@tailwindcss/turbopack": "4.3.3",
+    "@tanstack/react-query-devtools": "^5.62.8",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "prettier": "^3.4.2",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}

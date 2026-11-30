@@ -1,0 +1,389 @@
+{
+  "pythonVersion": "3.13.7",
+  "docVersion": "3.13",
+  "docUrl": "https://docs.python.org/3.13/",
+  "cpythonRepo": "https://github.com/python/cpython/tree/v3.13.7/Doc",
+  "title": "PyJourney",
+  "description": "Jalur belajar pemrograman Python 3 dari dokumentasi resmi CPython: variabel dan tipe data, percabangan, perulangan, fungsi, hingga list dan dictionary.",
+  "chapters": [
+    {
+      "order": 1,
+      "slug": "variabel-dan-tipe-data",
+      "phase": "Fondasi",
+      "title": "Variabel & Tipe Data",
+      "subtitle": "Menyimpan nilai, mengenali tipe, dan melakukan operasi dasar",
+      "level": "Pemula",
+      "minutes": 25,
+      "description": "Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.",
+      "objectives": [
+        "Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.",
+        "Mengenali tipe data dasar: int, float, str, dan bool.",
+        "Melakukan operasi aritmetika, perbandingan, dan operasi boolean.",
+        "Memahami konsep truth value serta konversi tipe dasar."
+      ],
+      "keyPoints": [
+        "Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.",
+        "Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.",
+        "Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.",
+        "Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy."
+      ],
+      "apiHighlights": [
+        "len",
+        "int",
+        "float",
+        "str",
+        "bool",
+        "type",
+        "isinstance",
+        "abs",
+        "round"
+      ],
+      "sources": [
+        {
+          "doc": "tutorial/introduction",
+          "label": "The Python Tutorial · An Informal Introduction to Python",
+          "sections": [
+            "numbers",
+            "text"
+          ]
+        },
+        {
+          "doc": "library/stdtypes",
+          "label": "The Python Standard Library · Built-in Types",
+          "sections": [
+            "truth-value-testing",
+            "boolean-operations-and-or-not",
+            "comparisons",
+            "numeric-types-int-float-complex",
+            "boolean-type-bool"
+          ],
+          "exclude": [
+            "bitwise-operations-on-integer-types",
+            "additional-methods-on-integer-types",
+            "additional-methods-on-float",
+            "hashing-of-numeric-types"
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "id": "ep-1-bilangan",
+          "title": "Episode 1: Bilangan & Operasi Aritmetika",
+          "concept": "Tipe data int dan float serta operator matematika dasar (+, -, *, /, //, %, **)",
+          "targetSection": "numbers"
+        },
+        {
+          "id": "ep-2-string",
+          "title": "Episode 2: Teks & Manipulasi String",
+          "concept": "Tipe data str, tanda kutip, escaping backslash, pemotongan (slicing), dan fungsi len()",
+          "targetSection": "text"
+        },
+        {
+          "id": "ep-3-boolean",
+          "title": "Episode 3: Nilai Kebenaran & Tipe Boolean",
+          "concept": "Tipe data bool (True/False), truth-value testing, dan operator perbandingan",
+          "targetSection": "truth-value-testing"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "slug": "percabangan",
+      "phase": "Fondasi",
+      "title": "Percabangan if / elif / else",
+      "subtitle": "Membuat program mengambil keputusan",
+      "level": "Pemula",
+      "minutes": 25,
+      "description": "Pelajari cara menjalankan blok kode hanya ketika kondisi terpenuhi, menangani beberapa kemungkinan, menggabungkan perbandingan dengan operator boolean, dan membaca sintaks resminya.",
+      "objectives": [
+        "Menulis percabangan dengan if, elif, dan else.",
+        "Memahami peran indentasi sebagai penanda blok kode.",
+        "Menggabungkan kondisi dengan operator perbandingan dan boolean.",
+        "Membaca ekspresi kondisional (x if kondisi else y) serta urutan evaluasinya.",
+        "Mengenali sintaks formal pernyataan if di Python."
+      ],
+      "keyPoints": [
+        "Kondisi if dievaluasi berdasarkan truth value, bukan hanya True/False literal.",
+        "elif memeriksa kondisi berikutnya hanya jika kondisi sebelumnya gagal.",
+        "Blok kode ditentukan oleh indentasi, bukan kurung kurawal.",
+        "Operator perbandingan bisa dirangkai: 0 < x < 10 sama dengan 0 < x and x < 10.",
+        "Ekspresi x if kondisi else y memilih satu nilai tanpa menulis blok if.",
+        "pass berguna saat sebuah cabang belum ingin diisi implementasinya."
+      ],
+      "apiHighlights": [
+        "bool",
+        "all",
+        "any",
+        "print"
+      ],
+      "sources": [
+        {
+          "doc": "tutorial/controlflow",
+          "label": "The Python Tutorial · More Control Flow Tools",
+          "sections": [
+            "if-statements",
+            "pass-statements"
+          ]
+        },
+        {
+          "doc": "reference/compound_stmts",
+          "label": "The Python Language Reference · Compound statements",
+          "sections": [
+            "the-if-statement"
+          ]
+        },
+        {
+          "doc": "reference/expressions",
+          "label": "The Python Language Reference · Comparisons & boolean operations",
+          "sections": [
+            "comparisons",
+            "boolean-operations",
+            "conditional-expressions"
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "id": "ep-1-if-dasar",
+          "title": "Episode 1: Pernyataan If Dasar & Indentasi",
+          "concept": "Pengambilan keputusan dasar menggunakan if dan aturan indentasi blok kode",
+          "targetSection": "if-statements"
+        },
+        {
+          "id": "ep-2-if-elif-else",
+          "title": "Episode 2: Percabangan Majemuk If-Elif-Else",
+          "concept": "Rantai percabangan banyak kondisi secara berurutan dari atas ke bawah",
+          "targetSection": "the-if-statement"
+        },
+        {
+          "id": "ep-3-kondisional",
+          "title": "Episode 3: Pernyataan Pass & Ekspresi Kondisional",
+          "concept": "Keyword pass sebagai penampung sementara dan ternary operator (x if kondisi else y)",
+          "targetSection": "pass-statements"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "slug": "perulangan",
+      "phase": "Kontrol & Fungsi",
+      "title": "Perulangan for & while",
+      "subtitle": "Mengulang pekerjaan dan mengontrol alur iterasi",
+      "level": "Pemula",
+      "minutes": 30,
+      "description": "Dari while untuk mengulang selama kondisi benar, for untuk menelusuri urutan, range() untuk membangkitkan angka, sampai break, continue, dan else pada loop.",
+      "objectives": [
+        "Membedakan kapan memakai for dan kapan memakai while.",
+        "Menggunakan range() untuk membuat urutan angka.",
+        "Menghentikan atau melewati iterasi dengan break dan continue.",
+        "Memahami else pada loop dan sintaks resmi while/for."
+      ],
+      "keyPoints": [
+        "for menelusuri item dari sebuah iterable; while mengulang selama kondisi truthy.",
+        "range(start, stop, step) tidak memasukkan nilai stop.",
+        "break keluar dari loop terdekat; continue langsung ke iterasi berikutnya.",
+        "else pada loop berjalan jika loop selesai tanpa break."
+      ],
+      "apiHighlights": [
+        "range",
+        "enumerate",
+        "zip",
+        "reversed",
+        "len",
+        "iter",
+        "next"
+      ],
+      "sources": [
+        {
+          "doc": "tutorial/introduction",
+          "label": "The Python Tutorial · First Steps Towards Programming",
+          "sections": [
+            "first-steps-towards-programming"
+          ]
+        },
+        {
+          "doc": "tutorial/controlflow",
+          "label": "The Python Tutorial · More Control Flow Tools",
+          "sections": [
+            "for-statements",
+            "the-range-function",
+            "break-and-continue-statements",
+            "else-clauses-on-loops"
+          ]
+        },
+        {
+          "doc": "reference/compound_stmts",
+          "label": "The Python Language Reference · Compound statements",
+          "sections": [
+            "the-while-statement",
+            "the-for-statement"
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "id": "ep-1-for-range",
+          "title": "Episode 1: Perulangan For & Fungsi Range()",
+          "concept": "Iterasi terurut melalui koleksi data dan deret angka otomatis dengan range()",
+          "targetSection": "for-statements"
+        },
+        {
+          "id": "ep-2-while",
+          "title": "Episode 2: Perulangan While",
+          "concept": "Eksekusi blok berulang selama kondisi logika bernilai True",
+          "targetSection": "the-while-statement"
+        },
+        {
+          "id": "ep-3-break-continue",
+          "title": "Episode 3: Kontrol Alur Break, Continue & Else",
+          "concept": "Menghentikan perulangan (break), melompati iterasi (continue), dan klausa else perulangan",
+          "targetSection": "break-and-continue"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "slug": "fungsi",
+      "phase": "Kontrol & Fungsi",
+      "title": "Fungsi dengan def",
+      "subtitle": "Membungkus logika agar bisa dipakai ulang",
+      "level": "Menengah",
+      "minutes": 35,
+      "description": "Belajar mendefinisikan fungsi, memberi parameter, mengembalikan nilai, memakai argumen default dan keyword, serta menulis docstring yang baik.",
+      "objectives": [
+        "Mendefinisikan dan memanggil fungsi dengan def.",
+        "Menggunakan parameter posisional, keyword, default, dan variadic.",
+        "Memahami return, scope lokal, dan docstring.",
+        "Membaca sintaks formal function definitions di language reference."
+      ],
+      "keyPoints": [
+        "Fungsi tanpa return mengembalikan None.",
+        "Argumen default dievaluasi sekali saat fungsi didefinisikan, bukan setiap pemanggilan.",
+        "Keyword argument membuat pemanggilan lebih terbaca; *args dan **kwargs menampung argumen tak terbatas.",
+        "Docstring adalah string pertama di dalam fungsi dan bisa diakses lewat __doc__."
+      ],
+      "apiHighlights": [
+        "len",
+        "print",
+        "help",
+        "dir",
+        "callable",
+        "sorted"
+      ],
+      "sources": [
+        {
+          "doc": "tutorial/controlflow",
+          "label": "The Python Tutorial · Defining Functions",
+          "sections": [
+            "defining-functions",
+            "more-on-defining-functions"
+          ]
+        },
+        {
+          "doc": "reference/compound_stmts",
+          "label": "The Python Language Reference · Function definitions",
+          "sections": [
+            "function-definitions"
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "id": "ep-1-def-docstring",
+          "title": "Episode 1: Mendefinisikan Fungsi (def) & Docstring",
+          "concept": "Mendeklarasikan fungsi baru dengan def, parameter formal, dan dokumentasi docstring",
+          "targetSection": "defining-functions"
+        },
+        {
+          "id": "ep-2-argumen-default",
+          "title": "Episode 2: Nilai Argumen Default & Keyword Arguments",
+          "concept": "Argumen opsional bernilai bawaan dan pemanggilan berdasarkan nama parameter",
+          "targetSection": "default-argument-values"
+        },
+        {
+          "id": "ep-3-parameter-return",
+          "title": "Episode 3: Parameter Khusus (*args, **kwargs) & Return",
+          "concept": "Menerima argumen arbitrer dan mengembalikan nilai komputasi dengan return",
+          "targetSection": "special-parameters"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "slug": "list-dan-dictionary",
+      "phase": "Data & OOP",
+      "title": "List & Dictionary",
+      "subtitle": "Menyimpan banyak data dan mengaksesnya dengan cepat",
+      "level": "Menengah",
+      "minutes": 35,
+      "description": "Kuasai dua struktur data paling sering dipakai: list yang berurutan dan dictionary yang berbasis key-value, lengkap dengan operasi dan teknik iterasi.",
+      "objectives": [
+        "Membuat, mengubah, dan mengiris list.",
+        "Memakai method list seperti append, extend, pop, dan sort.",
+        "Menyimpan dan mengambil nilai dari dictionary berdasarkan key.",
+        "Menelusuri list dan dictionary dengan pola yang idiomatis."
+      ],
+      "keyPoints": [
+        "List bersifat mutable dan berurutan; indeks dimulai dari 0.",
+        "Dictionary menyimpan pasangan key-value dan diakses dengan data[key].",
+        "Method seperti append() mengubah list di tempat, sedangkan sorted() menghasilkan list baru.",
+        "Gunakan items() untuk menelusuri key dan value sekaligus."
+      ],
+      "apiHighlights": [
+        "list",
+        "dict",
+        "list.sort",
+        "dict.get",
+        "dict.items",
+        "dict.keys",
+        "dict.values",
+        "dict.update",
+        "sorted",
+        "enumerate",
+        "zip"
+      ],
+      "sources": [
+        {
+          "doc": "tutorial/datastructures",
+          "label": "The Python Tutorial · Data Structures",
+          "sections": [
+            "more-on-lists",
+            "the-del-statement",
+            "dictionaries",
+            "looping-techniques"
+          ]
+        },
+        {
+          "doc": "library/stdtypes",
+          "label": "The Python Standard Library · Sequence & mapping types",
+          "sections": [
+            "common-sequence-operations",
+            "mutable-sequence-types",
+            "lists",
+            "mapping-types-dict"
+          ]
+        }
+      ],
+      "episodes": [
+        {
+          "id": "ep-1-list-dasar",
+          "title": "Episode 1: Struktur Data List & Pengindeksan",
+          "concept": "Membuat list sekuensial, indeks positif/negatif, serta slicing",
+          "targetSection": "more-on-lists"
+        },
+        {
+          "id": "ep-2-list-methods",
+          "title": "Episode 2: Metode Manipulasi List & Comprehension",
+          "concept": "Operasi append, pop, sort, del, serta pembuatan list deklaratif (list comprehension)",
+          "targetSection": "mutable-sequence-types"
+        },
+        {
+          "id": "ep-3-dictionary",
+          "title": "Episode 3: Struktur Data Dictionary (Key-Value)",
+          "concept": "Penyimpanan data berbasis pasangan kunci-nilai unik, akses get(), keys(), dan values()",
+          "targetSection": "dictionaries"
+        }
+      ]
+    }
+  ]
+}
