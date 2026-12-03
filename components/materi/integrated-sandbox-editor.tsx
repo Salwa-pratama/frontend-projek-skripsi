@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Icon } from "@/components/ui/icon";
 import { curriculum } from "@/lib/curriculum";
+import { highlightPython } from "@/lib/highlight";
 
 export type ExecutionResult = {
   stdout: string;
@@ -22,6 +23,8 @@ type IntegratedSandboxEditorProps = {
   result: ExecutionResult | null;
   onClearTerminal: () => void;
   nextLessonHref?: string;
+  /** Tampilkan banner "Tantangan Terpenuhi" (khusus halaman misi). */
+  showChallengeBanner?: boolean;
 };
 
 const pythonVersion = curriculum.pythonVersion.split(".").slice(0, 2).join(".");
@@ -40,12 +43,15 @@ export function IntegratedSandboxEditor({
   result,
   onClearTerminal,
   nextLessonHref = "/belajar",
+  showChallengeBanner = true,
 }: IntegratedSandboxEditorProps) {
   const [copied, setCopied] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(true);
+  const highlightRef = useRef<HTMLPreElement>(null);
 
   const lines = code.split("\n");
   const lineCount = Math.max(8, lines.length);
+  const highlightedCode = highlightPython(code);
 
   const hasOutput = result !== null;
   const isChallengePassed = result?.isChallengePassed ?? false;
@@ -87,17 +93,21 @@ export function IntegratedSandboxEditor({
         </div>
 
         <div className="flex items-center gap-2 text-on-surface-variant">
+          <span className="flex items-center gap-1 rounded bg-surface-container-lowest px-1.5 py-0.5 font-sans text-[10px] font-bold uppercase tracking-wider text-secondary">
+            <Icon name="keyboard" className="text-[12px]" />
+            Ketik manual
+          </span>
           <span className="h-2 w-2 animate-pulse rounded-full bg-tertiary" />
           <span className="font-sans text-xs">Auto-saved</span>
         </div>
       </div>
 
       {/* 2. Workspace Editor Kode dengan Line Numbers (Mengambil ruang sisa) */}
-      <div className="relative flex min-h-0 flex-1 overflow-auto bg-surface-container-lowest p-3 font-mono text-code-md">
+      <div className="relative flex min-h-0 flex-1 overflow-auto bg-[#282c34] p-3 font-mono text-code-md">
         {/* Gutter Nomor Baris */}
         <div
           aria-hidden="true"
-          className="flex select-none flex-col pr-3 text-right font-mono text-label-counter leading-6 text-outline-variant opacity-60"
+          className="flex select-none flex-col pr-3 text-right font-mono text-label-counter leading-6 text-[#5c6370]"
         >
           {Array.from({ length: lineCount }, (_, i) => (
             <span key={i + 1}>{i + 1}</span>
@@ -105,14 +115,40 @@ export function IntegratedSandboxEditor({
         </div>
 
         {/* Area Textarea Kode */}
-        <div className="relative min-w-[280px] flex-1 pl-3 leading-6">
+        {/*
+          Jarak dari gutter memakai `ml-3`, bukan `pl-3`. Padding pada wrapper
+          tidak ikut menggeser elemen `absolute inset-0`, sehingga lapisan
+          sorotan akan meleset dari textarea dan caret tampak di posisi salah.
+          Margin menggeser seluruh wrapper, jadi pre dan textarea tetap sejajar.
+        */}
+        <div className="relative ml-3 min-w-[280px] flex-1 leading-6">
+          {/* Lapisan sorotan sintaks di belakang textarea transparan. */}
+          <pre
+            ref={highlightRef}
+            aria-hidden="true"
+            className="editor-code-layer pointer-events-none absolute inset-0 m-0 overflow-hidden whitespace-pre p-0 font-mono text-code-md leading-6 [tab-size:4]"
+          >
+            <code
+              className="hljs language-python"
+              dangerouslySetInnerHTML={{ __html: `${highlightedCode}\n` }}
+            />
+          </pre>
+
           <textarea
             value={code}
             onChange={(e) => onChange(e.target.value)}
+            onPaste={(e) => e.preventDefault()}
+            onDrop={(e) => e.preventDefault()}
+            onScroll={(e) => {
+              const highlight = highlightRef.current;
+              if (!highlight) return;
+              highlight.scrollTop = e.currentTarget.scrollTop;
+              highlight.scrollLeft = e.currentTarget.scrollLeft;
+            }}
             spellCheck={false}
             autoCapitalize="none"
             autoCorrect="off"
-            className="h-full w-full resize-none whitespace-pre bg-transparent font-mono text-code-md leading-6 text-on-surface selection:bg-primary-container selection:text-on-primary-container focus:outline-none"
+            className="editor-code-layer relative m-0 h-full w-full resize-none overflow-auto whitespace-pre border-0 bg-transparent p-0 font-mono text-code-md leading-6 text-transparent caret-[#528bff] selection:bg-[#3e4451] selection:text-transparent [tab-size:4] focus:outline-none"
             aria-label="Editor kode Python"
           />
         </div>
@@ -234,7 +270,7 @@ export function IntegratedSandboxEditor({
             </div>
 
             {/* Gamified Challenge Feedback Banner */}
-            {isChallengePassed && (
+            {showChallengeBanner && isChallengePassed && (
               <div className="mt-2.5 flex flex-col justify-between gap-2 rounded-xl border border-secondary/30 bg-secondary-container/15 p-2.5 sm:flex-row sm:items-center">
                 <div className="flex items-center gap-2">
                   <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-secondary text-on-secondary shadow-tactile-xs">

@@ -1,0 +1,601 @@
+{
+  "slug": "percabangan",
+  "order": 2,
+  "title": "Percabangan if / elif / else",
+  "subtitle": "Membuat program mengambil keputusan",
+  "phase": "Fondasi",
+  "level": "Pemula",
+  "minutes": 25,
+  "description": "Pelajari cara menjalankan blok kode hanya ketika kondisi terpenuhi, menangani beberapa kemungkinan, menggabungkan perbandingan dengan operator boolean, dan membaca sintaks resminya.",
+  "objectives": [
+    "Menulis percabangan dengan if, elif, dan else.",
+    "Memahami peran indentasi sebagai penanda blok kode.",
+    "Menggabungkan kondisi dengan operator perbandingan dan boolean.",
+    "Membaca ekspresi kondisional (x if kondisi else y) serta urutan evaluasinya.",
+    "Mengenali sintaks formal pernyataan if di Python."
+  ],
+  "keyPoints": [
+    "Kondisi if dievaluasi berdasarkan truth value, bukan hanya True/False literal.",
+    "elif memeriksa kondisi berikutnya hanya jika kondisi sebelumnya gagal.",
+    "Blok kode ditentukan oleh indentasi, bukan kurung kurawal.",
+    "Operator perbandingan bisa dirangkai: 0 < x < 10 sama dengan 0 < x and x < 10.",
+    "Ekspresi x if kondisi else y memilih satu nilai tanpa menulis blok if.",
+    "pass berguna saat sebuah cabang belum ingin diisi implementasinya."
+  ],
+  "docVersion": "3.13",
+  "pipeline": "sphinx-json -> corpus-v1",
+  "sectionCount": 6,
+  "blockCount": 50,
+  "wordCount": 1929,
+  "sections": [
+    {
+      "id": "if-statements",
+      "title": "Pernyataan if",
+      "source": {
+        "doc": "tutorial/controlflow",
+        "docTitle": "More Control Flow Tools",
+        "url": "https://docs.python.org/3.13/tutorial/controlflow.html#if-statements"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Mungkin jenis pernyataan yang paling terkenal adalah pernyataan `if`. Sebagai contoh:",
+          "id": "if-statements.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "angka = 42\n\nif angka < 0:\n    angka = 0\n    print(\"Angka negatif diubah menjadi nol\")\nelif angka == 0:\n    print(\"Nol\")\nelif angka == 1:\n    print(\"Satu\")\nelse:\n    print(\"Lebih dari satu\")",
+          "id": "if-statements.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Bagian `elif` bisa ada nol atau lebih, dan bagian `else` bersifat opsional. Kata kunci '`elif`' adalah singkatan dari 'else if', dan berguna untuk menghindari indentasi berlebihan. Urutan `if` … `elif` … `elif` … merupakan pengganti pernyataan `switch` atau `case` yang ada di bahasa lain.",
+          "id": "if-statements.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Jika kamu membandingkan nilai yang sama dengan beberapa konstanta, atau memeriksa tipe atau atribut tertentu, pernyataan `match` mungkin juga berguna. Untuk detail lebih lanjut, lihat Pernyataan match.",
+          "id": "if-statements.3"
+        }
+      ],
+      "blockCount": 4,
+      "wordCount": 116
+    },
+    {
+      "id": "pass-statements",
+      "title": "Pernyataan pass",
+      "source": {
+        "doc": "tutorial/controlflow",
+        "docTitle": "More Control Flow Tools",
+        "url": "https://docs.python.org/3.13/tutorial/controlflow.html#pass-statements"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Pernyataan `pass` tidak melakukan apa pun. Ia bisa dipakai ketika sebuah pernyataan diwajibkan secara sintaksis tetapi program tidak memerlukan aksi apa pun. Sebagai contoh:",
+          "id": "pass-statements.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# `pass` dipakai saat blok kode belum diisi.\nfor _ in range(3):\n    pass  # sementara tidak melakukan apa pun\n\nprint(\"Perulangan selesai\")",
+          "id": "pass-statements.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ini biasa dipakai untuk membuat kelas minimal:",
+          "id": "pass-statements.2"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "class KelasKosong:\n    pass\n\nobjek = KelasKosong()\nprint(type(objek).__name__)",
+          "id": "pass-statements.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Tempat lain `pass` bisa dipakai adalah sebagai placeholder untuk badan fungsi atau badan kondisional saat kamu sedang mengerjakan kode baru, sehingga kamu bisa terus berpikir pada tingkat yang lebih abstrak. `pass` diabaikan secara diam-diam:",
+          "id": "pass-statements.4"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def catat_log(*args):\n    pass  # implementasi menyusul\n\ncatat_log(\"pesan\")\nprint(\"Fungsi catat_log belum diimplementasikan\")",
+          "id": "pass-statements.5"
+        }
+      ],
+      "blockCount": 6,
+      "wordCount": 90
+    },
+    {
+      "id": "the-if-statement",
+      "title": "Pernyataan if",
+      "source": {
+        "doc": "reference/compound_stmts",
+        "docTitle": "Compound statements",
+        "url": "https://docs.python.org/3.13/reference/compound_stmts.html#the-if-statement"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Pernyataan `if` dipakai untuk eksekusi kondisional:",
+          "id": "the-if-statement.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Bentuk umum pernyataan if:\n# if kondisi:\n#     blok_kode\n# elif kondisi_lain:\n#     blok_kode\n# else:\n#     blok_kode\n\nnilai = 75\n\nif nilai >= 80:\n    print(\"Nilai A\")\nelif nilai >= 70:\n    print(\"Nilai B\")\nelse:\n    print(\"Nilai C\")",
+          "id": "the-if-statement.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ia memilih tepat satu suite dengan mengevaluasi ekspresi satu per satu sampai ditemukan yang bernilai benar (lihat bagian Operasi boolean untuk definisi benar dan salah); lalu suite itu dijalankan (dan tidak ada bagian lain dari pernyataan `if` yang dijalankan atau dievaluasi). Jika semua ekspresi salah, suite dari klausa `else`—jika ada—dijalankan.",
+          "id": "the-if-statement.2"
+        }
+      ],
+      "blockCount": 3,
+      "wordCount": 68
+    },
+    {
+      "id": "comparisons",
+      "title": "Perbandingan",
+      "source": {
+        "doc": "reference/expressions",
+        "docTitle": "Expressions",
+        "url": "https://docs.python.org/3.13/reference/expressions.html#comparisons"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Berbeda dengan C, semua operasi perbandingan di Python memiliki prioritas yang sama, yaitu lebih rendah daripada operasi aritmetika, pergeseran, atau bitwise. Juga berbeda dengan C, ekspresi seperti `a < b < c` memiliki tafsiran yang lazim dalam matematika:",
+          "id": "comparisons.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Operator perbandingan: <, >, ==, >=, <=, !=, is, is not, in, not in\na = 10\nb = 20\n\nprint(a < b)\nprint(a > b)\nprint(a == b)\nprint(a != b)\nprint(a <= b)\nprint(a >= b)\nprint(\"apel\" in [\"apel\", \"jeruk\"])\nprint(\"mangga\" not in [\"apel\", \"jeruk\"])\n\nnilai = None\nprint(nilai is None)\nprint(nilai is not None)",
+          "id": "comparisons.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perbandingan menghasilkan nilai boolean: `True` atau `False`. *Metode perbandingan kaya* (rich comparison) buatan sendiri bisa mengembalikan nilai non-boolean. Dalam kasus itu Python akan memanggil `bool()` pada nilai tersebut dalam konteks boolean.",
+          "id": "comparisons.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perbandingan bisa dirangkai secara bebas, misalnya `x < y <= z` setara dengan `x < y and y <= z`, kecuali bahwa `y` hanya dievaluasi sekali (tetapi dalam kedua kasus `z` tidak dievaluasi sama sekali ketika `x < y` ternyata salah).",
+          "id": "comparisons.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Secara formal, jika *a*, *b*, *c*, …, *y*, *z* adalah ekspresi dan *op1*, *op2*, …, *opN* adalah operator perbandingan, maka `a op1 b op2 c ... y opN z` setara dengan `a op1 b and b op2 c and ... y opN z`, kecuali bahwa setiap ekspresi dievaluasi paling banyak sekali.",
+          "id": "comparisons.4"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perhatikan bahwa `a op1 b op2 c` tidak menyiratkan perbandingan apa pun antara *a* dan *c*, sehingga misalnya `x < y > z` sepenuhnya sah (meskipun mungkin kurang enak dibaca).",
+          "id": "comparisons.5"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "comparisons.6",
+          "text": "Perbandingan nilai"
+        },
+        {
+          "type": "paragraph",
+          "md": "Operator `<`, `>`, `==`, `>=`, `<=`, dan `!=` membandingkan nilai dua objek. Objek tidak harus memiliki tipe yang sama.",
+          "id": "comparisons.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "Bab Objek, nilai, dan tipe menyatakan bahwa objek memiliki nilai (selain tipe dan identitas). Nilai sebuah objek adalah gagasan yang cukup abstrak di Python: misalnya, tidak ada metode akses kanonis untuk nilai sebuah objek. Juga tidak ada keharusan bahwa nilai objek harus dibentuk dengan cara tertentu, misalnya terdiri dari semua atribut datanya. Operator perbandingan mengimplementasikan gagasan tertentu tentang apa itu nilai sebuah objek. Kita bisa menganggapnya mendefinisikan nilai objek secara tidak langsung, melalui implementasi perbandingannya.",
+          "id": "comparisons.8"
+        },
+        {
+          "type": "paragraph",
+          "md": "Karena semua tipe adalah subtipe (langsung atau tidak langsung) dari `object`, mereka mewarisi perilaku perbandingan bawaan dari `object`. Tipe bisa menyesuaikan perilaku perbandingannya dengan mengimplementasikan *metode perbandingan kaya* seperti `__lt__()`, yang dijelaskan di Kustomisasi dasar.",
+          "id": "comparisons.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perilaku bawaan untuk perbandingan kesetaraan (`==` dan `!=`) didasarkan pada identitas objek. Jadi, perbandingan kesetaraan antara instance dengan identitas yang sama menghasilkan kesetaraan, dan perbandingan kesetaraan antara instance dengan identitas berbeda menghasilkan ketidaksamaan. Motivasi perilaku bawaan ini adalah keinginan agar semua objek bersifat refleksif (yaitu `x is y` menyiratkan `x == y`).",
+          "id": "comparisons.10"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perbandingan urutan bawaan (`<`, `>`, `<=`, dan `>=`) tidak disediakan; upaya melakukannya memunculkan `TypeError`. Motivasi perilaku bawaan ini adalah tidak adanya invarian serupa seperti pada kesetaraan.",
+          "id": "comparisons.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perilaku perbandingan kesetaraan bawaan—bahwa instance dengan identitas berbeda selalu tidak sama—mungkin bertentangan dengan kebutuhan tipe yang memiliki definisi masuk akal tentang nilai objek dan kesetaraan berbasis nilai. Tipe seperti itu perlu menyesuaikan perilaku perbandingannya, dan sejumlah tipe bawaan memang telah melakukannya.",
+          "id": "comparisons.12"
+        },
+        {
+          "type": "paragraph",
+          "md": "Daftar berikut menjelaskan perilaku perbandingan tipe-tipe bawaan yang paling penting.",
+          "id": "comparisons.13"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "Bilangan dari tipe numerik bawaan (Tipe Numerik — int, float, complex) dan tipe pustaka standar `fractions.Fraction` serta `decimal.Decimal` bisa dibandingkan di dalam maupun antar tipe mereka, dengan batasan bahwa bilangan kompleks tidak mendukung perbandingan urutan. Dalam batas tipe yang terlibat, mereka membandingkan secara matematis (algoritmik) dengan benar tanpa kehilangan presisi.",
+                "id": "comparisons.14.i0.0"
+              },
+              {
+                "type": "paragraph",
+                "md": "Nilai bukan-angka `float('NaN')` dan `decimal.Decimal('NaN')` bersifat khusus. Perbandingan terurut apa pun antara sebuah bilangan dengan nilai bukan-angka bernilai salah. Implikasi yang berlawanan intuisi adalah nilai bukan-angka tidak sama dengan dirinya sendiri. Misalnya, jika `x = float('NaN')`, maka `3 < x`, `x < 3`, dan `x == x` semuanya salah, sedangkan `x != x` benar. Perilaku ini sesuai dengan IEEE 754.",
+                "id": "comparisons.14.i0.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "`None` dan `NotImplemented` adalah singleton. **PEP 8** menyarankan agar perbandingan untuk singleton selalu dilakukan dengan `is` atau `is not`, tidak pernah dengan operator kesetaraan.",
+                "id": "comparisons.14.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Sekuens biner (instance `bytes` atau `bytearray`) bisa dibandingkan di dalam maupun antar tipe mereka. Mereka membandingkan secara leksikografis memakai nilai numerik elemennya.",
+                "id": "comparisons.14.i2.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "String (instance `str`) membandingkan secara leksikografis memakai titik kode Unicode numerik (hasil fungsi bawaan `ord()`) dari karakter-karakternya.",
+                "id": "comparisons.14.i3.0"
+              },
+              {
+                "type": "paragraph",
+                "md": "String dan sekuens biner tidak bisa dibandingkan secara langsung.",
+                "id": "comparisons.14.i3.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Sekuens (instance `tuple`, `list`, atau `range`) hanya bisa dibandingkan di dalam masing-masing tipenya, dengan batasan bahwa range tidak mendukung perbandingan urutan. Perbandingan kesetaraan antar tipe ini menghasilkan ketidaksamaan, dan perbandingan urutan antar tipe ini memunculkan `TypeError`.",
+                "id": "comparisons.14.i4.0"
+              },
+              {
+                "type": "paragraph",
+                "md": "Sekuens membandingkan secara leksikografis memakai perbandingan elemen yang bersesuaian. Kontainer bawaan biasanya mengasumsikan objek yang identik sama dengan dirinya sendiri. Itu memungkinkan mereka melewati uji kesetaraan untuk objek identik guna meningkatkan performa dan menjaga invarian internalnya.",
+                "id": "comparisons.14.i4.1"
+              },
+              {
+                "type": "paragraph",
+                "md": "Perbandingan leksikografis antara koleksi bawaan bekerja sebagai berikut:",
+                "id": "comparisons.14.i4.2"
+              },
+              {
+                "type": "list",
+                "ordered": false,
+                "items": [
+                  [
+                    {
+                      "type": "paragraph",
+                      "md": "Agar dua koleksi dianggap sama, keduanya harus bertipe sama, berpanjang sama, dan setiap pasangan elemen yang bersesuaian harus sama (misalnya, `[1,2] == (1,2)` salah karena tipenya tidak sama).",
+                      "id": "comparisons.14.i4.3.i0.0"
+                    }
+                  ],
+                  [
+                    {
+                      "type": "paragraph",
+                      "md": "Koleksi yang mendukung perbandingan urutan diurutkan sama seperti elemen pertamanya yang tidak sama (misalnya, `[1,2,x] <= [1,2,y]` bernilai sama dengan `x <= y`). Jika elemen yang bersesuaian tidak ada, koleksi yang lebih pendek diurutkan lebih dulu (misalnya, `[1,2] < [1,2,3]` benar).",
+                      "id": "comparisons.14.i4.3.i1.0"
+                    }
+                  ]
+                ],
+                "id": "comparisons.14.i4.3"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Mapping (instance `dict`) dianggap sama jika dan hanya jika pasangan `(key, value)`-nya sama. Perbandingan kesetaraan kunci dan nilai menegakkan refleksivitas.",
+                "id": "comparisons.14.i5.0"
+              },
+              {
+                "type": "paragraph",
+                "md": "Perbandingan urutan (`<`, `>`, `<=`, dan `>=`) memunculkan `TypeError`.",
+                "id": "comparisons.14.i5.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Himpunan (instance `set` atau `frozenset`) bisa dibandingkan di dalam maupun antar tipe mereka.",
+                "id": "comparisons.14.i6.0"
+              },
+              {
+                "type": "paragraph",
+                "md": "Mereka mendefinisikan operator perbandingan urutan untuk berarti uji subset dan superset. Relasi tersebut tidak mendefinisikan urutan total (misalnya, dua himpunan `{1,2}` dan `{2,3}` tidak sama, bukan subset satu sama lain, dan bukan superset satu sama lain). Karena itu, himpunan bukan argumen yang cocok untuk fungsi yang bergantung pada urutan total (misalnya, `min()`, `max()`, dan `sorted()` menghasilkan hasil tak terdefinisi jika diberi daftar himpunan sebagai input).",
+                "id": "comparisons.14.i6.1"
+              },
+              {
+                "type": "paragraph",
+                "md": "Perbandingan himpunan menegakkan refleksivitas elemennya.",
+                "id": "comparisons.14.i6.2"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Sebagian besar tipe bawaan lain tidak mengimplementasikan metode perbandingan, sehingga mewarisi perilaku perbandingan bawaan.",
+                "id": "comparisons.14.i7.0"
+              }
+            ]
+          ],
+          "id": "comparisons.14"
+        },
+        {
+          "type": "paragraph",
+          "md": "Kelas buatan pengguna yang menyesuaikan perilaku perbandingannya sebaiknya mengikuti beberapa aturan konsistensi, jika memungkinkan:",
+          "id": "comparisons.15"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "Perbandingan kesetaraan sebaiknya bersifat refleksif. Dengan kata lain, objek yang identik sebaiknya dianggap sama:",
+                "id": "comparisons.16.i0.0"
+              },
+              {
+                "type": "quote",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "md": "`x is y` menyiratkan `x == y`",
+                    "id": "comparisons.16.i0.1.0"
+                  }
+                ],
+                "id": "comparisons.16.i0.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Perbandingan sebaiknya bersifat simetris. Dengan kata lain, ekspresi berikut sebaiknya menghasilkan hasil yang sama:",
+                "id": "comparisons.16.i1.0"
+              },
+              {
+                "type": "quote",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "md": "`x == y` dan `y == x`",
+                    "id": "comparisons.16.i1.1.0"
+                  },
+                  {
+                    "type": "paragraph",
+                    "md": "`x != y` dan `y != x`",
+                    "id": "comparisons.16.i1.1.1"
+                  },
+                  {
+                    "type": "paragraph",
+                    "md": "`x < y` dan `y > x`",
+                    "id": "comparisons.16.i1.1.2"
+                  },
+                  {
+                    "type": "paragraph",
+                    "md": "`x <= y` dan `y >= x`",
+                    "id": "comparisons.16.i1.1.3"
+                  }
+                ],
+                "id": "comparisons.16.i1.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Perbandingan sebaiknya bersifat transitif. Contoh berikut (tidak lengkap) mengilustrasikannya:",
+                "id": "comparisons.16.i2.0"
+              },
+              {
+                "type": "quote",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "md": "`x > y and y > z` menyiratkan `x > z`",
+                    "id": "comparisons.16.i2.1.0"
+                  },
+                  {
+                    "type": "paragraph",
+                    "md": "`x < y and y <= z` menyiratkan `x < z`",
+                    "id": "comparisons.16.i2.1.1"
+                  }
+                ],
+                "id": "comparisons.16.i2.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Perbandingan invers sebaiknya menghasilkan negasi boolean. Dengan kata lain, ekspresi berikut sebaiknya menghasilkan hasil yang sama:",
+                "id": "comparisons.16.i3.0"
+              },
+              {
+                "type": "quote",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "md": "`x == y` dan `not x != y`",
+                    "id": "comparisons.16.i3.1.0"
+                  },
+                  {
+                    "type": "paragraph",
+                    "md": "`x < y` dan `not x >= y` (untuk urutan total)",
+                    "id": "comparisons.16.i3.1.1"
+                  },
+                  {
+                    "type": "paragraph",
+                    "md": "`x > y` dan `not x <= y` (untuk urutan total)",
+                    "id": "comparisons.16.i3.1.2"
+                  }
+                ],
+                "id": "comparisons.16.i3.1"
+              },
+              {
+                "type": "paragraph",
+                "md": "Dua ekspresi terakhir berlaku untuk koleksi terurut total (misalnya sekuens, tetapi tidak untuk himpunan atau mapping). Lihat juga dekorator `total_ordering()`.",
+                "id": "comparisons.16.i3.2"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Hasil `hash()` sebaiknya konsisten dengan kesetaraan. Objek yang sama sebaiknya memiliki nilai hash yang sama, atau ditandai sebagai tidak dapat di-hash.",
+                "id": "comparisons.16.i4.0"
+              }
+            ]
+          ],
+          "id": "comparisons.16"
+        },
+        {
+          "type": "paragraph",
+          "md": "Python tidak menegakkan aturan konsistensi ini. Bahkan, nilai bukan-angka adalah contoh yang tidak mengikuti aturan tersebut.",
+          "id": "comparisons.17"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "comparisons.18",
+          "text": "Operasi uji keanggotaan"
+        },
+        {
+          "type": "paragraph",
+          "md": "Operator `in` dan `not in` menguji keanggotaan. `x in s` dievaluasi menjadi `True` jika *x* adalah anggota *s*, dan `False` jika tidak. `x not in s` mengembalikan negasi dari `x in s`. Semua sekuens dan tipe himpunan bawaan mendukung ini, begitu juga dictionary, yang mana `in` menguji apakah dictionary memiliki kunci tertentu. Untuk tipe kontainer seperti list, tuple, set, frozenset, dict, atau collections.deque, ekspresi `x in y` setara dengan `any(x is e or x == e for e in y)`.",
+          "id": "comparisons.19"
+        },
+        {
+          "type": "paragraph",
+          "md": "Untuk tipe string dan bytes, `x in y` bernilai `True` jika dan hanya jika *x* adalah substring dari *y*. Uji yang setara adalah `y.find(x) != -1`. String kosong selalu dianggap substring dari string lain apa pun, sehingga `\"\" in \"abc\"` akan mengembalikan `True`.",
+          "id": "comparisons.20"
+        },
+        {
+          "type": "paragraph",
+          "md": "Untuk kelas buatan pengguna yang mendefinisikan metode `__contains__()`, `x in y` mengembalikan `True` jika `y.__contains__(x)` mengembalikan nilai benar, dan `False` jika tidak.",
+          "id": "comparisons.21"
+        },
+        {
+          "type": "paragraph",
+          "md": "Untuk kelas buatan pengguna yang tidak mendefinisikan `__contains__()` tetapi mendefinisikan `__iter__()`, `x in y` bernilai `True` jika ada nilai `z`, yang mana ekspresi `x is z or x == z` bernilai benar, dihasilkan saat mengiterasi `y`. Jika pengecualian dimunculkan selama iterasi, seolah-olah `in` memunculkan pengecualian tersebut.",
+          "id": "comparisons.22"
+        },
+        {
+          "type": "paragraph",
+          "md": "Terakhir, protokol iterasi gaya lama dicoba: jika sebuah kelas mendefinisikan `__getitem__()`, `x in y` bernilai `True` jika dan hanya jika ada indeks bilangan bulat non-negatif *i* sehingga `x is y[i] or x == y[i]`, dan tidak ada indeks bilangan bulat yang lebih rendah yang memunculkan pengecualian `IndexError`. (Jika pengecualian lain dimunculkan, seolah-olah `in` memunculkan pengecualian tersebut).",
+          "id": "comparisons.23"
+        },
+        {
+          "type": "paragraph",
+          "md": "Operator `not in` didefinisikan memiliki nilai kebenaran kebalikan dari `in`.",
+          "id": "comparisons.24"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "comparisons.25",
+          "text": "Perbandingan identitas"
+        },
+        {
+          "type": "paragraph",
+          "md": "Operator `is` dan `is not` menguji identitas objek: `x is y` benar jika dan hanya jika *x* dan *y* adalah objek yang sama. Identitas objek ditentukan memakai fungsi `id()`. `x is not y` menghasilkan nilai kebenaran kebalikannya.",
+          "id": "comparisons.26"
+        }
+      ],
+      "blockCount": 27,
+      "wordCount": 1402
+    },
+    {
+      "id": "boolean-operations",
+      "title": "Operasi boolean",
+      "source": {
+        "doc": "reference/expressions",
+        "docTitle": "Expressions",
+        "url": "https://docs.python.org/3.13/reference/expressions.html#boolean-operations"
+      },
+      "blocks": [
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Operator boolean: and, or, not\nbenar = True\nsalah = False\n\nprint(benar and salah)\nprint(benar or salah)\nprint(not benar)\nprint(not salah)",
+          "id": "boolean-operations.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "Dalam konteks operasi Boolean, dan juga ketika ekspresi dipakai oleh pernyataan alur kendali, nilai-nilai berikut ditafsirkan sebagai salah: `False`, `None`, nol numerik dari semua tipe, serta string dan kontainer kosong (termasuk string, tuple, list, dictionary, set, dan frozenset). Semua nilai lain ditafsirkan sebagai benar. Objek buatan pengguna bisa menyesuaikan nilai kebenarannya dengan menyediakan metode `__bool__()`.",
+          "id": "boolean-operations.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Operator `not` menghasilkan `True` jika argumennya salah, dan `False` jika tidak.",
+          "id": "boolean-operations.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ekspresi `x and y` pertama-tama mengevaluasi *x*; jika *x* salah, nilainya dikembalikan; jika tidak, *y* dievaluasi dan nilai hasilnya dikembalikan.",
+          "id": "boolean-operations.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ekspresi `x or y` pertama-tama mengevaluasi *x*; jika *x* benar, nilainya dikembalikan; jika tidak, *y* dievaluasi dan nilai hasilnya dikembalikan.",
+          "id": "boolean-operations.4"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perhatikan bahwa `and` maupun `or` tidak membatasi nilai dan tipe yang mereka kembalikan ke `False` dan `True`, melainkan mengembalikan argumen terakhir yang dievaluasi. Ini kadang berguna, misalnya jika `s` adalah string yang seharusnya diganti dengan nilai bawaan bila kosong, ekspresi `s or 'foo'` menghasilkan nilai yang diinginkan. Karena `not` harus membuat nilai baru, ia mengembalikan nilai boolean terlepas dari tipe argumennya (misalnya, `not 'foo'` menghasilkan `False` alih-alih `''`).",
+          "id": "boolean-operations.5"
+        }
+      ],
+      "blockCount": 6,
+      "wordCount": 192
+    },
+    {
+      "id": "conditional-expressions",
+      "title": "Ekspresi kondisional",
+      "source": {
+        "doc": "reference/expressions",
+        "docTitle": "Expressions",
+        "url": "https://docs.python.org/3.13/reference/expressions.html#conditional-expressions"
+      },
+      "blocks": [
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Bentuk umum: nilai_jika_benar if kondisi else nilai_jika_salah\nnilai = 75\nstatus = \"Lulus\" if nilai >= 70 else \"Belum lulus\"\nprint(status)\n\nangka = 10\nhasil = \"genap\" if angka % 2 == 0 else \"ganjil\"\nprint(hasil)",
+          "id": "conditional-expressions.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ekspresi kondisional (kadang disebut 'operator ternary') memiliki prioritas terendah dari semua operasi Python.",
+          "id": "conditional-expressions.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ekspresi `x if C else y` pertama-tama mengevaluasi kondisi, *C*, bukan *x*. Jika *C* benar, *x* dievaluasi dan nilainya dikembalikan; jika tidak, *y* dievaluasi dan nilainya dikembalikan.",
+          "id": "conditional-expressions.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Lihat **PEP 308** untuk detail lebih lanjut tentang ekspresi kondisional.",
+          "id": "conditional-expressions.3"
+        }
+      ],
+      "blockCount": 4,
+      "wordCount": 61
+    }
+  ]
+}

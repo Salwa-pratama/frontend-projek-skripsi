@@ -1,0 +1,588 @@
+{
+  "slug": "percabangan",
+  "order": 2,
+  "title": "Percabangan if / elif / else",
+  "subtitle": "Membuat program mengambil keputusan",
+  "phase": "Fondasi",
+  "level": "Pemula",
+  "minutes": 25,
+  "description": "Pelajari cara menjalankan blok kode hanya ketika kondisi terpenuhi, menangani beberapa kemungkinan, menggabungkan perbandingan dengan operator boolean, dan membaca sintaks resminya.",
+  "objectives": [
+    "Menulis percabangan dengan if, elif, dan else.",
+    "Memahami peran indentasi sebagai penanda blok kode.",
+    "Menggabungkan kondisi dengan operator perbandingan dan boolean.",
+    "Membaca ekspresi kondisional (x if kondisi else y) serta urutan evaluasinya.",
+    "Mengenali sintaks formal pernyataan if di Python."
+  ],
+  "keyPoints": [
+    "Kondisi if dievaluasi berdasarkan truth value, bukan hanya True/False literal.",
+    "elif memeriksa kondisi berikutnya hanya jika kondisi sebelumnya gagal.",
+    "Blok kode ditentukan oleh indentasi, bukan kurung kurawal.",
+    "Operator perbandingan bisa dirangkai: 0 < x < 10 sama dengan 0 < x and x < 10.",
+    "Ekspresi x if kondisi else y memilih satu nilai tanpa menulis blok if.",
+    "pass berguna saat sebuah cabang belum ingin diisi implementasinya."
+  ],
+  "docVersion": "3.13",
+  "sections": [
+    {
+      "id": "if-statements",
+      "title": "if Statements",
+      "source": {
+        "doc": "tutorial/controlflow",
+        "docTitle": "More Control Flow Tools",
+        "url": "https://docs.python.org/3.13/tutorial/controlflow.html#if-statements"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Perhaps the most well-known statement type is the `if` statement. For\nexample:",
+          "id": "if-statements.0"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> x = int(input(\"Please enter an integer: \"))\nPlease enter an integer: 42\n>>> if x < 0:\n...     x = 0\n...     print('Negative changed to zero')\n... elif x == 0:\n...     print('Zero')\n... elif x == 1:\n...     print('Single')\n... else:\n...     print('More')\n...\nMore",
+          "id": "if-statements.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "There can be zero or more `elif` parts, and the `else` part is\noptional. The keyword ‘`elif`’ is short for ‘else if’, and is useful\nto avoid excessive indentation. An `if` … `elif` …\n`elif` … sequence is a substitute for the `switch` or\n`case` statements found in other languages.",
+          "id": "if-statements.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "If you’re comparing the same value to several constants, or checking for specific types or\nattributes, you may also find the `match` statement useful. For more\ndetails see match Statements.",
+          "id": "if-statements.3"
+        }
+      ]
+    },
+    {
+      "id": "pass-statements",
+      "title": "pass Statements",
+      "source": {
+        "doc": "tutorial/controlflow",
+        "docTitle": "More Control Flow Tools",
+        "url": "https://docs.python.org/3.13/tutorial/controlflow.html#pass-statements"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "The `pass` statement does nothing. It can be used when a statement is\nrequired syntactically but the program requires no action. For example:",
+          "id": "pass-statements.0"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> while True:\n...     pass  # Busy-wait for keyboard interrupt (Ctrl+C)\n...",
+          "id": "pass-statements.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "This is commonly used for creating minimal classes:",
+          "id": "pass-statements.2"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> class MyEmptyClass:\n...     pass\n...",
+          "id": "pass-statements.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Another place `pass` can be used is as a place-holder for a function or\nconditional body when you are working on new code, allowing you to keep thinking\nat a more abstract level. The `pass` is silently ignored:",
+          "id": "pass-statements.4"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> def initlog(*args):\n...     pass   # Remember to implement this!\n...",
+          "id": "pass-statements.5"
+        }
+      ]
+    },
+    {
+      "id": "the-if-statement",
+      "title": "The if statement",
+      "source": {
+        "doc": "reference/compound_stmts",
+        "docTitle": "Compound statements",
+        "url": "https://docs.python.org/3.13/reference/compound_stmts.html#the-if-statement"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "The `if` statement is used for conditional execution:",
+          "id": "the-if-statement.0"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "\nif_stmt ::= \"if\" assignment_expression \":\" suite\n            (\"elif\" assignment_expression \":\" suite)*\n            [\"else\" \":\" suite]",
+          "id": "the-if-statement.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "It selects exactly one of the suites by evaluating the expressions one by one\nuntil one is found to be true (see section Boolean operations for the definition of\ntrue and false); then that suite is executed (and no other part of the\n`if` statement is executed or evaluated). If all expressions are\nfalse, the suite of the `else` clause, if present, is executed.",
+          "id": "the-if-statement.2"
+        }
+      ]
+    },
+    {
+      "id": "comparisons",
+      "title": "Comparisons",
+      "source": {
+        "doc": "reference/expressions",
+        "docTitle": "Expressions",
+        "url": "https://docs.python.org/3.13/reference/expressions.html#comparisons"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Unlike C, all comparison operations in Python have the same priority, which is\nlower than that of any arithmetic, shifting or bitwise operation. Also unlike\nC, expressions like `a < b < c` have the interpretation that is conventional\nin mathematics:",
+          "id": "comparisons.0"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "\ncomparison    ::= or_expr (comp_operator or_expr)*\ncomp_operator ::= \"<\" | \">\" | \"==\" | \">=\" | \"<=\" | \"!=\"\n                  | \"is\" [\"not\"] | [\"not\"] \"in\"",
+          "id": "comparisons.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Comparisons yield boolean values: `True` or `False`. Custom\n*rich comparison methods* may return non-boolean values. In this case\nPython will call `bool()` on such value in boolean contexts.",
+          "id": "comparisons.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Comparisons can be chained arbitrarily, e.g., `x < y <= z` is equivalent to\n`x < y and y <= z`, except that `y` is evaluated only once (but in both\ncases `z` is not evaluated at all when `x < y` is found to be false).",
+          "id": "comparisons.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Formally, if *a*, *b*, *c*, …, *y*, *z* are expressions and *op1*, *op2*, …,\n*opN* are comparison operators, then `a op1 b op2 c ... y opN z` is equivalent\nto `a op1 b and b op2 c and ... y opN z`, except that each expression is\nevaluated at most once.",
+          "id": "comparisons.4"
+        },
+        {
+          "type": "paragraph",
+          "md": "Note that `a op1 b op2 c` doesn’t imply any kind of comparison between *a* and\n*c*, so that, e.g., `x < y > z` is perfectly legal (though perhaps not\npretty).",
+          "id": "comparisons.5"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "comparisons.6",
+          "text": "Value comparisons"
+        },
+        {
+          "type": "paragraph",
+          "md": "The operators `<`, `>`, `==`, `>=`, `<=`, and `!=` compare the\nvalues of two objects. The objects do not need to have the same type.",
+          "id": "comparisons.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "Chapter Objects, values and types states that objects have a value (in addition to type\nand identity). The value of an object is a rather abstract notion in Python:\nFor example, there is no canonical access method for an object’s value. Also,\nthere is no requirement that the value of an object should be constructed in a\nparticular way, e.g. comprised of all its data attributes. Comparison operators\nimplement a particular notion of what the value of an object is. One can think\nof them as defining the value of an object indirectly, by means of their\ncomparison implementation.",
+          "id": "comparisons.8"
+        },
+        {
+          "type": "paragraph",
+          "md": "Because all types are (direct or indirect) subtypes of `object`, they\ninherit the default comparison behavior from `object`. Types can\ncustomize their comparison behavior by implementing\n*rich comparison methods* like `__lt__()`, described in\nBasic customization.",
+          "id": "comparisons.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "The default behavior for equality comparison (`==` and `!=`) is based on\nthe identity of the objects. Hence, equality comparison of instances with the\nsame identity results in equality, and equality comparison of instances with\ndifferent identities results in inequality. A motivation for this default\nbehavior is the desire that all objects should be reflexive (i.e. `x is y`\nimplies `x == y`).",
+          "id": "comparisons.10"
+        },
+        {
+          "type": "paragraph",
+          "md": "A default order comparison (`<`, `>`, `<=`, and `>=`) is not provided;\nan attempt raises `TypeError`. A motivation for this default behavior is\nthe lack of a similar invariant as for equality.",
+          "id": "comparisons.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "The behavior of the default equality comparison, that instances with different\nidentities are always unequal, may be in contrast to what types will need that\nhave a sensible definition of object value and value-based equality. Such\ntypes will need to customize their comparison behavior, and in fact, a number\nof built-in types have done that.",
+          "id": "comparisons.12"
+        },
+        {
+          "type": "paragraph",
+          "md": "The following list describes the comparison behavior of the most important\nbuilt-in types.",
+          "id": "comparisons.13"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "Numbers of built-in numeric types (Numeric Types — int, float, complex) and of the standard\nlibrary types `fractions.Fraction` and `decimal.Decimal` can be\ncompared within and across their types, with the restriction that complex\nnumbers do not support order comparison. Within the limits of the types\ninvolved, they compare mathematically (algorithmically) correct without loss\nof precision.",
+                "id": "comparisons.14.i0.0"
+              },
+              {
+                "type": "paragraph",
+                "md": "The not-a-number values `float('NaN')` and `decimal.Decimal('NaN')` are\nspecial. Any ordered comparison of a number to a not-a-number value is false.\nA counter-intuitive implication is that not-a-number values are not equal to\nthemselves. For example, if `x = float('NaN')`, `3 < x`, `x < 3` and\n`x == x` are all false, while `x != x` is true. This behavior is\ncompliant with IEEE 754.",
+                "id": "comparisons.14.i0.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "`None` and `NotImplemented` are singletons. **PEP 8** advises that\ncomparisons for singletons should always be done with `is` or `is not`,\nnever the equality operators.",
+                "id": "comparisons.14.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Binary sequences (instances of `bytes` or `bytearray`) can be\ncompared within and across their types. They compare lexicographically using\nthe numeric values of their elements.",
+                "id": "comparisons.14.i2.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Strings (instances of `str`) compare lexicographically using the\nnumerical Unicode code points (the result of the built-in function\n`ord()`) of their characters. ",
+                "id": "comparisons.14.i3.0"
+              },
+              {
+                "type": "paragraph",
+                "md": "Strings and binary sequences cannot be directly compared.",
+                "id": "comparisons.14.i3.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Sequences (instances of `tuple`, `list`, or `range`) can\nbe compared only within each of their types, with the restriction that ranges\ndo not support order comparison. Equality comparison across these types\nresults in inequality, and ordering comparison across these types raises\n`TypeError`.",
+                "id": "comparisons.14.i4.0"
+              },
+              {
+                "type": "paragraph",
+                "md": "Sequences compare lexicographically using comparison of corresponding\nelements. The built-in containers typically assume identical objects are\nequal to themselves. That lets them bypass equality tests for identical\nobjects to improve performance and to maintain their internal invariants.",
+                "id": "comparisons.14.i4.1"
+              },
+              {
+                "type": "paragraph",
+                "md": "Lexicographical comparison between built-in collections works as follows:",
+                "id": "comparisons.14.i4.2"
+              },
+              {
+                "type": "list",
+                "ordered": false,
+                "items": [
+                  [
+                    {
+                      "type": "paragraph",
+                      "md": "For two collections to compare equal, they must be of the same type, have\nthe same length, and each pair of corresponding elements must compare\nequal (for example, `[1,2] == (1,2)` is false because the type is not the\nsame).",
+                      "id": "comparisons.14.i4.3.i0.0"
+                    }
+                  ],
+                  [
+                    {
+                      "type": "paragraph",
+                      "md": "Collections that support order comparison are ordered the same as their\nfirst unequal elements (for example, `[1,2,x] <= [1,2,y]` has the same\nvalue as `x <= y`). If a corresponding element does not exist, the\nshorter collection is ordered first (for example, `[1,2] < [1,2,3]` is\ntrue).",
+                      "id": "comparisons.14.i4.3.i1.0"
+                    }
+                  ]
+                ],
+                "id": "comparisons.14.i4.3"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Mappings (instances of `dict`) compare equal if and only if they have\nequal `(key, value)` pairs. Equality comparison of the keys and values\nenforces reflexivity.",
+                "id": "comparisons.14.i5.0"
+              },
+              {
+                "type": "paragraph",
+                "md": "Order comparisons (`<`, `>`, `<=`, and `>=`) raise `TypeError`.",
+                "id": "comparisons.14.i5.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Sets (instances of `set` or `frozenset`) can be compared within\nand across their types.",
+                "id": "comparisons.14.i6.0"
+              },
+              {
+                "type": "paragraph",
+                "md": "They define order\ncomparison operators to mean subset and superset tests. Those relations do\nnot define total orderings (for example, the two sets `{1,2}` and `{2,3}`\nare not equal, nor subsets of one another, nor supersets of one\nanother). Accordingly, sets are not appropriate arguments for functions\nwhich depend on total ordering (for example, `min()`, `max()`, and\n`sorted()` produce undefined results given a list of sets as inputs).",
+                "id": "comparisons.14.i6.1"
+              },
+              {
+                "type": "paragraph",
+                "md": "Comparison of sets enforces reflexivity of its elements.",
+                "id": "comparisons.14.i6.2"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Most other built-in types have no comparison methods implemented, so they\ninherit the default comparison behavior.",
+                "id": "comparisons.14.i7.0"
+              }
+            ]
+          ],
+          "id": "comparisons.14"
+        },
+        {
+          "type": "paragraph",
+          "md": "User-defined classes that customize their comparison behavior should follow\nsome consistency rules, if possible:",
+          "id": "comparisons.15"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "Equality comparison should be reflexive.\nIn other words, identical objects should compare equal:",
+                "id": "comparisons.16.i0.0"
+              },
+              {
+                "type": "quote",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "md": "`x is y` implies `x == y`",
+                    "id": "comparisons.16.i0.1.0"
+                  }
+                ],
+                "id": "comparisons.16.i0.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Comparison should be symmetric.\nIn other words, the following expressions should have the same result:",
+                "id": "comparisons.16.i1.0"
+              },
+              {
+                "type": "quote",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "md": "`x == y` and `y == x`",
+                    "id": "comparisons.16.i1.1.0"
+                  },
+                  {
+                    "type": "paragraph",
+                    "md": "`x != y` and `y != x`",
+                    "id": "comparisons.16.i1.1.1"
+                  },
+                  {
+                    "type": "paragraph",
+                    "md": "`x < y` and `y > x`",
+                    "id": "comparisons.16.i1.1.2"
+                  },
+                  {
+                    "type": "paragraph",
+                    "md": "`x <= y` and `y >= x`",
+                    "id": "comparisons.16.i1.1.3"
+                  }
+                ],
+                "id": "comparisons.16.i1.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Comparison should be transitive.\nThe following (non-exhaustive) examples illustrate that:",
+                "id": "comparisons.16.i2.0"
+              },
+              {
+                "type": "quote",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "md": "`x > y and y > z` implies `x > z`",
+                    "id": "comparisons.16.i2.1.0"
+                  },
+                  {
+                    "type": "paragraph",
+                    "md": "`x < y and y <= z` implies `x < z`",
+                    "id": "comparisons.16.i2.1.1"
+                  }
+                ],
+                "id": "comparisons.16.i2.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Inverse comparison should result in the boolean negation.\nIn other words, the following expressions should have the same result:",
+                "id": "comparisons.16.i3.0"
+              },
+              {
+                "type": "quote",
+                "blocks": [
+                  {
+                    "type": "paragraph",
+                    "md": "`x == y` and `not x != y`",
+                    "id": "comparisons.16.i3.1.0"
+                  },
+                  {
+                    "type": "paragraph",
+                    "md": "`x < y` and `not x >= y` (for total ordering)",
+                    "id": "comparisons.16.i3.1.1"
+                  },
+                  {
+                    "type": "paragraph",
+                    "md": "`x > y` and `not x <= y` (for total ordering)",
+                    "id": "comparisons.16.i3.1.2"
+                  }
+                ],
+                "id": "comparisons.16.i3.1"
+              },
+              {
+                "type": "paragraph",
+                "md": "The last two expressions apply to totally ordered collections (e.g. to\nsequences, but not to sets or mappings). See also the\n`total_ordering()` decorator.",
+                "id": "comparisons.16.i3.2"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "The `hash()` result should be consistent with equality.\nObjects that are equal should either have the same hash value,\nor be marked as unhashable.",
+                "id": "comparisons.16.i4.0"
+              }
+            ]
+          ],
+          "id": "comparisons.16"
+        },
+        {
+          "type": "paragraph",
+          "md": "Python does not enforce these consistency rules. In fact, the not-a-number\nvalues are an example for not following these rules.",
+          "id": "comparisons.17"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "comparisons.18",
+          "text": "Membership test operations"
+        },
+        {
+          "type": "paragraph",
+          "md": "The operators `in` and `not in` test for membership. `x in\ns` evaluates to `True` if *x* is a member of *s*, and `False` otherwise.\n`x not in s` returns the negation of `x in s`. All built-in sequences and\nset types support this as well as dictionary, for which `in` tests\nwhether the dictionary has a given key. For container types such as list, tuple,\nset, frozenset, dict, or collections.deque, the expression `x in y` is equivalent\nto `any(x is e or x == e for e in y)`.",
+          "id": "comparisons.19"
+        },
+        {
+          "type": "paragraph",
+          "md": "For the string and bytes types, `x in y` is `True` if and only if *x* is a\nsubstring of *y*. An equivalent test is `y.find(x) != -1`. Empty strings are\nalways considered to be a substring of any other string, so `\"\" in \"abc\"` will\nreturn `True`.",
+          "id": "comparisons.20"
+        },
+        {
+          "type": "paragraph",
+          "md": "For user-defined classes which define the `__contains__()` method, `x in\ny` returns `True` if `y.__contains__(x)` returns a true value, and\n`False` otherwise.",
+          "id": "comparisons.21"
+        },
+        {
+          "type": "paragraph",
+          "md": "For user-defined classes which do not define `__contains__()` but do define\n`__iter__()`, `x in y` is `True` if some value `z`, for which the\nexpression `x is z or x == z` is true, is produced while iterating over `y`.\nIf an exception is raised during the iteration, it is as if `in` raised\nthat exception.",
+          "id": "comparisons.22"
+        },
+        {
+          "type": "paragraph",
+          "md": "Lastly, the old-style iteration protocol is tried: if a class defines\n`__getitem__()`, `x in y` is `True` if and only if there is a non-negative\ninteger index *i* such that `x is y[i] or x == y[i]`, and no lower integer index\nraises the `IndexError` exception. (If any other exception is raised, it is as\nif `in` raised that exception).",
+          "id": "comparisons.23"
+        },
+        {
+          "type": "paragraph",
+          "md": "The operator `not in` is defined to have the inverse truth value of\n`in`.",
+          "id": "comparisons.24"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "comparisons.25",
+          "text": "Identity comparisons"
+        },
+        {
+          "type": "paragraph",
+          "md": "The operators `is` and `is not` test for an object’s identity: `x\nis y` is true if and only if *x* and *y* are the same object. An Object’s identity\nis determined using the `id()` function. `x is not y` yields the inverse\ntruth value. ",
+          "id": "comparisons.26"
+        }
+      ]
+    },
+    {
+      "id": "boolean-operations",
+      "title": "Boolean operations",
+      "source": {
+        "doc": "reference/expressions",
+        "docTitle": "Expressions",
+        "url": "https://docs.python.org/3.13/reference/expressions.html#boolean-operations"
+      },
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "code": "\nor_test  ::= and_test | or_test \"or\" and_test\nand_test ::= not_test | and_test \"and\" not_test\nnot_test ::= comparison | \"not\" not_test",
+          "id": "boolean-operations.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "In the context of Boolean operations, and also when expressions are used by\ncontrol flow statements, the following values are interpreted as false:\n`False`, `None`, numeric zero of all types, and empty strings and containers\n(including strings, tuples, lists, dictionaries, sets and frozensets). All\nother values are interpreted as true. User-defined objects can customize their\ntruth value by providing a `__bool__()` method.",
+          "id": "boolean-operations.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "The operator `not` yields `True` if its argument is false, `False`\notherwise.",
+          "id": "boolean-operations.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "The expression `x and y` first evaluates *x*; if *x* is false, its value is\nreturned; otherwise, *y* is evaluated and the resulting value is returned.",
+          "id": "boolean-operations.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "The expression `x or y` first evaluates *x*; if *x* is true, its value is\nreturned; otherwise, *y* is evaluated and the resulting value is returned.",
+          "id": "boolean-operations.4"
+        },
+        {
+          "type": "paragraph",
+          "md": "Note that neither `and` nor `or` restrict the value and type\nthey return to `False` and `True`, but rather return the last evaluated\nargument. This is sometimes useful, e.g., if `s` is a string that should be\nreplaced by a default value if it is empty, the expression `s or 'foo'` yields\nthe desired value. Because `not` has to create a new value, it\nreturns a boolean value regardless of the type of its argument\n(for example, `not 'foo'` produces `False` rather than `''`.)",
+          "id": "boolean-operations.5"
+        }
+      ]
+    },
+    {
+      "id": "conditional-expressions",
+      "title": "Conditional expressions",
+      "source": {
+        "doc": "reference/expressions",
+        "docTitle": "Expressions",
+        "url": "https://docs.python.org/3.13/reference/expressions.html#conditional-expressions"
+      },
+      "blocks": [
+        {
+          "type": "code",
+          "language": "text",
+          "code": "\nconditional_expression ::= or_test [\"if\" or_test \"else\" expression]\nexpression             ::= conditional_expression | lambda_expr",
+          "id": "conditional-expressions.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "Conditional expressions (sometimes called a “ternary operator”) have the lowest\npriority of all Python operations.",
+          "id": "conditional-expressions.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "The expression `x if C else y` first evaluates the condition, *C* rather than *x*.\nIf *C* is true, *x* is evaluated and its value is returned; otherwise, *y* is\nevaluated and its value is returned.",
+          "id": "conditional-expressions.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "See **PEP 308** for more details about conditional expressions.",
+          "id": "conditional-expressions.3"
+        }
+      ]
+    }
+  ],
+  "sectionCount": 6,
+  "blockCount": 50,
+  "wordCount": 2612
+}

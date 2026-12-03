@@ -1,0 +1,882 @@
+{
+  "slug": "fungsi",
+  "order": 4,
+  "title": "Fungsi dengan def",
+  "subtitle": "Membungkus logika agar bisa dipakai ulang",
+  "phase": "Kontrol & Fungsi",
+  "level": "Menengah",
+  "minutes": 35,
+  "description": "Belajar mendefinisikan fungsi, memberi parameter, mengembalikan nilai, memakai argumen default dan keyword, serta menulis docstring yang baik.",
+  "objectives": [
+    "Mendefinisikan dan memanggil fungsi dengan def.",
+    "Menggunakan parameter posisional, keyword, default, dan variadic.",
+    "Memahami return, scope lokal, dan docstring.",
+    "Membaca sintaks formal function definitions di language reference."
+  ],
+  "keyPoints": [
+    "Fungsi tanpa return mengembalikan None.",
+    "Argumen default dievaluasi sekali saat fungsi didefinisikan, bukan setiap pemanggilan.",
+    "Keyword argument membuat pemanggilan lebih terbaca; *args dan **kwargs menampung argumen tak terbatas.",
+    "Docstring adalah string pertama di dalam fungsi dan bisa diakses lewat __doc__."
+  ],
+  "docVersion": "3.13",
+  "sections": [
+    {
+      "id": "defining-functions",
+      "title": "Defining Functions",
+      "source": {
+        "doc": "tutorial/controlflow",
+        "docTitle": "More Control Flow Tools",
+        "url": "https://docs.python.org/3.13/tutorial/controlflow.html#defining-functions"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "We can create a function that writes the Fibonacci series to an arbitrary\nboundary:",
+          "id": "defining-functions.0"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> def fib(n):    # write Fibonacci series less than n\n...     \"\"\"Print a Fibonacci series less than n.\"\"\"\n...     a, b = 0, 1\n...     while a < n:\n...         print(a, end=' ')\n...         a, b = b, a+b\n...     print()\n...\n>>> # Now call the function we just defined:\n>>> fib(2000)\n0 1 1 2 3 5 8 13 21 34 55 89 144 233 377 610 987 1597",
+          "id": "defining-functions.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "The keyword `def` introduces a function *definition*. It must be\nfollowed by the function name and the parenthesized list of formal parameters.\nThe statements that form the body of the function start at the next line, and\nmust be indented.",
+          "id": "defining-functions.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "The first statement of the function body can optionally be a string literal;\nthis string literal is the function’s documentation string, or *docstring*.\n(More about docstrings can be found in the section Documentation Strings.)\nThere are tools which use docstrings to automatically produce online or printed\ndocumentation, or to let the user interactively browse through code; it’s good\npractice to include docstrings in code that you write, so make a habit of it.",
+          "id": "defining-functions.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "The *execution* of a function introduces a new symbol table used for the local\nvariables of the function. More precisely, all variable assignments in a\nfunction store the value in the local symbol table; whereas variable references\nfirst look in the local symbol table, then in the local symbol tables of\nenclosing functions, then in the global symbol table, and finally in the table\nof built-in names. Thus, global variables and variables of enclosing functions\ncannot be directly assigned a value within a function (unless, for global\nvariables, named in a `global` statement, or, for variables of enclosing\nfunctions, named in a `nonlocal` statement), although they may be\nreferenced.",
+          "id": "defining-functions.4"
+        },
+        {
+          "type": "paragraph",
+          "md": "The actual parameters (arguments) to a function call are introduced in the local\nsymbol table of the called function when it is called; thus, arguments are\npassed using *call by value* (where the *value* is always an object *reference*,\nnot the value of the object).  When a function calls another function,\nor calls itself recursively, a new\nlocal symbol table is created for that call.",
+          "id": "defining-functions.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "A function definition associates the function name with the function object in\nthe current symbol table. The interpreter recognizes the object pointed to by\nthat name as a user-defined function. Other names can also point to that same\nfunction object and can also be used to access the function:",
+          "id": "defining-functions.6"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> fib\n<function fib at 10042ed0>\n>>> f = fib\n>>> f(100)\n0 1 1 2 3 5 8 13 21 34 55 89",
+          "id": "defining-functions.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "Coming from other languages, you might object that `fib` is not a function but\na procedure since it doesn’t return a value. In fact, even functions without a\n`return` statement do return a value, albeit a rather boring one. This\nvalue is called `None` (it’s a built-in name). Writing the value `None` is\nnormally suppressed by the interpreter if it would be the only value written.\nYou can see it if you really want to using `print()`:",
+          "id": "defining-functions.8"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> fib(0)\n>>> print(fib(0))\nNone",
+          "id": "defining-functions.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "It is simple to write a function that returns a list of the numbers of the\nFibonacci series, instead of printing it:",
+          "id": "defining-functions.10"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> def fib2(n):  # return Fibonacci series up to n\n...     \"\"\"Return a list containing the Fibonacci series up to n.\"\"\"\n...     result = []\n...     a, b = 0, 1\n...     while a < n:\n...         result.append(a)    # see below\n...         a, b = b, a+b\n...     return result\n...\n>>> f100 = fib2(100)    # call it\n>>> f100                # write the result\n[0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89]",
+          "id": "defining-functions.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "This example, as usual, demonstrates some new Python features:",
+          "id": "defining-functions.12"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "The `return` statement returns with a value from a function.\n`return` without an expression argument returns `None`. Falling off\nthe end of a function also returns `None`.",
+                "id": "defining-functions.13.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "The statement `result.append(a)` calls a *method* of the list object\n`result`. A method is a function that ‘belongs’ to an object and is named\n`obj.methodname`, where `obj` is some object (this may be an expression),\nand `methodname` is the name of a method that is defined by the object’s type.\nDifferent types define different methods. Methods of different types may have\nthe same name without causing ambiguity. (It is possible to define your own\nobject types and methods, using *classes*, see Classes)\nThe method `append()` shown in the example is defined for list objects; it\nadds a new element at the end of the list. In this example it is equivalent to\n`result = result + [a]`, but more efficient.",
+                "id": "defining-functions.13.i1.0"
+              }
+            ]
+          ],
+          "id": "defining-functions.13"
+        }
+      ]
+    },
+    {
+      "id": "more-on-defining-functions",
+      "title": "More on Defining Functions",
+      "source": {
+        "doc": "tutorial/controlflow",
+        "docTitle": "More Control Flow Tools",
+        "url": "https://docs.python.org/3.13/tutorial/controlflow.html#more-on-defining-functions"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "It is also possible to define functions with a variable number of arguments.\nThere are three forms, which can be combined.",
+          "id": "more-on-defining-functions.0"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.1",
+          "text": "Default Argument Values"
+        },
+        {
+          "type": "paragraph",
+          "md": "The most useful form is to specify a default value for one or more arguments.\nThis creates a function that can be called with fewer arguments than it is\ndefined to allow. For example:",
+          "id": "more-on-defining-functions.2"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "def ask_ok(prompt, retries=4, reminder='Please try again!'):\n    while True:\n        reply = input(prompt)\n        if reply in {'y', 'ye', 'yes'}:\n            return True\n        if reply in {'n', 'no', 'nop', 'nope'}:\n            return False\n        retries = retries - 1\n        if retries < 0:\n            raise ValueError('invalid user response')\n        print(reminder)",
+          "id": "more-on-defining-functions.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "This function can be called in several ways:",
+          "id": "more-on-defining-functions.4"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "giving only the mandatory argument:\n`ask_ok('Do you really want to quit?')`",
+                "id": "more-on-defining-functions.5.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "giving one of the optional arguments:\n`ask_ok('OK to overwrite the file?', 2)`",
+                "id": "more-on-defining-functions.5.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "or even giving all arguments:\n`ask_ok('OK to overwrite the file?', 2, 'Come on, only yes or no!')`",
+                "id": "more-on-defining-functions.5.i2.0"
+              }
+            ]
+          ],
+          "id": "more-on-defining-functions.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "This example also introduces the `in` keyword. This tests whether or\nnot a sequence contains a certain value.",
+          "id": "more-on-defining-functions.6"
+        },
+        {
+          "type": "paragraph",
+          "md": "The default values are evaluated at the point of function definition in the\n*defining* scope, so that",
+          "id": "more-on-defining-functions.7"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "i = 5\n\ndef f(arg=i):\n    print(arg)\n\ni = 6\nf()",
+          "id": "more-on-defining-functions.8"
+        },
+        {
+          "type": "paragraph",
+          "md": "will print `5`.",
+          "id": "more-on-defining-functions.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "**Important warning:** The default value is evaluated only once. This makes a\ndifference when the default is a mutable object such as a list, dictionary, or\ninstances of most classes. For example, the following function accumulates the\narguments passed to it on subsequent calls:",
+          "id": "more-on-defining-functions.10"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "def f(a, L=[]):\n    L.append(a)\n    return L\n\nprint(f(1))\nprint(f(2))\nprint(f(3))",
+          "id": "more-on-defining-functions.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "This will print",
+          "id": "more-on-defining-functions.12"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "[1]\n[1, 2]\n[1, 2, 3]",
+          "id": "more-on-defining-functions.13"
+        },
+        {
+          "type": "paragraph",
+          "md": "If you don’t want the default to be shared between subsequent calls, you can\nwrite the function like this instead:",
+          "id": "more-on-defining-functions.14"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "def f(a, L=None):\n    if L is None:\n        L = []\n    L.append(a)\n    return L",
+          "id": "more-on-defining-functions.15"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.16",
+          "text": "Keyword Arguments"
+        },
+        {
+          "type": "paragraph",
+          "md": "Functions can also be called using keyword arguments\nof the form `kwarg=value`. For instance, the following function:",
+          "id": "more-on-defining-functions.17"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "def parrot(voltage, state='a stiff', action='voom', type='Norwegian Blue'):\n    print(\"-- This parrot wouldn't\", action, end=' ')\n    print(\"if you put\", voltage, \"volts through it.\")\n    print(\"-- Lovely plumage, the\", type)\n    print(\"-- It's\", state, \"!\")",
+          "id": "more-on-defining-functions.18"
+        },
+        {
+          "type": "paragraph",
+          "md": "accepts one required argument (`voltage`) and three optional arguments\n(`state`, `action`, and `type`). This function can be called in any\nof the following ways:",
+          "id": "more-on-defining-functions.19"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "parrot(1000)                                          # 1 positional argument\nparrot(voltage=1000)                                  # 1 keyword argument\nparrot(voltage=1000000, action='VOOOOOM')             # 2 keyword arguments\nparrot(action='VOOOOOM', voltage=1000000)             # 2 keyword arguments\nparrot('a million', 'bereft of life', 'jump')         # 3 positional arguments\nparrot('a thousand', state='pushing up the daisies')  # 1 positional, 1 keyword",
+          "id": "more-on-defining-functions.20"
+        },
+        {
+          "type": "paragraph",
+          "md": "but all the following calls would be invalid:",
+          "id": "more-on-defining-functions.21"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "parrot()                     # required argument missing\nparrot(voltage=5.0, 'dead')  # non-keyword argument after a keyword argument\nparrot(110, voltage=220)     # duplicate value for the same argument\nparrot(actor='John Cleese')  # unknown keyword argument",
+          "id": "more-on-defining-functions.22"
+        },
+        {
+          "type": "paragraph",
+          "md": "In a function call, keyword arguments must follow positional arguments.\nAll the keyword arguments passed must match one of the arguments\naccepted by the function (e.g. `actor` is not a valid argument for the\n`parrot` function), and their order is not important. This also includes\nnon-optional arguments (e.g. `parrot(voltage=1000)` is valid too).\nNo argument may receive a value more than once.\nHere’s an example that fails due to this restriction:",
+          "id": "more-on-defining-functions.23"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> def function(a):\n...     pass\n...\n>>> function(0, a=0)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: function() got multiple values for argument 'a'",
+          "id": "more-on-defining-functions.24"
+        },
+        {
+          "type": "paragraph",
+          "md": "When a final formal parameter of the form `**name` is present, it receives a\ndictionary (see Mapping Types — dict) containing all keyword arguments except for\nthose corresponding to a formal parameter. This may be combined with a formal\nparameter of the form `*name` (described in the next subsection) which\nreceives a tuple containing the positional\narguments beyond the formal parameter list. (`*name` must occur\nbefore `**name`.) For example, if we define a function like this:",
+          "id": "more-on-defining-functions.25"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "def cheeseshop(kind, *arguments, **keywords):\n    print(\"-- Do you have any\", kind, \"?\")\n    print(\"-- I'm sorry, we're all out of\", kind)\n    for arg in arguments:\n        print(arg)\n    print(\"-\" * 40)\n    for kw in keywords:\n        print(kw, \":\", keywords[kw])",
+          "id": "more-on-defining-functions.26"
+        },
+        {
+          "type": "paragraph",
+          "md": "It could be called like this:",
+          "id": "more-on-defining-functions.27"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "cheeseshop(\"Limburger\", \"It's very runny, sir.\",\n           \"It's really very, VERY runny, sir.\",\n           shopkeeper=\"Michael Palin\",\n           client=\"John Cleese\",\n           sketch=\"Cheese Shop Sketch\")",
+          "id": "more-on-defining-functions.28"
+        },
+        {
+          "type": "paragraph",
+          "md": "and of course it would print:",
+          "id": "more-on-defining-functions.29"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "-- Do you have any Limburger ?\n-- I'm sorry, we're all out of Limburger\nIt's very runny, sir.\nIt's really very, VERY runny, sir.\n----------------------------------------\nshopkeeper : Michael Palin\nclient : John Cleese\nsketch : Cheese Shop Sketch",
+          "id": "more-on-defining-functions.30"
+        },
+        {
+          "type": "paragraph",
+          "md": "Note that the order in which the keyword arguments are printed is guaranteed\nto match the order in which they were provided in the function call.",
+          "id": "more-on-defining-functions.31"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.32",
+          "text": "Special parameters"
+        },
+        {
+          "type": "paragraph",
+          "md": "By default, arguments may be passed to a Python function either by position\nor explicitly by keyword. For readability and performance, it makes sense to\nrestrict the way arguments can be passed so that a developer need only look\nat the function definition to determine if items are passed by position, by\nposition or keyword, or by keyword.",
+          "id": "more-on-defining-functions.33"
+        },
+        {
+          "type": "paragraph",
+          "md": "A function definition may look like:",
+          "id": "more-on-defining-functions.34"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):\n      -----------    ----------     ----------\n        |             |                  |\n        |        Positional or keyword   |\n        |                                - Keyword only\n         -- Positional only",
+          "id": "more-on-defining-functions.35"
+        },
+        {
+          "type": "paragraph",
+          "md": "where `/` and `*` are optional. If used, these symbols indicate the kind of\nparameter by how the arguments may be passed to the function:\npositional-only, positional-or-keyword, and keyword-only. Keyword parameters\nare also referred to as named parameters.",
+          "id": "more-on-defining-functions.36"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "more-on-defining-functions.37",
+          "text": "Positional-or-Keyword Arguments"
+        },
+        {
+          "type": "paragraph",
+          "md": "If `/` and `*` are not present in the function definition, arguments may\nbe passed to a function by position or by keyword.",
+          "id": "more-on-defining-functions.38"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "more-on-defining-functions.39",
+          "text": "Positional-Only Parameters"
+        },
+        {
+          "type": "paragraph",
+          "md": "Looking at this in a bit more detail, it is possible to mark certain parameters\nas *positional-only*. If *positional-only*, the parameters’ order matters, and\nthe parameters cannot be passed by keyword. Positional-only parameters are\nplaced before a `/` (forward-slash). The `/` is used to logically\nseparate the positional-only parameters from the rest of the parameters.\nIf there is no `/` in the function definition, there are no positional-only\nparameters.",
+          "id": "more-on-defining-functions.40"
+        },
+        {
+          "type": "paragraph",
+          "md": "Parameters following the `/` may be *positional-or-keyword* or *keyword-only*.",
+          "id": "more-on-defining-functions.41"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "more-on-defining-functions.42",
+          "text": "Keyword-Only Arguments"
+        },
+        {
+          "type": "paragraph",
+          "md": "To mark parameters as *keyword-only*, indicating the parameters must be passed\nby keyword argument, place an `*` in the arguments list just before the first\n*keyword-only* parameter.",
+          "id": "more-on-defining-functions.43"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "more-on-defining-functions.44",
+          "text": "Function Examples"
+        },
+        {
+          "type": "paragraph",
+          "md": "Consider the following example function definitions paying close attention to the\nmarkers `/` and `*`:",
+          "id": "more-on-defining-functions.45"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> def standard_arg(arg):\n...     print(arg)\n...\n>>> def pos_only_arg(arg, /):\n...     print(arg)\n...\n>>> def kwd_only_arg(*, arg):\n...     print(arg)\n...\n>>> def combined_example(pos_only, /, standard, *, kwd_only):\n...     print(pos_only, standard, kwd_only)",
+          "id": "more-on-defining-functions.46"
+        },
+        {
+          "type": "paragraph",
+          "md": "The first function definition, `standard_arg`, the most familiar form,\nplaces no restrictions on the calling convention and arguments may be\npassed by position or keyword:",
+          "id": "more-on-defining-functions.47"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> standard_arg(2)\n2\n\n>>> standard_arg(arg=2)\n2",
+          "id": "more-on-defining-functions.48"
+        },
+        {
+          "type": "paragraph",
+          "md": "The second function `pos_only_arg` is restricted to only use positional\nparameters as there is a `/` in the function definition:",
+          "id": "more-on-defining-functions.49"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> pos_only_arg(1)\n1\n\n>>> pos_only_arg(arg=1)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: pos_only_arg() got some positional-only arguments passed as keyword arguments: 'arg'",
+          "id": "more-on-defining-functions.50"
+        },
+        {
+          "type": "paragraph",
+          "md": "The third function `kwd_only_arg` only allows keyword arguments as indicated\nby a `*` in the function definition:",
+          "id": "more-on-defining-functions.51"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> kwd_only_arg(3)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: kwd_only_arg() takes 0 positional arguments but 1 was given\n\n>>> kwd_only_arg(arg=3)\n3",
+          "id": "more-on-defining-functions.52"
+        },
+        {
+          "type": "paragraph",
+          "md": "And the last uses all three calling conventions in the same function\ndefinition:",
+          "id": "more-on-defining-functions.53"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> combined_example(1, 2, 3)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: combined_example() takes 2 positional arguments but 3 were given\n\n>>> combined_example(1, 2, kwd_only=3)\n1 2 3\n\n>>> combined_example(1, standard=2, kwd_only=3)\n1 2 3\n\n>>> combined_example(pos_only=1, standard=2, kwd_only=3)\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: combined_example() got some positional-only arguments passed as keyword arguments: 'pos_only'",
+          "id": "more-on-defining-functions.54"
+        },
+        {
+          "type": "paragraph",
+          "md": "Finally, consider this function definition which has a potential collision between the positional argument `name` and `**kwds` which has `name` as a key:",
+          "id": "more-on-defining-functions.55"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "def foo(name, **kwds):\n    return 'name' in kwds",
+          "id": "more-on-defining-functions.56"
+        },
+        {
+          "type": "paragraph",
+          "md": "There is no possible call that will make it return `True` as the keyword `'name'`\nwill always bind to the first parameter. For example:",
+          "id": "more-on-defining-functions.57"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> foo(1, **{'name': 2})\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: foo() got multiple values for argument 'name'\n>>>",
+          "id": "more-on-defining-functions.58"
+        },
+        {
+          "type": "paragraph",
+          "md": "But using `/` (positional only arguments), it is possible since it allows `name` as a positional argument and `'name'` as a key in the keyword arguments:",
+          "id": "more-on-defining-functions.59"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> def foo(name, /, **kwds):\n...     return 'name' in kwds\n...\n>>> foo(1, **{'name': 2})\nTrue",
+          "id": "more-on-defining-functions.60"
+        },
+        {
+          "type": "paragraph",
+          "md": "In other words, the names of positional-only parameters can be used in\n`**kwds` without ambiguity.",
+          "id": "more-on-defining-functions.61"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "more-on-defining-functions.62",
+          "text": "Recap"
+        },
+        {
+          "type": "paragraph",
+          "md": "The use case will determine which parameters to use in the function definition:",
+          "id": "more-on-defining-functions.63"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "def f(pos1, pos2, /, pos_or_kwd, *, kwd1, kwd2):",
+          "id": "more-on-defining-functions.64"
+        },
+        {
+          "type": "paragraph",
+          "md": "As guidance:",
+          "id": "more-on-defining-functions.65"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "Use positional-only if you want the name of the parameters to not be\navailable to the user. This is useful when parameter names have no real\nmeaning, if you want to enforce the order of the arguments when the function\nis called or if you need to take some positional parameters and arbitrary\nkeywords.",
+                "id": "more-on-defining-functions.66.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Use keyword-only when names have meaning and the function definition is\nmore understandable by being explicit with names or you want to prevent\nusers relying on the position of the argument being passed.",
+                "id": "more-on-defining-functions.66.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "For an API, use positional-only to prevent breaking API changes\nif the parameter’s name is modified in the future.",
+                "id": "more-on-defining-functions.66.i2.0"
+              }
+            ]
+          ],
+          "id": "more-on-defining-functions.66"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.67",
+          "text": "Arbitrary Argument Lists"
+        },
+        {
+          "type": "paragraph",
+          "md": "Finally, the least frequently used option is to specify that a function can be\ncalled with an arbitrary number of arguments. These arguments will be wrapped\nup in a tuple (see Tuples and Sequences). Before the variable number of arguments,\nzero or more normal arguments may occur.",
+          "id": "more-on-defining-functions.68"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "def write_multiple_items(file, separator, *args):\n    file.write(separator.join(args))",
+          "id": "more-on-defining-functions.69"
+        },
+        {
+          "type": "paragraph",
+          "md": "Normally, these *variadic* arguments will be last in the list of formal\nparameters, because they scoop up all remaining input arguments that are\npassed to the function. Any formal parameters which occur after the `*args`\nparameter are ‘keyword-only’ arguments, meaning that they can only be used as\nkeywords rather than positional arguments.",
+          "id": "more-on-defining-functions.70"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> def concat(*args, sep=\"/\"):\n...     return sep.join(args)\n...\n>>> concat(\"earth\", \"mars\", \"venus\")\n'earth/mars/venus'\n>>> concat(\"earth\", \"mars\", \"venus\", sep=\".\")\n'earth.mars.venus'",
+          "id": "more-on-defining-functions.71"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.72",
+          "text": "Unpacking Argument Lists"
+        },
+        {
+          "type": "paragraph",
+          "md": "The reverse situation occurs when the arguments are already in a list or tuple\nbut need to be unpacked for a function call requiring separate positional\narguments. For instance, the built-in `range()` function expects separate\n*start* and *stop* arguments. If they are not available separately, write the\nfunction call with the `*`-operator to unpack the arguments out of a list\nor tuple:",
+          "id": "more-on-defining-functions.73"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> list(range(3, 6))            # normal call with separate arguments\n[3, 4, 5]\n>>> args = [3, 6]\n>>> list(range(*args))            # call with arguments unpacked from a list\n[3, 4, 5]",
+          "id": "more-on-defining-functions.74"
+        },
+        {
+          "type": "paragraph",
+          "md": "In the same fashion, dictionaries can deliver keyword arguments with the\n`**`-operator:",
+          "id": "more-on-defining-functions.75"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> def parrot(voltage, state='a stiff', action='voom'):\n...     print(\"-- This parrot wouldn't\", action, end=' ')\n...     print(\"if you put\", voltage, \"volts through it.\", end=' ')\n...     print(\"E's\", state, \"!\")\n...\n>>> d = {\"voltage\": \"four million\", \"state\": \"bleedin' demised\", \"action\": \"VOOM\"}\n>>> parrot(**d)\n-- This parrot wouldn't VOOM if you put four million volts through it. E's bleedin' demised !",
+          "id": "more-on-defining-functions.76"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.77",
+          "text": "Lambda Expressions"
+        },
+        {
+          "type": "paragraph",
+          "md": "Small anonymous functions can be created with the `lambda` keyword.\nThis function returns the sum of its two arguments: `lambda a, b: a+b`.\nLambda functions can be used wherever function objects are required. They are\nsyntactically restricted to a single expression. Semantically, they are just\nsyntactic sugar for a normal function definition. Like nested function\ndefinitions, lambda functions can reference variables from the containing\nscope:",
+          "id": "more-on-defining-functions.78"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> def make_incrementor(n):\n...     return lambda x: x + n\n...\n>>> f = make_incrementor(42)\n>>> f(0)\n42\n>>> f(1)\n43",
+          "id": "more-on-defining-functions.79"
+        },
+        {
+          "type": "paragraph",
+          "md": "The above example uses a lambda expression to return a function. Another use\nis to pass a small function as an argument. For instance, `list.sort()`\ntakes a sorting key function *key* which can be a lambda function:",
+          "id": "more-on-defining-functions.80"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> pairs = [(1, 'one'), (2, 'two'), (3, 'three'), (4, 'four')]\n>>> pairs.sort(key=lambda pair: pair[1])\n>>> pairs\n[(4, 'four'), (1, 'one'), (3, 'three'), (2, 'two')]",
+          "id": "more-on-defining-functions.81"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.82",
+          "text": "Documentation Strings"
+        },
+        {
+          "type": "paragraph",
+          "md": "Here are some conventions about the content and formatting of documentation\nstrings.",
+          "id": "more-on-defining-functions.83"
+        },
+        {
+          "type": "paragraph",
+          "md": "The first line should always be a short, concise summary of the object’s\npurpose. For brevity, it should not explicitly state the object’s name or type,\nsince these are available by other means (except if the name happens to be a\nverb describing a function’s operation). This line should begin with a capital\nletter and end with a period.",
+          "id": "more-on-defining-functions.84"
+        },
+        {
+          "type": "paragraph",
+          "md": "If there are more lines in the documentation string, the second line should be\nblank, visually separating the summary from the rest of the description. The\nfollowing lines should be one or more paragraphs describing the object’s calling\nconventions, its side effects, etc.",
+          "id": "more-on-defining-functions.85"
+        },
+        {
+          "type": "paragraph",
+          "md": "The Python parser does not strip indentation from multi-line string literals in\nPython, so tools that process documentation have to strip indentation if\ndesired. This is done using the following convention. The first non-blank line\n*after* the first line of the string determines the amount of indentation for\nthe entire documentation string. (We can’t use the first line since it is\ngenerally adjacent to the string’s opening quotes so its indentation is not\napparent in the string literal.) Whitespace “equivalent” to this indentation is\nthen stripped from the start of all lines of the string. Lines that are\nindented less should not occur, but if they occur all their leading whitespace\nshould be stripped. Equivalence of whitespace should be tested after expansion\nof tabs (to 8 spaces, normally).",
+          "id": "more-on-defining-functions.86"
+        },
+        {
+          "type": "paragraph",
+          "md": "Here is an example of a multi-line docstring:",
+          "id": "more-on-defining-functions.87"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> def my_function():\n...     \"\"\"Do nothing, but document it.\n...\n...     No, really, it doesn't do anything.\n...     \"\"\"\n...     pass\n...\n>>> print(my_function.__doc__)\nDo nothing, but document it.\n\nNo, really, it doesn't do anything.",
+          "id": "more-on-defining-functions.88"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.89",
+          "text": "Function Annotations"
+        },
+        {
+          "type": "paragraph",
+          "md": "Function annotations are completely optional metadata\ninformation about the types used by user-defined functions (see **PEP 3107** and\n**PEP 484** for more information).",
+          "id": "more-on-defining-functions.90"
+        },
+        {
+          "type": "paragraph",
+          "md": "Annotations are stored in the `__annotations__`\nattribute of the function as a dictionary and have no effect on any other part of the\nfunction. Parameter annotations are defined by a colon after the parameter name, followed\nby an expression evaluating to the value of the annotation. Return annotations are\ndefined by a literal `->`, followed by an expression, between the parameter\nlist and the colon denoting the end of the `def` statement. The\nfollowing example has a required argument, an optional argument, and the return\nvalue annotated:",
+          "id": "more-on-defining-functions.91"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> def f(ham: str, eggs: str = 'eggs') -> str:\n...     print(\"Annotations:\", f.__annotations__)\n...     print(\"Arguments:\", ham, eggs)\n...     return ham + ' and ' + eggs\n...\n>>> f('spam')\nAnnotations: {'ham': <class 'str'>, 'return': <class 'str'>, 'eggs': <class 'str'>}\nArguments: spam eggs\n'spam and eggs'",
+          "id": "more-on-defining-functions.92"
+        }
+      ]
+    },
+    {
+      "id": "function-definitions",
+      "title": "Function definitions",
+      "source": {
+        "doc": "reference/compound_stmts",
+        "docTitle": "Compound statements",
+        "url": "https://docs.python.org/3.13/reference/compound_stmts.html#function-definitions"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "A function definition defines a user-defined function object (see section\nThe standard type hierarchy):",
+          "id": "function-definitions.0"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "\nfuncdef                   ::= [decorators] \"def\" funcname [type_params] \"(\" [parameter_list] \")\"\n                              [\"->\" expression] \":\" suite\ndecorators                ::= decorator+\ndecorator                 ::= \"@\" assignment_expression NEWLINE\nparameter_list            ::= defparameter (\",\" defparameter)* \",\" \"/\" [\",\" [parameter_list_no_posonly]]\n                              | parameter_list_no_posonly\nparameter_list_no_posonly ::= defparameter (\",\" defparameter)* [\",\" [parameter_list_starargs]]\n                              | parameter_list_starargs\nparameter_list_starargs   ::= \"*\" [star_parameter] (\",\" defparameter)* [\",\" [parameter_star_kwargs]]\n                              | \"*\" (\",\" defparameter)+ [\",\" [parameter_star_kwargs]]\n                              | parameter_star_kwargs\nparameter_star_kwargs     ::= \"**\" parameter [\",\"]\nparameter                 ::= identifier [\":\" expression]\nstar_parameter            ::= identifier [\":\" [\"*\"] expression]\ndefparameter              ::= parameter [\"=\" expression]\nfuncname                  ::= identifier",
+          "id": "function-definitions.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "A function definition is an executable statement. Its execution binds the\nfunction name in the current local namespace to a function object (a wrapper\naround the executable code for the function). This function object contains a\nreference to the current global namespace as the global namespace to be used\nwhen the function is called.",
+          "id": "function-definitions.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "The function definition does not execute the function body; this gets executed\nonly when the function is called. ",
+          "id": "function-definitions.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "A function definition may be wrapped by one or more decorator expressions.\nDecorator expressions are evaluated when the function is defined, in the scope\nthat contains the function definition. The result must be a callable, which is\ninvoked with the function object as the only argument. The returned value is\nbound to the function name instead of the function object. Multiple decorators\nare applied in nested fashion. For example, the following code",
+          "id": "function-definitions.4"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "@f1(arg)\n@f2\ndef func(): pass",
+          "id": "function-definitions.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "is roughly equivalent to",
+          "id": "function-definitions.6"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "def func(): pass\nfunc = f1(arg)(f2(func))",
+          "id": "function-definitions.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "except that the original function is not temporarily bound to the name `func`.",
+          "id": "function-definitions.8"
+        },
+        {
+          "type": "note",
+          "kind": "versionchanged",
+          "md": "Changed in version 3.9: Functions may be decorated with any valid\n`assignment_expression`. Previously, the grammar was\nmuch more restrictive; see **PEP 614** for details.",
+          "id": "function-definitions.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "A list of type parameters may be given in square brackets\nbetween the function’s name and the opening parenthesis for its parameter list.\nThis indicates to static type checkers that the function is generic. At runtime,\nthe type parameters can be retrieved from the function’s\n`__type_params__`\nattribute. See Generic functions for more.",
+          "id": "function-definitions.10"
+        },
+        {
+          "type": "note",
+          "kind": "versionchanged",
+          "md": "Changed in version 3.12: Type parameter lists are new in Python 3.12.",
+          "id": "function-definitions.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "When one or more parameters have the form *parameter* `=`\n*expression*, the function is said to have “default parameter values.” For a\nparameter with a default value, the corresponding argument may be\nomitted from a call, in which\ncase the parameter’s default value is substituted. If a parameter has a default\nvalue, all following parameters up until the “`*`” must also have a default\nvalue — this is a syntactic restriction that is not expressed by the grammar.",
+          "id": "function-definitions.12"
+        },
+        {
+          "type": "paragraph",
+          "md": "**Default parameter values are evaluated from left to right when the function\ndefinition is executed.** This means that the expression is evaluated once, when\nthe function is defined, and that the same “pre-computed” value is used for each\ncall. This is especially important to understand when a default parameter value is a\nmutable object, such as a list or a dictionary: if the function modifies the\nobject (e.g. by appending an item to a list), the default parameter value is in effect\nmodified. This is generally not what was intended. A way around this is to use\n`None` as the default, and explicitly test for it in the body of the function,\ne.g.:",
+          "id": "function-definitions.13"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "def whats_on_the_telly(penguin=None):\n    if penguin is None:\n        penguin = []\n    penguin.append(\"property of the zoo\")\n    return penguin",
+          "id": "function-definitions.14"
+        },
+        {
+          "type": "paragraph",
+          "md": "Function call semantics are described in more detail in section Calls. A\nfunction call always assigns values to all parameters mentioned in the parameter\nlist, either from positional arguments, from keyword arguments, or from default\nvalues. If the form “`*identifier`” is present, it is initialized to a tuple\nreceiving any excess positional parameters, defaulting to the empty tuple.\nIf the form “`**identifier`” is present, it is initialized to a new\nordered mapping receiving any excess keyword arguments, defaulting to a\nnew empty mapping of the same type. Parameters after “`*`” or\n“`*identifier`” are keyword-only parameters and may only be passed\nby keyword arguments. Parameters before “`/`” are positional-only parameters\nand may only be passed by positional arguments.",
+          "id": "function-definitions.15"
+        },
+        {
+          "type": "note",
+          "kind": "versionchanged",
+          "md": "Changed in version 3.8: The `/` function parameter syntax may be used to indicate positional-only\nparameters. See **PEP 570** for details.",
+          "id": "function-definitions.16"
+        },
+        {
+          "type": "paragraph",
+          "md": "Parameters may have an annotation of the form “`: expression`”\nfollowing the parameter name. Any parameter may have an annotation, even those of the form\n`*identifier` or `**identifier`. (As a special case, parameters of the form\n`*identifier` may have an annotation “`: *expression`”.) Functions may have “return” annotation of\nthe form “`-> expression`” after the parameter list. These annotations can be\nany valid Python expression. The presence of annotations does not change the\nsemantics of a function. The annotation values are available as values of\na dictionary keyed by the parameters’ names in the `__annotations__`\nattribute of the function object. If the `annotations` import from\n`__future__` is used, annotations are preserved as strings at runtime which\nenables postponed evaluation. Otherwise, they are evaluated when the function\ndefinition is executed. In this case annotations may be evaluated in\na different order than they appear in the source code.",
+          "id": "function-definitions.17"
+        },
+        {
+          "type": "note",
+          "kind": "versionchanged",
+          "md": "Changed in version 3.11: Parameters of the form “`*identifier`” may have an annotation\n“`: *expression`”. See **PEP 646**.",
+          "id": "function-definitions.18"
+        },
+        {
+          "type": "paragraph",
+          "md": "It is also possible to create anonymous functions (functions not bound to a\nname), for immediate use in expressions. This uses lambda expressions, described in\nsection Lambdas. Note that the lambda expression is merely a shorthand for a\nsimplified function definition; a function defined in a “`def`”\nstatement can be passed around or assigned to another name just like a function\ndefined by a lambda expression. The “`def`” form is actually more powerful\nsince it allows the execution of multiple statements and annotations.",
+          "id": "function-definitions.19"
+        },
+        {
+          "type": "paragraph",
+          "md": "**Programmer’s note:** Functions are first-class objects. A “`def`” statement\nexecuted inside a function definition defines a local function that can be\nreturned or passed around. Free variables used in the nested function can\naccess the local variables of the function containing the def. See section\nnaming for details.",
+          "id": "function-definitions.20"
+        },
+        {
+          "type": "admonition",
+          "kind": "seealso",
+          "title": "See also",
+          "blocks": [
+            {
+              "type": "definition",
+              "items": [
+                {
+                  "term": "**PEP 3107** - Function Annotations",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "The original specification for function annotations.",
+                      "id": "function-definitions.21.0.d0.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "**PEP 484** - Type Hints",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Definition of a standard meaning for annotations: type hints.",
+                      "id": "function-definitions.21.0.d1.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "**PEP 526** - Syntax for Variable Annotations",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Ability to type hint variable declarations, including class\nvariables and instance variables.",
+                      "id": "function-definitions.21.0.d2.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "**PEP 563** - Postponed Evaluation of Annotations",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Support for forward references within annotations by preserving\nannotations in a string form at runtime instead of eager evaluation.",
+                      "id": "function-definitions.21.0.d3.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "**PEP 318** - Decorators for Functions and Methods",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Function and method decorators were introduced.\nClass decorators were introduced in **PEP 3129**.",
+                      "id": "function-definitions.21.0.d4.0"
+                    }
+                  ]
+                }
+              ],
+              "id": "function-definitions.21.0"
+            }
+          ],
+          "id": "function-definitions.21"
+        }
+      ]
+    }
+  ],
+  "sectionCount": 3,
+  "blockCount": 129,
+  "wordCount": 5038
+}

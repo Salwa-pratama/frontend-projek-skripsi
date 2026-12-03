@@ -1,0 +1,419 @@
+{
+  "version": 1,
+  "docVersion": "3.13",
+  "pythonVersion": "3.13.7",
+  "docUrl": "https://docs.python.org/3.13/",
+  "chapters": [
+    {
+      "slug": "fungsi",
+      "order": 4,
+      "title": "Fungsi dengan def",
+      "subtitle": "Membungkus logika agar bisa dipakai ulang",
+      "phase": "Kontrol & Fungsi",
+      "level": "Menengah",
+      "minutes": 35,
+      "sectionCount": 3,
+      "blockCount": 129,
+      "wordCount": 3745,
+      "sections": [
+        {
+          "id": "defining-functions",
+          "title": "Mendefinisikan Fungsi",
+          "blockCount": 14,
+          "wordCount": 644,
+          "source": {
+            "doc": "tutorial/controlflow",
+            "docTitle": "More Control Flow Tools",
+            "url": "https://docs.python.org/3.13/tutorial/controlflow.html#defining-functions"
+          }
+        },
+        {
+          "id": "more-on-defining-functions",
+          "title": "Lebih Lanjut tentang Mendefinisikan Fungsi",
+          "blockCount": 93,
+          "wordCount": 2215,
+          "source": {
+            "doc": "tutorial/controlflow",
+            "docTitle": "More Control Flow Tools",
+            "url": "https://docs.python.org/3.13/tutorial/controlflow.html#more-on-defining-functions"
+          }
+        },
+        {
+          "id": "function-definitions",
+          "title": "Definisi Fungsi",
+          "blockCount": 22,
+          "wordCount": 886,
+          "source": {
+            "doc": "reference/compound_stmts",
+            "docTitle": "Compound statements",
+            "url": "https://docs.python.org/3.13/reference/compound_stmts.html#function-definitions"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "list-dan-dictionary",
+      "order": 5,
+      "title": "List & Dictionary",
+      "subtitle": "Menyimpan banyak data dan mengaksesnya dengan cepat",
+      "phase": "Data & OOP",
+      "level": "Menengah",
+      "minutes": 35,
+      "sectionCount": 8,
+      "blockCount": 115,
+      "wordCount": 5561,
+      "sections": [
+        {
+          "id": "more-on-lists",
+          "title": "Lebih Lanjut tentang List",
+          "blockCount": 54,
+          "wordCount": 1351,
+          "source": {
+            "doc": "tutorial/datastructures",
+            "docTitle": "Data Structures",
+            "url": "https://docs.python.org/3.13/tutorial/datastructures.html#more-on-lists"
+          }
+        },
+        {
+          "id": "the-del-statement",
+          "title": "Pernyataan del",
+          "blockCount": 5,
+          "wordCount": 114,
+          "source": {
+            "doc": "tutorial/datastructures",
+            "docTitle": "Data Structures",
+            "url": "https://docs.python.org/3.13/tutorial/datastructures.html#the-del-statement"
+          }
+        },
+        {
+          "id": "dictionaries",
+          "title": "Dictionary",
+          "blockCount": 12,
+          "wordCount": 381,
+          "source": {
+            "doc": "tutorial/datastructures",
+            "docTitle": "Data Structures",
+            "url": "https://docs.python.org/3.13/tutorial/datastructures.html#dictionaries"
+          }
+        },
+        {
+          "id": "looping-techniques",
+          "title": "Teknik Perulangan",
+          "blockCount": 14,
+          "wordCount": 331,
+          "source": {
+            "doc": "tutorial/datastructures",
+            "docTitle": "Data Structures",
+            "url": "https://docs.python.org/3.13/tutorial/datastructures.html#looping-techniques"
+          }
+        },
+        {
+          "id": "common-sequence-operations",
+          "title": "Operasi Sekuens Umum",
+          "blockCount": 8,
+          "wordCount": 877,
+          "source": {
+            "doc": "library/stdtypes",
+            "docTitle": "Built-in Types",
+            "url": "https://docs.python.org/3.13/library/stdtypes.html#common-sequence-operations"
+          }
+        },
+        {
+          "id": "mutable-sequence-types",
+          "title": "Tipe Sekuens Mutable",
+          "blockCount": 5,
+          "wordCount": 431,
+          "source": {
+            "doc": "library/stdtypes",
+            "docTitle": "Built-in Types",
+            "url": "https://docs.python.org/3.13/library/stdtypes.html#mutable-sequence-types"
+          }
+        },
+        {
+          "id": "lists",
+          "title": "List",
+          "blockCount": 2,
+          "wordCount": 401,
+          "source": {
+            "doc": "library/stdtypes",
+            "docTitle": "Built-in Types",
+            "url": "https://docs.python.org/3.13/library/stdtypes.html#lists"
+          }
+        },
+        {
+          "id": "mapping-types-dict",
+          "title": "Tipe Mapping — dict",
+          "blockCount": 15,
+          "wordCount": 1675,
+          "source": {
+            "doc": "library/stdtypes",
+            "docTitle": "Built-in Types",
+            "url": "https://docs.python.org/3.13/library/stdtypes.html#mapping-types-dict"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "percabangan",
+      "order": 2,
+      "title": "Percabangan if / elif / else",
+      "subtitle": "Membuat program mengambil keputusan",
+      "phase": "Fondasi",
+      "level": "Pemula",
+      "minutes": 25,
+      "sectionCount": 6,
+      "blockCount": 50,
+      "wordCount": 1929,
+      "sections": [
+        {
+          "id": "if-statements",
+          "title": "Pernyataan if",
+          "blockCount": 4,
+          "wordCount": 116,
+          "source": {
+            "doc": "tutorial/controlflow",
+            "docTitle": "More Control Flow Tools",
+            "url": "https://docs.python.org/3.13/tutorial/controlflow.html#if-statements"
+          }
+        },
+        {
+          "id": "pass-statements",
+          "title": "Pernyataan pass",
+          "blockCount": 6,
+          "wordCount": 90,
+          "source": {
+            "doc": "tutorial/controlflow",
+            "docTitle": "More Control Flow Tools",
+            "url": "https://docs.python.org/3.13/tutorial/controlflow.html#pass-statements"
+          }
+        },
+        {
+          "id": "the-if-statement",
+          "title": "Pernyataan if",
+          "blockCount": 3,
+          "wordCount": 68,
+          "source": {
+            "doc": "reference/compound_stmts",
+            "docTitle": "Compound statements",
+            "url": "https://docs.python.org/3.13/reference/compound_stmts.html#the-if-statement"
+          }
+        },
+        {
+          "id": "comparisons",
+          "title": "Perbandingan",
+          "blockCount": 27,
+          "wordCount": 1402,
+          "source": {
+            "doc": "reference/expressions",
+            "docTitle": "Expressions",
+            "url": "https://docs.python.org/3.13/reference/expressions.html#comparisons"
+          }
+        },
+        {
+          "id": "boolean-operations",
+          "title": "Operasi boolean",
+          "blockCount": 6,
+          "wordCount": 192,
+          "source": {
+            "doc": "reference/expressions",
+            "docTitle": "Expressions",
+            "url": "https://docs.python.org/3.13/reference/expressions.html#boolean-operations"
+          }
+        },
+        {
+          "id": "conditional-expressions",
+          "title": "Ekspresi kondisional",
+          "blockCount": 4,
+          "wordCount": 61,
+          "source": {
+            "doc": "reference/expressions",
+            "docTitle": "Expressions",
+            "url": "https://docs.python.org/3.13/reference/expressions.html#conditional-expressions"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "perulangan",
+      "order": 3,
+      "title": "Perulangan for & while",
+      "subtitle": "Mengulang pekerjaan dan mengontrol alur iterasi",
+      "phase": "Kontrol & Fungsi",
+      "level": "Pemula",
+      "minutes": 30,
+      "sectionCount": 7,
+      "blockCount": 46,
+      "wordCount": 1570,
+      "sections": [
+        {
+          "id": "first-steps-towards-programming",
+          "title": "Langkah Pertama Menuju Pemrograman",
+          "blockCount": 4,
+          "wordCount": 406,
+          "source": {
+            "doc": "tutorial/introduction",
+            "docTitle": "An Informal Introduction to Python",
+            "url": "https://docs.python.org/3.13/tutorial/introduction.html#first-steps-towards-programming"
+          }
+        },
+        {
+          "id": "for-statements",
+          "title": "Pernyataan for",
+          "blockCount": 4,
+          "wordCount": 155,
+          "source": {
+            "doc": "tutorial/controlflow",
+            "docTitle": "More Control Flow Tools",
+            "url": "https://docs.python.org/3.13/tutorial/controlflow.html#for-statements"
+          }
+        },
+        {
+          "id": "the-range-function",
+          "title": "Fungsi range()",
+          "blockCount": 13,
+          "wordCount": 284,
+          "source": {
+            "doc": "tutorial/controlflow",
+            "docTitle": "More Control Flow Tools",
+            "url": "https://docs.python.org/3.13/tutorial/controlflow.html#the-range-function"
+          }
+        },
+        {
+          "id": "break-and-continue-statements",
+          "title": "Pernyataan break dan continue",
+          "blockCount": 4,
+          "wordCount": 126,
+          "source": {
+            "doc": "tutorial/controlflow",
+            "docTitle": "More Control Flow Tools",
+            "url": "https://docs.python.org/3.13/tutorial/controlflow.html#break-and-continue-statements"
+          }
+        },
+        {
+          "id": "else-clauses-on-loops",
+          "title": "Klausa else pada Perulangan",
+          "blockCount": 9,
+          "wordCount": 290,
+          "source": {
+            "doc": "tutorial/controlflow",
+            "docTitle": "More Control Flow Tools",
+            "url": "https://docs.python.org/3.13/tutorial/controlflow.html#else-clauses-on-loops"
+          }
+        },
+        {
+          "id": "the-while-statement",
+          "title": "Pernyataan while",
+          "blockCount": 4,
+          "wordCount": 77,
+          "source": {
+            "doc": "reference/compound_stmts",
+            "docTitle": "Compound statements",
+            "url": "https://docs.python.org/3.13/reference/compound_stmts.html#the-while-statement"
+          }
+        },
+        {
+          "id": "the-for-statement",
+          "title": "Pernyataan for",
+          "blockCount": 8,
+          "wordCount": 232,
+          "source": {
+            "doc": "reference/compound_stmts",
+            "docTitle": "Compound statements",
+            "url": "https://docs.python.org/3.13/reference/compound_stmts.html#the-for-statement"
+          }
+        }
+      ]
+    },
+    {
+      "slug": "variabel-dan-tipe-data",
+      "order": 1,
+      "title": "Variabel & Tipe Data",
+      "subtitle": "Menyimpan nilai, mengenali tipe, dan melakukan operasi dasar",
+      "phase": "Fondasi",
+      "level": "Pemula",
+      "minutes": 25,
+      "sectionCount": 7,
+      "blockCount": 96,
+      "wordCount": 2590,
+      "sections": [
+        {
+          "id": "numbers",
+          "title": "Bilangan",
+          "blockCount": 17,
+          "wordCount": 413,
+          "source": {
+            "doc": "tutorial/introduction",
+            "docTitle": "An Informal Introduction to Python",
+            "url": "https://docs.python.org/3.13/tutorial/introduction.html#numbers"
+          }
+        },
+        {
+          "id": "text",
+          "title": "Teks (String)",
+          "blockCount": 47,
+          "wordCount": 973,
+          "source": {
+            "doc": "tutorial/introduction",
+            "docTitle": "An Informal Introduction to Python",
+            "url": "https://docs.python.org/3.13/tutorial/introduction.html#text"
+          }
+        },
+        {
+          "id": "truth-value-testing",
+          "title": "Uji Nilai Kebenaran",
+          "blockCount": 4,
+          "wordCount": 120,
+          "source": {
+            "doc": "library/stdtypes",
+            "docTitle": "Built-in Types",
+            "url": "https://docs.python.org/3.13/library/stdtypes.html#truth-value-testing"
+          }
+        },
+        {
+          "id": "boolean-operations-and-or-not",
+          "title": "Operasi Boolean — and, or, not",
+          "blockCount": 4,
+          "wordCount": 100,
+          "source": {
+            "doc": "library/stdtypes",
+            "docTitle": "Built-in Types",
+            "url": "https://docs.python.org/3.13/library/stdtypes.html#boolean-operations-and-or-not"
+          }
+        },
+        {
+          "id": "comparisons",
+          "title": "Perbandingan",
+          "blockCount": 8,
+          "wordCount": 238,
+          "source": {
+            "doc": "library/stdtypes",
+            "docTitle": "Built-in Types",
+            "url": "https://docs.python.org/3.13/library/stdtypes.html#comparisons"
+          }
+        },
+        {
+          "id": "numeric-types-int-float-complex",
+          "title": "Tipe Numerik — int, float, complex",
+          "blockCount": 11,
+          "wordCount": 613,
+          "source": {
+            "doc": "library/stdtypes",
+            "docTitle": "Built-in Types",
+            "url": "https://docs.python.org/3.13/library/stdtypes.html#numeric-types-int-float-complex"
+          }
+        },
+        {
+          "id": "boolean-type-bool",
+          "title": "Tipe Boolean - bool",
+          "blockCount": 5,
+          "wordCount": 133,
+          "source": {
+            "doc": "library/stdtypes",
+            "docTitle": "Built-in Types",
+            "url": "https://docs.python.org/3.13/library/stdtypes.html#boolean-type-bool"
+          }
+        }
+      ]
+    }
+  ]
+}

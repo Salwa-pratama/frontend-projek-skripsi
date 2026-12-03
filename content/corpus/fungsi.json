@@ -1,0 +1,889 @@
+{
+  "slug": "fungsi",
+  "order": 4,
+  "title": "Fungsi dengan def",
+  "subtitle": "Membungkus logika agar bisa dipakai ulang",
+  "phase": "Kontrol & Fungsi",
+  "level": "Menengah",
+  "minutes": 35,
+  "description": "Belajar mendefinisikan fungsi, memberi parameter, mengembalikan nilai, memakai argumen default dan keyword, serta menulis docstring yang baik.",
+  "objectives": [
+    "Mendefinisikan dan memanggil fungsi dengan def.",
+    "Menggunakan parameter posisional, keyword, default, dan variadic.",
+    "Memahami return, scope lokal, dan docstring.",
+    "Membaca sintaks formal function definitions di language reference."
+  ],
+  "keyPoints": [
+    "Fungsi tanpa return mengembalikan None.",
+    "Argumen default dievaluasi sekali saat fungsi didefinisikan, bukan setiap pemanggilan.",
+    "Keyword argument membuat pemanggilan lebih terbaca; *args dan **kwargs menampung argumen tak terbatas.",
+    "Docstring adalah string pertama di dalam fungsi dan bisa diakses lewat __doc__."
+  ],
+  "docVersion": "3.13",
+  "pipeline": "sphinx-json -> corpus-v1",
+  "sectionCount": 3,
+  "blockCount": 129,
+  "wordCount": 3745,
+  "sections": [
+    {
+      "id": "defining-functions",
+      "title": "Mendefinisikan Fungsi",
+      "source": {
+        "doc": "tutorial/controlflow",
+        "docTitle": "More Control Flow Tools",
+        "url": "https://docs.python.org/3.13/tutorial/controlflow.html#defining-functions"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Kita bisa membuat fungsi yang menuliskan deret Fibonacci sampai batas tertentu:",
+          "id": "defining-functions.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def fib(n):\n    \"\"\"Cetak deret Fibonacci kurang dari n.\"\"\"\n    a, b = 0, 1\n    while a < n:\n        print(a, end=\" \")\n        a, b = b, a + b\n    print()\n\nfib(2000)",
+          "id": "defining-functions.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Kata kunci `def` memperkenalkan sebuah *definisi* fungsi. Ia harus diikuti nama fungsi dan daftar parameter formal dalam tanda kurung. Pernyataan yang membentuk badan fungsi dimulai pada baris berikutnya, dan harus diindentasi.",
+          "id": "defining-functions.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Pernyataan pertama badan fungsi secara opsional bisa berupa literal string; literal string ini adalah string dokumentasi fungsi, atau *docstring*. (Informasi lebih lanjut tentang docstring bisa ditemukan di bagian String Dokumentasi.) Ada alat yang memakai docstring untuk otomatis menghasilkan dokumentasi daring atau cetak, atau untuk membiarkan pengguna menelusuri kode secara interaktif; merupakan praktik baik untuk menyertakan docstring dalam kode yang kamu tulis, jadi biasakanlah.",
+          "id": "defining-functions.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "*Eksekusi* sebuah fungsi memperkenalkan tabel simbol baru yang dipakai untuk variabel lokal fungsi tersebut. Lebih tepatnya, semua penugasan variabel di dalam fungsi menyimpan nilainya di tabel simbol lokal; sedangkan referensi variabel pertama-tama mencari di tabel simbol lokal, lalu di tabel simbol lokal fungsi yang membungkusnya, lalu di tabel simbol global, dan terakhir di tabel nama bawaan. Jadi, variabel global dan variabel fungsi pembungkus tidak bisa secara langsung diberi nilai di dalam sebuah fungsi (kecuali, untuk variabel global, disebutkan dalam pernyataan `global`, atau, untuk variabel fungsi pembungkus, disebutkan dalam pernyataan `nonlocal`), meskipun keduanya bisa dirujuk.",
+          "id": "defining-functions.4"
+        },
+        {
+          "type": "paragraph",
+          "md": "Parameter aktual (argumen) pada pemanggilan fungsi diperkenalkan di tabel simbol lokal fungsi yang dipanggil saat fungsi itu dipanggil; jadi, argumen dilewatkan memakai *call by value* (di mana *value* selalu berupa *referensi* objek, bukan nilai objeknya). Ketika sebuah fungsi memanggil fungsi lain, atau memanggil dirinya sendiri secara rekursif, tabel simbol lokal baru dibuat untuk pemanggilan tersebut.",
+          "id": "defining-functions.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "Definisi fungsi mengaitkan nama fungsi dengan objek fungsi di tabel simbol saat ini. Interpreter mengenali objek yang ditunjuk nama itu sebagai fungsi buatan pengguna. Nama lain juga bisa menunjuk objek fungsi yang sama dan bisa dipakai untuk mengakses fungsi tersebut:",
+          "id": "defining-functions.6"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def fib(n):\n    \"\"\"Cetak deret Fibonacci kurang dari n.\"\"\"\n    a, b = 0, 1\n    while a < n:\n        print(a, end=\" \")\n        a, b = b, a + b\n    print()\n\nprint(fib)  # objek fungsi\nf = fib     # beri nama lain untuk fungsi yang sama\nf(100)",
+          "id": "defining-functions.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "Berasal dari bahasa lain, kamu mungkin keberatan bahwa `fib` bukan fungsi melainkan prosedur karena tidak mengembalikan nilai. Faktanya, bahkan fungsi tanpa pernyataan `return` tetap mengembalikan nilai, meskipun nilainya membosankan. Nilai itu disebut `None` (nama bawaan). Penulisan nilai `None` biasanya ditekan oleh interpreter jika nilai itu satu-satunya yang ditulis. Kamu bisa melihatnya jika benar-benar ingin memakai `print()`:",
+          "id": "defining-functions.8"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def fib(n):\n    \"\"\"Cetak deret Fibonacci kurang dari n.\"\"\"\n    a, b = 0, 1\n    while a < n:\n        print(a, end=\" \")\n        a, b = b, a + b\n    print()\n\nfib(0)\nprint(fib(0))  # fungsi tanpa return menghasilkan None",
+          "id": "defining-functions.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "Mudah untuk menulis fungsi yang mengembalikan daftar bilangan deret Fibonacci, alih-alih mencetaknya:",
+          "id": "defining-functions.10"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def fib2(n):\n    \"\"\"Kembalikan list berisi deret Fibonacci sampai n.\"\"\"\n    hasil = []\n    a, b = 0, 1\n    while a < n:\n        hasil.append(a)\n        a, b = b, a + b\n    return hasil\n\nf100 = fib2(100)\nprint(f100)",
+          "id": "defining-functions.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "Contoh ini, seperti biasa, memperkenalkan beberapa fitur Python baru:",
+          "id": "defining-functions.12"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "Pernyataan `return` mengembalikan nilai dari sebuah fungsi. `return` tanpa argumen ekspresi mengembalikan `None`. Mencapai akhir fungsi juga mengembalikan `None`.",
+                "id": "defining-functions.13.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Pernyataan `result.append(a)` memanggil sebuah *metode* dari objek list `result`. Metode adalah fungsi yang 'dimiliki' sebuah objek dan dinamai `obj.methodname`, di mana `obj` adalah suatu objek (bisa berupa ekspresi), dan `methodname` adalah nama metode yang didefinisikan oleh tipe objek tersebut. Tipe berbeda mendefinisikan metode berbeda. Metode dari tipe berbeda boleh memiliki nama yang sama tanpa menimbulkan ambiguitas. (Kamu bisa mendefinisikan tipe dan metode objek sendiri memakai *kelas*, lihat Kelas.) Metode `append()` yang ditunjukkan pada contoh didefinisikan untuk objek list; ia menambahkan elemen baru di akhir list. Pada contoh ini ia setara dengan `result = result + [a]`, tetapi lebih efisien.",
+                "id": "defining-functions.13.i1.0"
+              }
+            ]
+          ],
+          "id": "defining-functions.13"
+        }
+      ],
+      "blockCount": 14,
+      "wordCount": 644
+    },
+    {
+      "id": "more-on-defining-functions",
+      "title": "Lebih Lanjut tentang Mendefinisikan Fungsi",
+      "source": {
+        "doc": "tutorial/controlflow",
+        "docTitle": "More Control Flow Tools",
+        "url": "https://docs.python.org/3.13/tutorial/controlflow.html#more-on-defining-functions"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Kamu juga bisa mendefinisikan fungsi dengan jumlah argumen yang bervariasi. Ada tiga bentuk, yang bisa dikombinasikan.",
+          "id": "more-on-defining-functions.0"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.1",
+          "text": "Nilai Argumen Default"
+        },
+        {
+          "type": "paragraph",
+          "md": "Bentuk yang paling berguna adalah menentukan nilai default untuk satu atau lebih argumen. Ini menciptakan fungsi yang bisa dipanggil dengan lebih sedikit argumen daripada yang didefinisikan. Sebagai contoh:",
+          "id": "more-on-defining-functions.2"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def tanya_ok(daftar_jawaban, percobaan=4, pengingat=\"Coba lagi!\"):\n    for jawaban in daftar_jawaban:\n        if jawaban in {\"y\", \"ye\", \"yes\"}:\n            return True\n        if jawaban in {\"n\", \"no\", \"nop\", \"nope\"}:\n            return False\n        percobaan -= 1\n        if percobaan < 0:\n            raise ValueError(\"jawaban pengguna tidak valid\")\n        print(pengingat)\n    return False\n\nprint(tanya_ok([\"mungkin\", \"y\"]))\nprint(tanya_ok([\"n\"]))",
+          "id": "more-on-defining-functions.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Fungsi ini bisa dipanggil dengan beberapa cara:",
+          "id": "more-on-defining-functions.4"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "hanya memberikan argumen wajib: `ask_ok('Do you really want to quit?')`",
+                "id": "more-on-defining-functions.5.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "memberikan salah satu argumen opsional: `ask_ok('OK to overwrite the file?', 2)`",
+                "id": "more-on-defining-functions.5.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "atau bahkan memberikan semua argumen: `ask_ok('OK to overwrite the file?', 2, 'Come on, only yes or no!')`",
+                "id": "more-on-defining-functions.5.i2.0"
+              }
+            ]
+          ],
+          "id": "more-on-defining-functions.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "Contoh ini juga memperkenalkan kata kunci `in`. Ini menguji apakah sebuah sekuens mengandung nilai tertentu.",
+          "id": "more-on-defining-functions.6"
+        },
+        {
+          "type": "paragraph",
+          "md": "Nilai default dievaluasi pada saat definisi fungsi, di lingkup *pendefinisian*, sehingga",
+          "id": "more-on-defining-functions.7"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "nilai_awal = 5\n\ndef f(arg=nilai_awal):\n    print(arg)\n\nnilai_awal = 6\nf()  # tetap memakai nilai 5 karena default dievaluasi saat fungsi didefinisikan",
+          "id": "more-on-defining-functions.8"
+        },
+        {
+          "type": "paragraph",
+          "md": "akan mencetak `5`.",
+          "id": "more-on-defining-functions.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "**Peringatan penting:** Nilai default hanya dievaluasi sekali. Ini membuat perbedaan ketika nilai default berupa objek yang mutable seperti list, dictionary, atau instance sebagian besar kelas. Misalnya, fungsi berikut mengakumulasi argumen yang dilewatkan kepadanya pada pemanggilan berikutnya:",
+          "id": "more-on-defining-functions.10"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def f(a, daftar=[]):\n    daftar.append(a)\n    return daftar\n\nprint(f(1))\nprint(f(2))\nprint(f(3))",
+          "id": "more-on-defining-functions.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ini akan mencetak",
+          "id": "more-on-defining-functions.12"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def f(a, daftar=[]):\n    daftar.append(a)\n    return daftar\n\n# Default list yang sama dipakai ulang pada setiap pemanggilan.\nprint(f(1))\nprint(f(2))\nprint(f(3))",
+          "id": "more-on-defining-functions.13"
+        },
+        {
+          "type": "paragraph",
+          "md": "Jika kamu tidak ingin nilai default dibagi antar pemanggilan berikutnya, kamu bisa menulis fungsi seperti ini:",
+          "id": "more-on-defining-functions.14"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def f(a, daftar=None):\n    if daftar is None:\n        daftar = []\n    daftar.append(a)\n    return daftar\n\nprint(f(1))\nprint(f(2))\nprint(f(3))",
+          "id": "more-on-defining-functions.15"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.16",
+          "text": "Argumen Kata Kunci"
+        },
+        {
+          "type": "paragraph",
+          "md": "Fungsi juga bisa dipanggil memakai argumen kata kunci dengan bentuk `kwarg=value`. Misalnya, fungsi berikut:",
+          "id": "more-on-defining-functions.17"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def beo(tegangan, keadaan=\"kaku\", aksi=\"bersuara\", jenis=\"Burung Biru Norwegia\"):\n    print(\"-- Burung ini tidak akan\", aksi, end=\" \")\n    print(\"jika diberi\", tegangan, \"volt.\")\n    print(\"-- Bulunya indah, jenis\", jenis)\n    print(\"-- Keadaannya\", keadaan, \"!\")\n\nbeo(1000)",
+          "id": "more-on-defining-functions.18"
+        },
+        {
+          "type": "paragraph",
+          "md": "menerima satu argumen wajib (`voltage`) dan tiga argumen opsional (`state`, `action`, dan `type`). Fungsi ini bisa dipanggil dengan salah satu cara berikut:",
+          "id": "more-on-defining-functions.19"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def beo(tegangan, keadaan=\"kaku\", aksi=\"bersuara\", jenis=\"Burung Biru Norwegia\"):\n    print(\"-- Burung ini tidak akan\", aksi, end=\" \")\n    print(\"jika diberi\", tegangan, \"volt.\")\n    print(\"-- Bulunya indah, jenis\", jenis)\n    print(\"-- Keadaannya\", keadaan, \"!\")\n\nbeo(1000)  # 1 argumen posisional\nbeo(tegangan=1000)  # 1 argumen kata kunci\nbeo(tegangan=1000000, aksi=\"VOOOOOM\")  # 2 argumen kata kunci\nbeo(aksi=\"VOOOOOM\", tegangan=1000000)  # urutan kata kunci bebas\nbeo(\"satu juta\", \"tanpa nyawa\", \"melompat\")  # 3 argumen posisional\nbeo(\"seribu\", keadaan=\"mendorong bunga daisy\")  # campuran",
+          "id": "more-on-defining-functions.20"
+        },
+        {
+          "type": "paragraph",
+          "md": "tetapi semua pemanggilan berikut tidak valid:",
+          "id": "more-on-defining-functions.21"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def beo(tegangan, keadaan=\"kaku\", aksi=\"bersuara\", jenis=\"Burung Biru Norwegia\"):\n    print(\"-- Burung ini tidak akan\", aksi, end=\" \")\n    print(\"jika diberi\", tegangan, \"volt.\")\n    print(\"-- Bulunya indah, jenis\", jenis)\n    print(\"-- Keadaannya\", keadaan, \"!\")\n\n# Pemanggilan berikut tidak valid dan akan menghasilkan error:\n# beo()                     # argumen wajib belum diberikan\n# beo(tegangan=5.0, \"mati\") # argumen posisional setelah kata kunci\n# beo(110, tegangan=220)    # nilai ganda untuk argumen yang sama\n# beo(aktor=\"John Cleese\")  # nama argumen tidak dikenal\n\nbeo(110, keadaan=\"mati\")  # contoh pemanggilan yang valid",
+          "id": "more-on-defining-functions.22"
+        },
+        {
+          "type": "paragraph",
+          "md": "Dalam pemanggilan fungsi, argumen kata kunci harus mengikuti argumen posisional. Semua argumen kata kunci yang dilewatkan harus cocok dengan salah satu argumen yang diterima fungsi (misalnya `actor` bukan argumen yang valid untuk fungsi `parrot`), dan urutannya tidak penting. Ini juga mencakup argumen non-opsional (misalnya `parrot(voltage=1000)` juga valid). Tidak ada argumen yang boleh menerima nilai lebih dari sekali. Berikut contoh yang gagal karena batasan ini:",
+          "id": "more-on-defining-functions.23"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def contoh_fungsi(a):\n    pass\n\n# Pemanggilan berikut akan menghasilkan TypeError karena a diisi dua kali:\n# contoh_fungsi(0, a=0)\n\ncontoh_fungsi(0)\nprint(\"Pemanggilan valid\")",
+          "id": "more-on-defining-functions.24"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ketika parameter formal terakhir berbentuk `**name`, ia menerima dictionary (lihat Tipe Mapping — dict) yang berisi semua argumen kata kunci kecuali yang bersesuaian dengan parameter formal. Ini bisa dikombinasikan dengan parameter formal berbentuk `*name` (dijelaskan di subbagian berikutnya) yang menerima tuple berisi argumen posisional di luar daftar parameter formal. (`*name` harus muncul sebelum `**name`.) Misalnya, jika kita mendefinisikan fungsi seperti ini:",
+          "id": "more-on-defining-functions.25"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def toko_keju(jenis, *arguments, **keywords):\n    print(\"-- Apakah Anda punya\", jenis, \"?\")\n    print(\"-- Maaf, stok\", jenis, \"habis\")\n    for arg in arguments:\n        print(arg)\n    print(\"-\" * 40)\n    for kw in keywords:\n        print(kw, \":\", keywords[kw])",
+          "id": "more-on-defining-functions.26"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ia bisa dipanggil seperti ini:",
+          "id": "more-on-defining-functions.27"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def toko_keju(jenis, *arguments, **keywords):\n    print(\"-- Apakah Anda punya\", jenis, \"?\")\n    print(\"-- Maaf, stok\", jenis, \"habis\")\n    for arg in arguments:\n        print(arg)\n    print(\"-\" * 40)\n    for kw in keywords:\n        print(kw, \":\", keywords[kw])\n\ntoko_keju(\n    \"Limburger\",\n    \"Sangat lembek, Tuan.\",\n    \"Benar-benar sangat lembek, Tuan.\",\n    penjaga_toko=\"Michael Palin\",\n    pelanggan=\"John Cleese\",\n    sketsa=\"Sketsa Toko Keju\",\n)",
+          "id": "more-on-defining-functions.28"
+        },
+        {
+          "type": "paragraph",
+          "md": "dan tentu saja ia akan mencetak:",
+          "id": "more-on-defining-functions.29"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def toko_keju(jenis, *arguments, **keywords):\n    print(\"-- Apakah Anda punya\", jenis, \"?\")\n    print(\"-- Maaf, stok\", jenis, \"habis\")\n    for arg in arguments:\n        print(arg)\n    print(\"-\" * 40)\n    for kw in keywords:\n        print(kw, \":\", keywords[kw])\n\ntoko_keju(\n    \"Limburger\",\n    \"Sangat lembek, Tuan.\",\n    \"Benar-benar sangat lembek, Tuan.\",\n    penjaga_toko=\"Michael Palin\",\n    pelanggan=\"John Cleese\",\n    sketsa=\"Sketsa Toko Keju\",\n)",
+          "id": "more-on-defining-functions.30"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perhatikan bahwa urutan pencetakan argumen kata kunci dijamin sesuai dengan urutan pemberiannya pada pemanggilan fungsi.",
+          "id": "more-on-defining-functions.31"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.32",
+          "text": "Parameter Khusus"
+        },
+        {
+          "type": "paragraph",
+          "md": "Secara bawaan, argumen bisa dilewatkan ke fungsi Python baik berdasarkan posisi maupun secara eksplisit berdasarkan kata kunci. Untuk keterbacaan dan performa, masuk akal membatasi cara argumen dilewatkan sehingga pengembang cukup melihat definisi fungsi untuk menentukan apakah item dilewatkan berdasarkan posisi, berdasarkan posisi atau kata kunci, atau berdasarkan kata kunci.",
+          "id": "more-on-defining-functions.33"
+        },
+        {
+          "type": "paragraph",
+          "md": "Definisi fungsi bisa terlihat seperti:",
+          "id": "more-on-defining-functions.34"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Bentuk umum parameter posisional dan keyword-only:\n# def f(pos1, pos2, /, pos_atau_kwd, *, kwd1, kwd2):\n#     ...\n#\n# pos1, pos2   : hanya bisa diisi secara posisional\n# pos_atau_kwd : bisa posisional atau kata kunci\n# kwd1, kwd2   : hanya bisa diisi dengan kata kunci\n\ndef f(pos1, pos2, /, pos_atau_kwd, *, kwd1, kwd2):\n    print(pos1, pos2, pos_atau_kwd, kwd1, kwd2)\n\nf(1, 2, 3, kwd1=4, kwd2=5)",
+          "id": "more-on-defining-functions.35"
+        },
+        {
+          "type": "paragraph",
+          "md": "di mana `/` dan `*` bersifat opsional. Jika dipakai, simbol ini menunjukkan jenis parameter berdasarkan cara argumen bisa dilewatkan ke fungsi: hanya-posisional, posisional-atau-kata-kunci, dan hanya-kata-kunci. Parameter kata kunci juga disebut parameter bernama.",
+          "id": "more-on-defining-functions.36"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "more-on-defining-functions.37",
+          "text": "Argumen Posisional-atau-Kata-Kunci"
+        },
+        {
+          "type": "paragraph",
+          "md": "Jika `/` dan `*` tidak ada dalam definisi fungsi, argumen bisa dilewatkan ke fungsi berdasarkan posisi atau berdasarkan kata kunci.",
+          "id": "more-on-defining-functions.38"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "more-on-defining-functions.39",
+          "text": "Parameter Hanya-Posisional"
+        },
+        {
+          "type": "paragraph",
+          "md": "Melihat ini sedikit lebih rinci, kamu bisa menandai parameter tertentu sebagai *hanya-posisional*. Jika *hanya-posisional*, urutan parameter penting, dan parameter tidak bisa dilewatkan berdasarkan kata kunci. Parameter hanya-posisional ditempatkan sebelum `/` (garis miring). `/` dipakai untuk memisahkan secara logis parameter hanya-posisional dari parameter lainnya. Jika tidak ada `/` dalam definisi fungsi, tidak ada parameter hanya-posisional.",
+          "id": "more-on-defining-functions.40"
+        },
+        {
+          "type": "paragraph",
+          "md": "Parameter setelah `/` bisa bersifat *posisional-atau-kata-kunci* atau *hanya-kata-kunci*.",
+          "id": "more-on-defining-functions.41"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "more-on-defining-functions.42",
+          "text": "Argumen Hanya-Kata-Kunci"
+        },
+        {
+          "type": "paragraph",
+          "md": "Untuk menandai parameter sebagai *hanya-kata-kunci*, yang menunjukkan parameter harus dilewatkan berdasarkan argumen kata kunci, letakkan `*` di daftar argumen tepat sebelum parameter *hanya-kata-kunci* pertama.",
+          "id": "more-on-defining-functions.43"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "more-on-defining-functions.44",
+          "text": "Contoh Fungsi"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perhatikan contoh definisi fungsi berikut dengan cermat pada penanda `/` dan `*`:",
+          "id": "more-on-defining-functions.45"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def argumen_biasa(arg):\n    print(arg)\n\ndef hanya_posisional(arg, /):\n    print(arg)\n\ndef hanya_kata_kunci(*, arg):\n    print(arg)\n\ndef gabungan(pos_only, /, standard, *, kwd_only):\n    print(pos_only, standard, kwd_only)\n\nargumen_biasa(2)\nhanya_posisional(1)\nhanya_kata_kunci(arg=3)\ngabungan(1, 2, kwd_only=3)",
+          "id": "more-on-defining-functions.46"
+        },
+        {
+          "type": "paragraph",
+          "md": "Definisi fungsi pertama, `standard_arg`, bentuk yang paling familier, tidak menempatkan batasan pada konvensi pemanggilan dan argumen bisa dilewatkan berdasarkan posisi atau kata kunci:",
+          "id": "more-on-defining-functions.47"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def argumen_biasa(arg):\n    print(arg)\n\nargumen_biasa(2)\nargumen_biasa(arg=2)",
+          "id": "more-on-defining-functions.48"
+        },
+        {
+          "type": "paragraph",
+          "md": "Fungsi kedua, `pos_only_arg`, dibatasi hanya memakai parameter posisional karena ada `/` dalam definisi fungsi:",
+          "id": "more-on-defining-functions.49"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def hanya_posisional(arg, /):\n    print(arg)\n\nhanya_posisional(1)\n\n# Pemanggilan berikut akan menghasilkan TypeError:\n# hanya_posisional(arg=1)",
+          "id": "more-on-defining-functions.50"
+        },
+        {
+          "type": "paragraph",
+          "md": "Fungsi ketiga, `kwd_only_arg`, hanya mengizinkan argumen kata kunci seperti ditunjukkan oleh `*` dalam definisi fungsi:",
+          "id": "more-on-defining-functions.51"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def hanya_kata_kunci(*, arg):\n    print(arg)\n\n# Pemanggilan berikut akan menghasilkan TypeError:\n# hanya_kata_kunci(3)\n\nhanya_kata_kunci(arg=3)",
+          "id": "more-on-defining-functions.52"
+        },
+        {
+          "type": "paragraph",
+          "md": "Dan yang terakhir memakai ketiga konvensi pemanggilan dalam satu definisi fungsi:",
+          "id": "more-on-defining-functions.53"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def gabungan(pos_only, /, standard, *, kwd_only):\n    print(pos_only, standard, kwd_only)\n\n# Pemanggilan berikut akan menghasilkan TypeError:\n# gabungan(1, 2, 3)\n# gabungan(pos_only=1, standard=2, kwd_only=3)\n\ngabungan(1, 2, kwd_only=3)\ngabungan(1, standard=2, kwd_only=3)",
+          "id": "more-on-defining-functions.54"
+        },
+        {
+          "type": "paragraph",
+          "md": "Terakhir, perhatikan definisi fungsi ini yang berpotensi bertabrakan antara argumen posisional `name` dan `**kwds` yang memiliki `name` sebagai kunci:",
+          "id": "more-on-defining-functions.55"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def foo(name, **kwds):\n    return \"name\" in kwds\n\nprint(foo(\"contoh\"))\nprint(foo(\"contoh\", nama=\"lain\"))",
+          "id": "more-on-defining-functions.56"
+        },
+        {
+          "type": "paragraph",
+          "md": "Tidak ada pemanggilan yang mungkin membuatnya mengembalikan `True` karena kata kunci `'name'` akan selalu terikat ke parameter pertama. Misalnya:",
+          "id": "more-on-defining-functions.57"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def foo(name, **kwds):\n    return \"name\" in kwds\n\n# Pemanggilan berikut akan menghasilkan TypeError karena name diisi dua kali:\n# foo(1, **{\"name\": 2})\n\nprint(foo(1))",
+          "id": "more-on-defining-functions.58"
+        },
+        {
+          "type": "paragraph",
+          "md": "Tetapi dengan memakai `/` (argumen hanya-posisional), hal itu mungkin karena `/` mengizinkan `name` sebagai argumen posisional dan `'name'` sebagai kunci dalam argumen kata kunci:",
+          "id": "more-on-defining-functions.59"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def foo(name, /, **kwds):\n    return \"name\" in kwds\n\nprint(foo(1, **{\"name\": 2}))",
+          "id": "more-on-defining-functions.60"
+        },
+        {
+          "type": "paragraph",
+          "md": "Dengan kata lain, nama parameter hanya-posisional bisa dipakai dalam `**kwds` tanpa ambiguitas.",
+          "id": "more-on-defining-functions.61"
+        },
+        {
+          "type": "heading",
+          "level": 4,
+          "id": "more-on-defining-functions.62",
+          "text": "Rangkuman"
+        },
+        {
+          "type": "paragraph",
+          "md": "Kasus penggunaan akan menentukan parameter mana yang dipakai dalam definisi fungsi:",
+          "id": "more-on-defining-functions.63"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def f(pos1, pos2, /, pos_atau_kwd, *, kwd1, kwd2):\n    print(pos1, pos2, pos_atau_kwd, kwd1, kwd2)\n\nf(1, 2, 3, kwd1=4, kwd2=5)",
+          "id": "more-on-defining-functions.64"
+        },
+        {
+          "type": "paragraph",
+          "md": "Sebagai panduan:",
+          "id": "more-on-defining-functions.65"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "Gunakan hanya-posisional jika kamu ingin nama parameter tidak tersedia bagi pengguna. Ini berguna ketika nama parameter tidak punya makna nyata, jika kamu ingin menegakkan urutan argumen saat fungsi dipanggil, atau jika kamu perlu menerima beberapa parameter posisional dan kata kunci arbitrer.",
+                "id": "more-on-defining-functions.66.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Gunakan hanya-kata-kunci ketika nama memiliki makna dan definisi fungsi lebih mudah dipahami dengan menyebutkan nama secara eksplisit, atau kamu ingin mencegah pengguna bergantung pada posisi argumen yang dilewatkan.",
+                "id": "more-on-defining-functions.66.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Untuk sebuah API, gunakan hanya-posisional untuk mencegah perubahan API yang merusak jika nama parameter diubah di masa depan.",
+                "id": "more-on-defining-functions.66.i2.0"
+              }
+            ]
+          ],
+          "id": "more-on-defining-functions.66"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.67",
+          "text": "Daftar Argumen Arbitrer"
+        },
+        {
+          "type": "paragraph",
+          "md": "Terakhir, opsi yang paling jarang dipakai adalah menentukan bahwa sebuah fungsi bisa dipanggil dengan jumlah argumen arbitrer. Argumen ini akan dibungkus dalam tuple (lihat Tuple dan Sekuens). Sebelum jumlah argumen yang bervariasi, nol atau lebih argumen normal bisa muncul.",
+          "id": "more-on-defining-functions.68"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "from io import StringIO\n\ndef tulis_banyak_item(berkas, pemisah, *args):\n    berkas.write(pemisah.join(args))\n\nbuffer = StringIO()\ntulis_banyak_item(buffer, \", \", \"apel\", \"jeruk\", \"mangga\")\nprint(buffer.getvalue())",
+          "id": "more-on-defining-functions.69"
+        },
+        {
+          "type": "paragraph",
+          "md": "Biasanya, argumen *variadik* ini berada di akhir daftar parameter formal, karena mereka menampung semua argumen input yang tersisa yang dilewatkan ke fungsi. Parameter formal apa pun yang muncul setelah parameter `*args` adalah argumen 'hanya-kata-kunci', artinya mereka hanya bisa dipakai sebagai kata kunci, bukan argumen posisional.",
+          "id": "more-on-defining-functions.70"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def gabung(*args, sep=\"/\"):\n    return sep.join(args)\n\nprint(gabung(\"bumi\", \"mars\", \"venus\"))\nprint(gabung(\"bumi\", \"mars\", \"venus\", sep=\".\"))",
+          "id": "more-on-defining-functions.71"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.72",
+          "text": "Membongkar Daftar Argumen"
+        },
+        {
+          "type": "paragraph",
+          "md": "Situasi sebaliknya terjadi ketika argumen sudah berada dalam list atau tuple tetapi perlu dibongkar untuk pemanggilan fungsi yang membutuhkan argumen posisional terpisah. Misalnya, fungsi bawaan `range()` mengharapkan argumen *start* dan *stop* terpisah. Jika keduanya tidak tersedia secara terpisah, tulis pemanggilan fungsi dengan operator `*` untuk membongkar argumen dari list atau tuple:",
+          "id": "more-on-defining-functions.73"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "print(list(range(3, 6)))  # pemanggilan normal dengan argumen terpisah\n\nargs = [3, 6]\nprint(list(range(*args)))  # argumen dibongkar dari list",
+          "id": "more-on-defining-functions.74"
+        },
+        {
+          "type": "paragraph",
+          "md": "Dengan cara yang sama, dictionary bisa memberikan argumen kata kunci dengan operator `**`:",
+          "id": "more-on-defining-functions.75"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def beo(tegangan, keadaan=\"kaku\", aksi=\"bersuara\"):\n    print(\"-- Burung ini tidak akan\", aksi, end=\" \")\n    print(\"jika diberi\", tegangan, \"volt.\", end=\" \")\n    print(\"Keadaannya\", keadaan, \"!\")\n\nd = {\"tegangan\": \"empat juta\", \"keadaan\": \"sudah mati\", \"aksi\": \"VOOM\"}\nbeo(**d)",
+          "id": "more-on-defining-functions.76"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.77",
+          "text": "Ekspresi Lambda"
+        },
+        {
+          "type": "paragraph",
+          "md": "Fungsi anonim kecil bisa dibuat dengan kata kunci `lambda`. Fungsi ini mengembalikan jumlah kedua argumennya: `lambda a, b: a+b`. Fungsi lambda bisa dipakai di mana pun objek fungsi dibutuhkan. Secara sintaksis mereka dibatasi pada satu ekspresi. Secara semantik, mereka hanyalah gula sintaksis untuk definisi fungsi normal. Seperti definisi fungsi bersarang, fungsi lambda bisa merujuk variabel dari lingkup yang membungkusnya:",
+          "id": "more-on-defining-functions.78"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def buat_penambah(n):\n    return lambda x: x + n\n\nf = buat_penambah(42)\nprint(f(0))\nprint(f(1))",
+          "id": "more-on-defining-functions.79"
+        },
+        {
+          "type": "paragraph",
+          "md": "Contoh di atas memakai ekspresi lambda untuk mengembalikan sebuah fungsi. Penggunaan lain adalah melewatkan fungsi kecil sebagai argumen. Misalnya, `list.sort()` menerima fungsi kunci pengurutan *key* yang bisa berupa fungsi lambda:",
+          "id": "more-on-defining-functions.80"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "pairs = [(1, \"satu\"), (2, \"dua\"), (3, \"tiga\"), (4, \"empat\")]\npairs.sort(key=lambda pair: pair[1])\nprint(pairs)",
+          "id": "more-on-defining-functions.81"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.82",
+          "text": "String Dokumentasi"
+        },
+        {
+          "type": "paragraph",
+          "md": "Berikut beberapa konvensi tentang isi dan pemformatan string dokumentasi.",
+          "id": "more-on-defining-functions.83"
+        },
+        {
+          "type": "paragraph",
+          "md": "Baris pertama sebaiknya selalu berupa ringkasan singkat dan padat tentang tujuan objek. Demi keringkasan, baris itu sebaiknya tidak menyebutkan nama atau tipe objek secara eksplisit, karena hal itu tersedia melalui cara lain (kecuali jika namanya kebetulan kata kerja yang menggambarkan operasi fungsi). Baris ini sebaiknya dimulai dengan huruf kapital dan diakhiri dengan titik.",
+          "id": "more-on-defining-functions.84"
+        },
+        {
+          "type": "paragraph",
+          "md": "Jika ada lebih banyak baris dalam string dokumentasi, baris kedua sebaiknya kosong, memisahkan secara visual ringkasan dari sisa deskripsi. Baris berikutnya sebaiknya berupa satu atau lebih paragraf yang menjelaskan konvensi pemanggilan objek, efek sampingnya, dan sebagainya.",
+          "id": "more-on-defining-functions.85"
+        },
+        {
+          "type": "paragraph",
+          "md": "Parser Python tidak membuang indentasi dari literal string multi-baris di Python, jadi alat yang memproses dokumentasi harus membuang indentasi jika diinginkan. Ini dilakukan memakai konvensi berikut. Baris non-kosong pertama *setelah* baris pertama string menentukan jumlah indentasi untuk seluruh string dokumentasi. (Kita tidak bisa memakai baris pertama karena umumnya ia berdampingan dengan tanda kutip pembuka string sehingga indentasinya tidak tampak dalam literal string.) Spasi 'setara' dengan indentasi ini kemudian dibuang dari awal semua baris string. Baris yang indentasinya lebih sedikit seharusnya tidak muncul, tetapi jika muncul semua spasi awalnya harus dibuang. Kesetaraan spasi sebaiknya diuji setelah ekspansi tab (menjadi 8 spasi, biasanya).",
+          "id": "more-on-defining-functions.86"
+        },
+        {
+          "type": "paragraph",
+          "md": "Berikut contoh docstring multi-baris:",
+          "id": "more-on-defining-functions.87"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def my_function():\n    \"\"\"Tidak melakukan apa pun, tetapi mendokumentasikannya.\n\n    Sungguh, fungsi ini tidak melakukan apa pun.\n    \"\"\"\n    pass\n\nprint(my_function.__doc__)",
+          "id": "more-on-defining-functions.88"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-defining-functions.89",
+          "text": "Anotasi Fungsi"
+        },
+        {
+          "type": "paragraph",
+          "md": "Anotasi fungsi adalah informasi metadata yang sepenuhnya opsional tentang tipe yang dipakai fungsi buatan pengguna (lihat **PEP 3107** dan **PEP 484** untuk informasi lebih lanjut).",
+          "id": "more-on-defining-functions.90"
+        },
+        {
+          "type": "paragraph",
+          "md": "Anotasi disimpan dalam atribut `__annotations__` fungsi sebagai dictionary dan tidak berpengaruh pada bagian lain fungsi. Anotasi parameter didefinisikan oleh titik dua setelah nama parameter, diikuti ekspresi yang mengevaluasi nilai anotasi. Anotasi nilai kembalian didefinisikan oleh literal `->`, diikuti ekspresi, di antara daftar parameter dan titik dua yang menandakan akhir pernyataan `def`. Contoh berikut memiliki argumen wajib, argumen opsional, dan nilai kembalian yang dianotasi:",
+          "id": "more-on-defining-functions.91"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def f(daging: str, telur: str = \"telur\") -> str:\n    print(\"Anotasi:\", f.__annotations__)\n    print(\"Argumen:\", daging, telur)\n    return daging + \" dan \" + telur\n\nprint(f(\"spam\"))",
+          "id": "more-on-defining-functions.92"
+        }
+      ],
+      "blockCount": 93,
+      "wordCount": 2215
+    },
+    {
+      "id": "function-definitions",
+      "title": "Definisi Fungsi",
+      "source": {
+        "doc": "reference/compound_stmts",
+        "docTitle": "Compound statements",
+        "url": "https://docs.python.org/3.13/reference/compound_stmts.html#function-definitions"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Definisi fungsi mendefinisikan objek fungsi buatan pengguna (lihat bagian Hierarki tipe standar):",
+          "id": "function-definitions.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Bentuk umum definisi fungsi:\n# def nama_fungsi(parameter):\n#     blok_kode\n#\n# Parameter bisa memiliki nilai default, anotasi tipe, dan nilai balik.\n\ndef sapa(nama: str = \"Dunia\") -> str:\n    return f\"Halo, {nama}!\"\n\nprint(sapa())\nprint(sapa(\"Python\"))",
+          "id": "function-definitions.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Definisi fungsi adalah pernyataan yang dapat dieksekusi. Eksekusinya mengikat nama fungsi di namespace lokal saat ini ke objek fungsi (pembungkus kode yang dapat dieksekusi untuk fungsi tersebut). Objek fungsi ini berisi referensi ke namespace global saat ini sebagai namespace global yang akan dipakai saat fungsi dipanggil.",
+          "id": "function-definitions.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Definisi fungsi tidak mengeksekusi badan fungsi; badan fungsi baru dieksekusi ketika fungsi dipanggil.",
+          "id": "function-definitions.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Definisi fungsi bisa dibungkus oleh satu atau lebih ekspresi dekorator. Ekspresi dekorator dievaluasi saat fungsi didefinisikan, di lingkup yang berisi definisi fungsi. Hasilnya harus berupa callable, yang dipanggil dengan objek fungsi sebagai satu-satunya argumen. Nilai yang dikembalikan diikat ke nama fungsi alih-alih objek fungsi. Beberapa dekorator diterapkan secara bersarang. Misalnya, kode berikut",
+          "id": "function-definitions.4"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def f1(arg):\n    def dekorator(func):\n        def pembungkus():\n            print(\"Argumen dekorator:\", arg)\n            return func()\n        return pembungkus\n    return dekorator\n\ndef f2(func):\n    def pembungkus():\n        print(\"Dekorator f2\")\n        return func()\n    return pembungkus\n\n@f1(\"contoh\")\n@f2\ndef func():\n    print(\"Fungsi dijalankan\")\n\nfunc()",
+          "id": "function-definitions.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "secara kasar setara dengan",
+          "id": "function-definitions.6"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def f1(arg):\n    def dekorator(func):\n        def pembungkus():\n            print(\"Argumen dekorator:\", arg)\n            return func()\n        return pembungkus\n    return dekorator\n\ndef f2(func):\n    def pembungkus():\n        print(\"Dekorator f2\")\n        return func()\n    return pembungkus\n\ndef func():\n    print(\"Fungsi dijalankan\")\n\n# Bentuk manual yang setara dengan penggunaan @f1(\"contoh\") dan @f2\nfunc = f1(\"contoh\")(f2(func))\nfunc()",
+          "id": "function-definitions.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "kecuali bahwa fungsi aslinya tidak sementara diikat ke nama `func`.",
+          "id": "function-definitions.8"
+        },
+        {
+          "type": "note",
+          "kind": "versionchanged",
+          "md": "Diubah pada versi 3.9: Fungsi bisa didekorasi dengan `assignment_expression` yang valid. Sebelumnya, tata bahasanya jauh lebih ketat; lihat **PEP 614** untuk detailnya.",
+          "id": "function-definitions.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "Daftar parameter tipe bisa diberikan dalam tanda kurung siku di antara nama fungsi dan tanda kurung buka daftar parameternya. Ini menunjukkan kepada pemeriksa tipe statis bahwa fungsi tersebut generik. Saat runtime, parameter tipe bisa diambil dari atribut `__type_params__` fungsi. Lihat Fungsi generik untuk informasi lebih lanjut.",
+          "id": "function-definitions.10"
+        },
+        {
+          "type": "note",
+          "kind": "versionchanged",
+          "md": "Diubah pada versi 3.12: Daftar parameter tipe baru ada di Python 3.12.",
+          "id": "function-definitions.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ketika satu atau lebih parameter berbentuk *parameter* `=` *ekspresi*, fungsi dikatakan memiliki 'nilai parameter default.' Untuk parameter dengan nilai default, argumen yang bersesuaian boleh dihilangkan dari pemanggilan, dalam hal ini nilai default parameter disubstitusikan. Jika sebuah parameter memiliki nilai default, semua parameter berikutnya sampai `*` juga harus memiliki nilai default — ini batasan sintaksis yang tidak dinyatakan oleh tata bahasa.",
+          "id": "function-definitions.12"
+        },
+        {
+          "type": "paragraph",
+          "md": "**Nilai parameter default dievaluasi dari kiri ke kanan saat definisi fungsi dieksekusi.** Ini berarti ekspresi dievaluasi sekali, saat fungsi didefinisikan, dan nilai 'yang sudah dihitung' yang sama dipakai untuk setiap pemanggilan. Ini sangat penting untuk dipahami ketika nilai parameter default berupa objek mutable, seperti list atau dictionary: jika fungsi memodifikasi objek itu (misalnya dengan menambahkan item ke list), nilai parameter default ikut termodifikasi. Ini umumnya bukan yang dimaksudkan. Cara mengatasinya adalah memakai `None` sebagai default, dan mengujinya secara eksplisit di badan fungsi, misalnya:",
+          "id": "function-definitions.13"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "def apa_yang_ada_di_tv(penguin=None):\n    if penguin is None:\n        penguin = []\n    penguin.append(\"properti kebun binatang\")\n    return penguin\n\nprint(apa_yang_ada_di_tv())\nprint(apa_yang_ada_di_tv([\"es krim\"]))",
+          "id": "function-definitions.14"
+        },
+        {
+          "type": "paragraph",
+          "md": "Semantik pemanggilan fungsi dijelaskan lebih rinci di bagian Pemanggilan. Pemanggilan fungsi selalu menugaskan nilai ke semua parameter yang disebutkan dalam daftar parameter, baik dari argumen posisional, argumen kata kunci, maupun nilai default. Jika bentuk `*identifier` ada, ia diinisialisasi menjadi tuple yang menerima parameter posisional berlebih, dengan nilai bawaan tuple kosong. Jika bentuk `**identifier` ada, ia diinisialisasi menjadi mapping terurut baru yang menerima argumen kata kunci berlebih, dengan nilai bawaan mapping kosong baru bertipe sama. Parameter setelah `*` atau `*identifier` adalah parameter hanya-kata-kunci dan hanya boleh dilewatkan melalui argumen kata kunci. Parameter sebelum `/` adalah parameter hanya-posisional dan hanya boleh dilewatkan melalui argumen posisional.",
+          "id": "function-definitions.15"
+        },
+        {
+          "type": "note",
+          "kind": "versionchanged",
+          "md": "Diubah pada versi 3.8: Sintaks parameter fungsi `/` bisa dipakai untuk menunjukkan parameter hanya-posisional. Lihat **PEP 570** untuk detailnya.",
+          "id": "function-definitions.16"
+        },
+        {
+          "type": "paragraph",
+          "md": "Parameter bisa memiliki anotasi berbentuk `: expression` setelah nama parameter. Parameter apa pun bisa memiliki anotasi, bahkan yang berbentuk `*identifier` atau `**identifier`. (Sebagai kasus khusus, parameter berbentuk `*identifier` bisa memiliki anotasi `: *expression`.) Fungsi bisa memiliki anotasi 'return' berbentuk `-> expression` setelah daftar parameter. Anotasi ini bisa berupa ekspresi Python yang valid. Kehadiran anotasi tidak mengubah semantik fungsi. Nilai anotasi tersedia sebagai nilai dictionary yang dikunci oleh nama parameter di atribut `__annotations__` objek fungsi. Jika impor `annotations` dari `__future__` dipakai, anotasi dipertahankan sebagai string saat runtime, yang memungkinkan evaluasi tertunda. Jika tidak, anotasi dievaluasi saat definisi fungsi dieksekusi. Dalam kasus ini anotasi bisa dievaluasi dalam urutan yang berbeda dari kemunculannya di kode sumber.",
+          "id": "function-definitions.17"
+        },
+        {
+          "type": "note",
+          "kind": "versionchanged",
+          "md": "Diubah pada versi 3.11: Parameter berbentuk `*identifier` bisa memiliki anotasi `: *expression`. Lihat **PEP 646**.",
+          "id": "function-definitions.18"
+        },
+        {
+          "type": "paragraph",
+          "md": "Kamu juga bisa membuat fungsi anonim (fungsi yang tidak terikat ke nama), untuk dipakai langsung dalam ekspresi. Ini memakai ekspresi lambda, dijelaskan di bagian Lambda. Perhatikan bahwa ekspresi lambda hanyalah singkatan untuk definisi fungsi yang disederhanakan; fungsi yang didefinisikan dalam pernyataan `def` bisa dilewatkan atau ditugaskan ke nama lain seperti halnya fungsi yang didefinisikan oleh ekspresi lambda. Bentuk `def` sebenarnya lebih kuat karena memungkinkan eksekusi beberapa pernyataan dan anotasi.",
+          "id": "function-definitions.19"
+        },
+        {
+          "type": "paragraph",
+          "md": "**Catatan programmer:** Fungsi adalah objek kelas satu. Pernyataan `def` yang dieksekusi di dalam definisi fungsi mendefinisikan fungsi lokal yang bisa dikembalikan atau dilewatkan. Variabel bebas yang dipakai dalam fungsi bersarang bisa mengakses variabel lokal dari fungsi yang berisi def. Lihat bagian penamaan untuk detailnya.",
+          "id": "function-definitions.20"
+        },
+        {
+          "type": "admonition",
+          "kind": "seealso",
+          "title": "Lihat juga",
+          "blocks": [
+            {
+              "type": "definition",
+              "items": [
+                {
+                  "term": "**PEP 3107** - Function Annotations",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Spesifikasi asli untuk anotasi fungsi.",
+                      "id": "function-definitions.21.0.d0.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "**PEP 484** - Type Hints",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Definisi makna standar untuk anotasi: type hints.",
+                      "id": "function-definitions.21.0.d1.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "**PEP 526** - Syntax for Variable Annotations",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Kemampuan memberi type hint pada deklarasi variabel, termasuk variabel kelas dan variabel instance.",
+                      "id": "function-definitions.21.0.d2.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "**PEP 563** - Postponed Evaluation of Annotations",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Dukungan referensi maju (forward reference) dalam anotasi dengan mempertahankan anotasi dalam bentuk string saat runtime alih-alih evaluasi langsung.",
+                      "id": "function-definitions.21.0.d3.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "**PEP 318** - Decorators for Functions and Methods",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Dekorator fungsi dan metode diperkenalkan. Dekorator kelas diperkenalkan di **PEP 3129**.",
+                      "id": "function-definitions.21.0.d4.0"
+                    }
+                  ]
+                }
+              ],
+              "id": "function-definitions.21.0"
+            }
+          ],
+          "id": "function-definitions.21"
+        }
+      ],
+      "blockCount": 22,
+      "wordCount": 886
+    }
+  ]
+}

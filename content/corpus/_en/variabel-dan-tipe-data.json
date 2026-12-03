@@ -1,0 +1,950 @@
+{
+  "slug": "variabel-dan-tipe-data",
+  "order": 1,
+  "title": "Variabel & Tipe Data",
+  "subtitle": "Menyimpan nilai, mengenali tipe, dan melakukan operasi dasar",
+  "phase": "Fondasi",
+  "level": "Pemula",
+  "minutes": 25,
+  "description": "Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.",
+  "objectives": [
+    "Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.",
+    "Mengenali tipe data dasar: int, float, str, dan bool.",
+    "Melakukan operasi aritmetika, perbandingan, dan operasi boolean.",
+    "Memahami konsep truth value serta konversi tipe dasar."
+  ],
+  "keyPoints": [
+    "Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.",
+    "Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.",
+    "Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.",
+    "Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy."
+  ],
+  "docVersion": "3.13",
+  "sections": [
+    {
+      "id": "numbers",
+      "title": "Numbers",
+      "source": {
+        "doc": "tutorial/introduction",
+        "docTitle": "An Informal Introduction to Python",
+        "url": "https://docs.python.org/3.13/tutorial/introduction.html#numbers"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "The interpreter acts as a simple calculator: you can type an expression at it\nand it will write the value. Expression syntax is straightforward: the\noperators `+`, `-`, `*` and `/` can be used to perform\narithmetic; parentheses (`()`) can be used for grouping.\nFor example:",
+          "id": "numbers.0"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> 2 + 2\n4\n>>> 50 - 5*6\n20\n>>> (50 - 5*6) / 4\n5.0\n>>> 8 / 5  # division always returns a floating-point number\n1.6",
+          "id": "numbers.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "The integer numbers (e.g. `2`, `4`, `20`) have type `int`,\nthe ones with a fractional part (e.g. `5.0`, `1.6`) have type\n`float`. We will see more about numeric types later in the tutorial.",
+          "id": "numbers.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Division (`/`) always returns a float. To do floor division and\nget an integer result you can use the `//` operator; to calculate\nthe remainder you can use `%`:",
+          "id": "numbers.3"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> 17 / 3  # classic division returns a float\n5.666666666666667\n>>>\n>>> 17 // 3  # floor division discards the fractional part\n5\n>>> 17 % 3  # the % operator returns the remainder of the division\n2\n>>> 5 * 3 + 2  # floored quotient * divisor + remainder\n17",
+          "id": "numbers.4"
+        },
+        {
+          "type": "paragraph",
+          "md": "With Python, it is possible to use the `**` operator to calculate powers :",
+          "id": "numbers.5"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> 5 ** 2  # 5 squared\n25\n>>> 2 ** 7  # 2 to the power of 7\n128",
+          "id": "numbers.6"
+        },
+        {
+          "type": "paragraph",
+          "md": "The equal sign (`=`) is used to assign a value to a variable. Afterwards, no\nresult is displayed before the next interactive prompt:",
+          "id": "numbers.7"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> width = 20\n>>> height = 5 * 9\n>>> width * height\n900",
+          "id": "numbers.8"
+        },
+        {
+          "type": "paragraph",
+          "md": "If a variable is not “defined” (assigned a value), trying to use it will\ngive you an error:",
+          "id": "numbers.9"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> n  # try to access an undefined variable\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nNameError: name 'n' is not defined",
+          "id": "numbers.10"
+        },
+        {
+          "type": "paragraph",
+          "md": "There is full support for floating point; operators with mixed type operands\nconvert the integer operand to floating point:",
+          "id": "numbers.11"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> 4 * 3.75 - 1\n14.0",
+          "id": "numbers.12"
+        },
+        {
+          "type": "paragraph",
+          "md": "In interactive mode, the last printed expression is assigned to the variable\n`_`. This means that when you are using Python as a desk calculator, it is\nsomewhat easier to continue calculations, for example:",
+          "id": "numbers.13"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> tax = 12.5 / 100\n>>> price = 100.50\n>>> price * tax\n12.5625\n>>> price + _\n113.0625\n>>> round(_, 2)\n113.06",
+          "id": "numbers.14"
+        },
+        {
+          "type": "paragraph",
+          "md": "This variable should be treated as read-only by the user. Don’t explicitly\nassign a value to it — you would create an independent local variable with the\nsame name masking the built-in variable with its magic behavior.",
+          "id": "numbers.15"
+        },
+        {
+          "type": "paragraph",
+          "md": "In addition to `int` and `float`, Python supports other types of\nnumbers, such as `Decimal` and `Fraction`.\nPython also has built-in support for complex numbers,\nand uses the `j` or `J` suffix to indicate the imaginary part\n(e.g. `3+5j`).",
+          "id": "numbers.16"
+        }
+      ]
+    },
+    {
+      "id": "text",
+      "title": "Text",
+      "source": {
+        "doc": "tutorial/introduction",
+        "docTitle": "An Informal Introduction to Python",
+        "url": "https://docs.python.org/3.13/tutorial/introduction.html#text"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Python can manipulate text (represented by type `str`, so-called\n“strings”) as well as numbers. This includes characters “`!`”, words\n“`rabbit`”, names “`Paris`”, sentences “`Got your back.`”, etc.\n“`Yay! :)`”. They can be enclosed in single quotes (`'...'`) or double\nquotes (`\"...\"`) with the same result .",
+          "id": "text.0"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> 'spam eggs'  # single quotes\n'spam eggs'\n>>> \"Paris rabbit got your back :)! Yay!\"  # double quotes\n'Paris rabbit got your back :)! Yay!'\n>>> '1975'  # digits and numerals enclosed in quotes are also strings\n'1975'",
+          "id": "text.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "To quote a quote, we need to “escape” it, by preceding it with `\\`.\nAlternatively, we can use the other type of quotation marks:",
+          "id": "text.2"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> 'doesn\\'t'  # use \\' to escape the single quote...\n\"doesn't\"\n>>> \"doesn't\"  # ...or use double quotes instead\n\"doesn't\"\n>>> '\"Yes,\" they said.'\n'\"Yes,\" they said.'\n>>> \"\\\"Yes,\\\" they said.\"\n'\"Yes,\" they said.'\n>>> '\"Isn\\'t,\" they said.'\n'\"Isn\\'t,\" they said.'",
+          "id": "text.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "In the Python shell, the string definition and output string can look\ndifferent. The `print()` function produces a more readable output, by\nomitting the enclosing quotes and by printing escaped and special characters:",
+          "id": "text.4"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> s = 'First line.\\nSecond line.'  # \\n means newline\n>>> s  # without print(), special characters are included in the string\n'First line.\\nSecond line.'\n>>> print(s)  # with print(), special characters are interpreted, so \\n produces new line\nFirst line.\nSecond line.",
+          "id": "text.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "If you don’t want characters prefaced by `\\` to be interpreted as\nspecial characters, you can use *raw strings* by adding an `r` before\nthe first quote:",
+          "id": "text.6"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> print('C:\\some\\name')  # here \\n means newline!\nC:\\some\name\n>>> print(r'C:\\some\\name')  # note the r before the quote\nC:\\some\\name",
+          "id": "text.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "There is one subtle aspect to raw strings: a raw string may not end in\nan odd number of `\\` characters; see\nthe FAQ entry for more information\nand workarounds.",
+          "id": "text.8"
+        },
+        {
+          "type": "paragraph",
+          "md": "String literals can span multiple lines. One way is using triple-quotes:\n`\"\"\"...\"\"\"` or `'''...'''`. End-of-line characters are automatically\nincluded in the string, but it’s possible to prevent this by adding a `\\` at\nthe end of the line. In the following example, the initial newline is not\nincluded:",
+          "id": "text.9"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> print(\"\"\"\\\n... Usage: thingy [OPTIONS]\n...      -h                        Display this usage message\n...      -H hostname               Hostname to connect to\n... \"\"\")\nUsage: thingy [OPTIONS]\n     -h                        Display this usage message\n     -H hostname               Hostname to connect to\n\n>>>",
+          "id": "text.10"
+        },
+        {
+          "type": "paragraph",
+          "md": "Strings can be concatenated (glued together) with the `+` operator, and\nrepeated with `*`:",
+          "id": "text.11"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> # 3 times 'un', followed by 'ium'\n>>> 3 * 'un' + 'ium'\n'unununium'",
+          "id": "text.12"
+        },
+        {
+          "type": "paragraph",
+          "md": "Two or more *string literals* (i.e. the ones enclosed between quotes) next\nto each other are automatically concatenated.",
+          "id": "text.13"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> 'Py' 'thon'\n'Python'",
+          "id": "text.14"
+        },
+        {
+          "type": "paragraph",
+          "md": "This feature is particularly useful when you want to break long strings:",
+          "id": "text.15"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> text = ('Put several strings within parentheses '\n...         'to have them joined together.')\n>>> text\n'Put several strings within parentheses to have them joined together.'",
+          "id": "text.16"
+        },
+        {
+          "type": "paragraph",
+          "md": "This only works with two literals though, not with variables or expressions:",
+          "id": "text.17"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> prefix = 'Py'\n>>> prefix 'thon'  # can't concatenate a variable and a string literal\n  File \"<stdin>\", line 1\n    prefix 'thon'\n           ^^^^^^\nSyntaxError: invalid syntax\n>>> ('un' * 3) 'ium'\n  File \"<stdin>\", line 1\n    ('un' * 3) 'ium'\n               ^^^^^\nSyntaxError: invalid syntax",
+          "id": "text.18"
+        },
+        {
+          "type": "paragraph",
+          "md": "If you want to concatenate variables or a variable and a literal, use `+`:",
+          "id": "text.19"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> prefix + 'thon'\n'Python'",
+          "id": "text.20"
+        },
+        {
+          "type": "paragraph",
+          "md": "Strings can be *indexed* (subscripted), with the first character having index 0.\nThere is no separate character type; a character is simply a string of size\none:",
+          "id": "text.21"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> word = 'Python'\n>>> word[0]  # character in position 0\n'P'\n>>> word[5]  # character in position 5\n'n'",
+          "id": "text.22"
+        },
+        {
+          "type": "paragraph",
+          "md": "Indices may also be negative numbers, to start counting from the right:",
+          "id": "text.23"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> word[-1]  # last character\n'n'\n>>> word[-2]  # second-last character\n'o'\n>>> word[-6]\n'P'",
+          "id": "text.24"
+        },
+        {
+          "type": "paragraph",
+          "md": "Note that since -0 is the same as 0, negative indices start from -1.",
+          "id": "text.25"
+        },
+        {
+          "type": "paragraph",
+          "md": "In addition to indexing, *slicing* is also supported. While indexing is used\nto obtain individual characters, *slicing* allows you to obtain a substring:",
+          "id": "text.26"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> word[0:2]  # characters from position 0 (included) to 2 (excluded)\n'Py'\n>>> word[2:5]  # characters from position 2 (included) to 5 (excluded)\n'tho'",
+          "id": "text.27"
+        },
+        {
+          "type": "paragraph",
+          "md": "Slice indices have useful defaults; an omitted first index defaults to zero, an\nomitted second index defaults to the size of the string being sliced.",
+          "id": "text.28"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> word[:2]   # character from the beginning to position 2 (excluded)\n'Py'\n>>> word[4:]   # characters from position 4 (included) to the end\n'on'\n>>> word[-2:]  # characters from the second-last (included) to the end\n'on'",
+          "id": "text.29"
+        },
+        {
+          "type": "paragraph",
+          "md": "Note how the start is always included, and the end always excluded. This\nmakes sure that `s[:i] + s[i:]` is always equal to `s`:",
+          "id": "text.30"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> word[:2] + word[2:]\n'Python'\n>>> word[:4] + word[4:]\n'Python'",
+          "id": "text.31"
+        },
+        {
+          "type": "paragraph",
+          "md": "One way to remember how slices work is to think of the indices as pointing\n*between* characters, with the left edge of the first character numbered 0.\nThen the right edge of the last character of a string of *n* characters has\nindex *n*, for example:",
+          "id": "text.32"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": " +---+---+---+---+---+---+\n | P | y | t | h | o | n |\n +---+---+---+---+---+---+\n 0   1   2   3   4   5   6\n-6  -5  -4  -3  -2  -1",
+          "id": "text.33"
+        },
+        {
+          "type": "paragraph",
+          "md": "The first row of numbers gives the position of the indices 0…6 in the string;\nthe second row gives the corresponding negative indices. The slice from *i* to\n*j* consists of all characters between the edges labeled *i* and *j*,\nrespectively.",
+          "id": "text.34"
+        },
+        {
+          "type": "paragraph",
+          "md": "For non-negative indices, the length of a slice is the difference of the\nindices, if both are within bounds. For example, the length of `word[1:3]` is\n2.",
+          "id": "text.35"
+        },
+        {
+          "type": "paragraph",
+          "md": "Attempting to use an index that is too large will result in an error:",
+          "id": "text.36"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> word[42]  # the word only has 6 characters\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nIndexError: string index out of range",
+          "id": "text.37"
+        },
+        {
+          "type": "paragraph",
+          "md": "However, out of range slice indexes are handled gracefully when used for\nslicing:",
+          "id": "text.38"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> word[4:42]\n'on'\n>>> word[42:]\n''",
+          "id": "text.39"
+        },
+        {
+          "type": "paragraph",
+          "md": "Python strings cannot be changed — they are immutable.\nTherefore, assigning to an indexed position in the string results in an error:",
+          "id": "text.40"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> word[0] = 'J'\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: 'str' object does not support item assignment\n>>> word[2:] = 'py'\nTraceback (most recent call last):\n  File \"<stdin>\", line 1, in <module>\nTypeError: 'str' object does not support item assignment",
+          "id": "text.41"
+        },
+        {
+          "type": "paragraph",
+          "md": "If you need a different string, you should create a new one:",
+          "id": "text.42"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> 'J' + word[1:]\n'Jython'\n>>> word[:2] + 'py'\n'Pypy'",
+          "id": "text.43"
+        },
+        {
+          "type": "paragraph",
+          "md": "The built-in function `len()` returns the length of a string:",
+          "id": "text.44"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> s = 'supercalifragilisticexpialidocious'\n>>> len(s)\n34",
+          "id": "text.45"
+        },
+        {
+          "type": "admonition",
+          "kind": "seealso",
+          "title": "See also",
+          "blocks": [
+            {
+              "type": "definition",
+              "items": [
+                {
+                  "term": "Text Sequence Type — str",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Strings are examples of *sequence types*, and support the common\noperations supported by such types.",
+                      "id": "text.46.0.d0.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "String Methods",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Strings support a large number of methods for\nbasic transformations and searching.",
+                      "id": "text.46.0.d1.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "f-strings",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "String literals that have embedded expressions.",
+                      "id": "text.46.0.d2.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "formatstrings",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Information about string formatting with `str.format()`.",
+                      "id": "text.46.0.d3.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "printf-style String Formatting",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "The old formatting operations invoked when strings are\nthe left operand of the `%` operator are described in more detail here.",
+                      "id": "text.46.0.d4.0"
+                    }
+                  ]
+                }
+              ],
+              "id": "text.46.0"
+            }
+          ],
+          "id": "text.46"
+        }
+      ]
+    },
+    {
+      "id": "truth-value-testing",
+      "title": "Truth Value Testing",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#truth-value-testing"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Any object can be tested for truth value, for use in an `if` or\n`while` condition or as operand of the Boolean operations below.",
+          "id": "truth-value-testing.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "By default, an object is considered true unless its class defines either a\n`__bool__()` method that returns `False` or a\n`__len__()` method that\nreturns zero, when called with the object.  Here are most of the built-in\nobjects considered false:",
+          "id": "truth-value-testing.1"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "constants defined to be false: `None` and `False`",
+                "id": "truth-value-testing.2.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "zero of any numeric type: `0`, `0.0`, `0j`, `Decimal(0)`,\n`Fraction(0, 1)`",
+                "id": "truth-value-testing.2.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "empty sequences and collections: `''`, `()`, `[]`, `{}`, `set()`,\n`range(0)`",
+                "id": "truth-value-testing.2.i2.0"
+              }
+            ]
+          ],
+          "id": "truth-value-testing.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Operations and built-in functions that have a Boolean result always return `0`\nor `False` for false and `1` or `True` for true, unless otherwise stated.\n(Important exception: the Boolean operations `or` and `and` always return\none of their operands.)",
+          "id": "truth-value-testing.3"
+        }
+      ]
+    },
+    {
+      "id": "boolean-operations-and-or-not",
+      "title": "Boolean Operations — and , or , not",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#boolean-operations-and-or-not"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "These are the Boolean operations, ordered by ascending priority:",
+          "id": "boolean-operations-and-or-not.0"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Operation",
+            "Result",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "x or y",
+              "if x is true, then x, else\ny",
+              "(1)"
+            ],
+            [
+              "x and y",
+              "if x is false, then x, else\ny",
+              "(2)"
+            ],
+            [
+              "not x",
+              "if x is false, then True,\nelse False",
+              "(3)"
+            ]
+          ],
+          "id": "boolean-operations-and-or-not.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Notes:",
+          "id": "boolean-operations-and-or-not.2"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "This is a short-circuit operator, so it only evaluates the second\nargument if the first one is false.",
+                "id": "boolean-operations-and-or-not.3.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "This is a short-circuit operator, so it only evaluates the second\nargument if the first one is true.",
+                "id": "boolean-operations-and-or-not.3.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "`not` has a lower priority than non-Boolean operators, so `not a == b` is\ninterpreted as `not (a == b)`, and `a == not b` is a syntax error.",
+                "id": "boolean-operations-and-or-not.3.i2.0"
+              }
+            ]
+          ],
+          "id": "boolean-operations-and-or-not.3"
+        }
+      ]
+    },
+    {
+      "id": "comparisons",
+      "title": "Comparisons",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#comparisons"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "There are eight comparison operations in Python. They all have the same\npriority (which is higher than that of the Boolean operations). Comparisons can\nbe chained arbitrarily; for example, `x < y <= z` is equivalent to `x < y and\ny <= z`, except that *y* is evaluated only once (but in both cases *z* is not\nevaluated at all when `x < y` is found to be false).",
+          "id": "comparisons.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "This table summarizes the comparison operations:",
+          "id": "comparisons.1"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Operation",
+            "Meaning"
+          ],
+          "rows": [
+            [
+              "<",
+              "strictly less than"
+            ],
+            [
+              "<=",
+              "less than or equal"
+            ],
+            [
+              ">",
+              "strictly greater than"
+            ],
+            [
+              ">=",
+              "greater than or equal"
+            ],
+            [
+              "==",
+              "equal"
+            ],
+            [
+              "!=",
+              "not equal"
+            ],
+            [
+              "is",
+              "object identity"
+            ],
+            [
+              "is not",
+              "negated object identity"
+            ]
+          ],
+          "id": "comparisons.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Objects of different types, except different numeric types, never compare equal.\nThe `==` operator is always defined but for some object types (for example,\nclass objects) is equivalent to `is`. The `<`, `<=`, `>` and `>=`\noperators are only defined where they make sense; for example, they raise a\n`TypeError` exception when one of the arguments is a complex number.",
+          "id": "comparisons.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Non-identical instances of a class normally compare as non-equal unless the\nclass defines the `__eq__()` method.",
+          "id": "comparisons.4"
+        },
+        {
+          "type": "paragraph",
+          "md": "Instances of a class cannot be ordered with respect to other instances of the\nsame class, or other types of object, unless the class defines enough of the\nmethods `__lt__()`, `__le__()`, `__gt__()`, and\n`__ge__()` (in general, `__lt__()` and\n`__eq__()` are sufficient, if you want the conventional meanings of the\ncomparison operators).",
+          "id": "comparisons.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "The behavior of the `is` and `is not` operators cannot be\ncustomized; also they can be applied to any two objects and never raise an\nexception.",
+          "id": "comparisons.6"
+        },
+        {
+          "type": "paragraph",
+          "md": "Two more operations with the same syntactic priority, `in` and\n`not in`, are supported by types that are iterable or\nimplement the `__contains__()` method.",
+          "id": "comparisons.7"
+        }
+      ]
+    },
+    {
+      "id": "numeric-types-int-float-complex",
+      "title": "Numeric Types — int , float , complex",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#numeric-types-int-float-complex"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "There are three distinct numeric types: *integers*, *floating-point\nnumbers*, and *complex numbers*. In addition, Booleans are a\nsubtype of integers. Integers have unlimited precision. Floating-point\nnumbers are usually implemented using double in C; information\nabout the precision and internal representation of floating-point\nnumbers for the machine on which your program is running is available\nin `sys.float_info`. Complex numbers have a real and imaginary\npart, which are each a floating-point number. To extract these parts\nfrom a complex number *z*, use `z.real` and `z.imag`. (The standard\nlibrary includes the additional numeric types `fractions.Fraction`, for\nrationals, and `decimal.Decimal`, for floating-point numbers with\nuser-definable precision.)",
+          "id": "numeric-types-int-float-complex.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "Numbers are created by numeric literals or as the result of built-in functions\nand operators. Unadorned integer literals (including hex, octal and binary\nnumbers) yield integers. Numeric literals containing a decimal point or an\nexponent sign yield floating-point numbers. Appending `'j'` or `'J'` to a\nnumeric literal yields an imaginary number (a complex number with a zero real\npart) which you can add to an integer or float to get a complex number with real\nand imaginary parts.",
+          "id": "numeric-types-int-float-complex.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Python fully supports mixed arithmetic: when a binary arithmetic operator has\noperands of different numeric types, the operand with the “narrower” type is\nwidened to that of the other, where integer is narrower than floating point,\nwhich is narrower than complex. A comparison between numbers of different types\nbehaves as though the exact values of those numbers were being compared. ",
+          "id": "numeric-types-int-float-complex.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "The constructors `int()`, `float()`, and\n`complex()` can be used to produce numbers of a specific type.",
+          "id": "numeric-types-int-float-complex.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "All numeric types (except complex) support the following operations (for priorities of\nthe operations, see Operator precedence):",
+          "id": "numeric-types-int-float-complex.4"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Operation",
+            "Result",
+            "Notes",
+            "Full documentation"
+          ],
+          "rows": [
+            [
+              "x + y",
+              "sum of x and y",
+              "",
+              ""
+            ],
+            [
+              "x - y",
+              "difference of x and y",
+              "",
+              ""
+            ],
+            [
+              "x * y",
+              "product of x and y",
+              "",
+              ""
+            ],
+            [
+              "x / y",
+              "quotient of x and y",
+              "",
+              ""
+            ],
+            [
+              "x // y",
+              "floored quotient of x and\ny",
+              "(1)(2)",
+              ""
+            ],
+            [
+              "x % y",
+              "remainder of x / y",
+              "(2)",
+              ""
+            ],
+            [
+              "-x",
+              "x negated",
+              "",
+              ""
+            ],
+            [
+              "+x",
+              "x unchanged",
+              "",
+              ""
+            ],
+            [
+              "abs(x)",
+              "absolute value or magnitude of\nx",
+              "",
+              "abs()"
+            ],
+            [
+              "int(x)",
+              "x converted to integer",
+              "(3)(6)",
+              "int()"
+            ],
+            [
+              "float(x)",
+              "x converted to floating point",
+              "(4)(6)",
+              "float()"
+            ],
+            [
+              "complex(re, im)",
+              "a complex number with real part\nre, imaginary part im.\nim defaults to zero.",
+              "(6)",
+              "complex()"
+            ],
+            [
+              "c.conjugate()",
+              "conjugate of the complex number\nc",
+              "",
+              ""
+            ],
+            [
+              "divmod(x, y)",
+              "the pair (x // y, x % y)",
+              "(2)",
+              "divmod()"
+            ],
+            [
+              "pow(x, y)",
+              "x to the power y",
+              "(5)",
+              "pow()"
+            ],
+            [
+              "x ** y",
+              "x to the power y",
+              "(5)",
+              ""
+            ]
+          ],
+          "id": "numeric-types-int-float-complex.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "Notes:",
+          "id": "numeric-types-int-float-complex.6"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "Also referred to as integer division. For operands of type `int`,\nthe result has type `int`. For operands of type `float`,\nthe result has type `float`. In general, the result is a whole\ninteger, though the result’s type is not necessarily `int`. The result is\nalways rounded towards minus infinity: `1//2` is `0`, `(-1)//2` is\n`-1`, `1//(-2)` is `-1`, and `(-1)//(-2)` is `0`.",
+                "id": "numeric-types-int-float-complex.7.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Not for complex numbers. Instead convert to floats using `abs()` if\nappropriate.",
+                "id": "numeric-types-int-float-complex.7.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Conversion from `float` to `int` truncates, discarding the\nfractional part. See functions `math.floor()` and `math.ceil()` for\nalternative conversions.",
+                "id": "numeric-types-int-float-complex.7.i2.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "float also accepts the strings “nan” and “inf” with an optional prefix “+”\nor “-” for Not a Number (NaN) and positive or negative infinity.",
+                "id": "numeric-types-int-float-complex.7.i3.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Python defines `pow(0, 0)` and `0 ** 0` to be `1`, as is common for\nprogramming languages.",
+                "id": "numeric-types-int-float-complex.7.i4.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "The numeric literals accepted include the digits `0` to `9` or any\nUnicode equivalent (code points with the `Nd` property).",
+                "id": "numeric-types-int-float-complex.7.i5.0"
+              },
+              {
+                "type": "paragraph",
+                "md": "See the Unicode Standard\nfor a complete list of code points with the `Nd` property.",
+                "id": "numeric-types-int-float-complex.7.i5.1"
+              }
+            ]
+          ],
+          "id": "numeric-types-int-float-complex.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "All `numbers.Real` types (`int` and `float`) also include\nthe following operations:",
+          "id": "numeric-types-int-float-complex.8"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Operation",
+            "Result"
+          ],
+          "rows": [
+            [
+              "math.trunc(x)",
+              "x truncated to Integral"
+            ],
+            [
+              "round(x[,\nn])",
+              "x rounded to n digits,\nrounding half to even. If n is\nomitted, it defaults to 0."
+            ],
+            [
+              "math.floor(x)",
+              "the greatest Integral\n<= x"
+            ],
+            [
+              "math.ceil(x)",
+              "the least Integral >= x"
+            ]
+          ],
+          "id": "numeric-types-int-float-complex.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "For additional numeric operations see the `math` and `cmath`\nmodules.",
+          "id": "numeric-types-int-float-complex.10"
+        }
+      ]
+    },
+    {
+      "id": "boolean-type-bool",
+      "title": "Boolean Type - bool",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#boolean-type-bool"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Booleans represent truth values. The `bool` type has exactly two\nconstant instances: `True` and `False`.",
+          "id": "boolean-type-bool.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "The built-in function `bool()` converts any value to a boolean, if the\nvalue can be interpreted as a truth value (see section Truth Value Testing above).",
+          "id": "boolean-type-bool.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "For logical operations, use the boolean operators `and`,\n`or` and `not`.\nWhen applying the bitwise operators `&`, `|`, `^` to two booleans, they\nreturn a bool equivalent to the logical operations “and”, “or”, “xor”. However,\nthe logical operators `and`, `or` and `!=` should be preferred\nover `&`, `|` and `^`.",
+          "id": "boolean-type-bool.2"
+        },
+        {
+          "type": "note",
+          "kind": "deprecated",
+          "md": "Deprecated since version 3.12: The use of the bitwise inversion operator `~` is deprecated and will\nraise an error in Python 3.16.",
+          "id": "boolean-type-bool.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "`bool` is a subclass of `int` (see Numeric Types — int, float, complex). In\nmany numeric contexts, `False` and `True` behave like the integers 0 and 1, respectively.\nHowever, relying on this is discouraged; explicitly convert using `int()`\ninstead.",
+          "id": "boolean-type-bool.4"
+        }
+      ]
+    }
+  ],
+  "sectionCount": 7,
+  "blockCount": 96,
+  "wordCount": 3441
+}

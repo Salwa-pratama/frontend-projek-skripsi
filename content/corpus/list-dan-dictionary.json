@@ -1,0 +1,1889 @@
+{
+  "slug": "list-dan-dictionary",
+  "order": 5,
+  "title": "List & Dictionary",
+  "subtitle": "Menyimpan banyak data dan mengaksesnya dengan cepat",
+  "phase": "Data & OOP",
+  "level": "Menengah",
+  "minutes": 35,
+  "description": "Kuasai dua struktur data paling sering dipakai: list yang berurutan dan dictionary yang berbasis key-value, lengkap dengan operasi dan teknik iterasi.",
+  "objectives": [
+    "Membuat, mengubah, dan mengiris list.",
+    "Memakai method list seperti append, extend, pop, dan sort.",
+    "Menyimpan dan mengambil nilai dari dictionary berdasarkan key.",
+    "Menelusuri list dan dictionary dengan pola yang idiomatis."
+  ],
+  "keyPoints": [
+    "List bersifat mutable dan berurutan; indeks dimulai dari 0.",
+    "Dictionary menyimpan pasangan key-value dan diakses dengan data[key].",
+    "Method seperti append() mengubah list di tempat, sedangkan sorted() menghasilkan list baru.",
+    "Gunakan items() untuk menelusuri key dan value sekaligus."
+  ],
+  "docVersion": "3.13",
+  "pipeline": "sphinx-json -> corpus-v1",
+  "sectionCount": 8,
+  "blockCount": 115,
+  "wordCount": 5561,
+  "sections": [
+    {
+      "id": "more-on-lists",
+      "title": "Lebih Lanjut tentang List",
+      "source": {
+        "doc": "tutorial/datastructures",
+        "docTitle": "Data Structures",
+        "url": "https://docs.python.org/3.13/tutorial/datastructures.html#more-on-lists"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Tipe data list memiliki beberapa metode lain. Berikut adalah semua metode objek list:",
+          "id": "more-on-lists.0"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.append(*x*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Menambahkan item ke akhir list. Mirip dengan `a[len(a):] = [x]`.",
+                  "id": "more-on-lists.1.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.1"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.extend(*iterable*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Memperluas list dengan menambahkan semua item dari iterable. Mirip dengan `a[len(a):] = iterable`.",
+                  "id": "more-on-lists.2.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.2"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.insert(*i*, *x*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Menyisipkan item pada posisi tertentu. Argumen pertama adalah indeks elemen sebelum mana penyisipan dilakukan, sehingga `a.insert(0, x)` menyisipkan di depan list, dan `a.insert(len(a), x)` setara dengan `a.append(x)`.",
+                  "id": "more-on-lists.3.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.3"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.remove(*x*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Menghapus item pertama dari list yang nilainya sama dengan *x*. Ia memunculkan `ValueError` jika tidak ada item seperti itu.",
+                  "id": "more-on-lists.4.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.4"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.pop([*i*])",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Menghapus item pada posisi tertentu di list, dan mengembalikannya. Jika tidak ada indeks yang ditentukan, `a.pop()` menghapus dan mengembalikan item terakhir di list. Ia memunculkan `IndexError` jika list kosong atau indeksnya di luar rentang list.",
+                  "id": "more-on-lists.5.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.5"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.clear()",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Menghapus semua item dari list. Mirip dengan `del a[:]`.",
+                  "id": "more-on-lists.6.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.6"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.index(*x*[, *start*[, *end*]])",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Mengembalikan indeks berbasis nol di list dari item pertama yang nilainya sama dengan *x*. Memunculkan `ValueError` jika tidak ada item seperti itu.",
+                  "id": "more-on-lists.7.d0.0"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Argumen opsional *start* dan *end* ditafsirkan seperti dalam notasi slice dan dipakai untuk membatasi pencarian pada subsekuens tertentu dari list. Indeks yang dikembalikan dihitung relatif terhadap awal sekuens penuh, bukan terhadap argumen *start*.",
+                  "id": "more-on-lists.7.d0.1"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.7"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.count(*x*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Mengembalikan jumlah kemunculan *x* di list.",
+                  "id": "more-on-lists.8.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.8"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.sort(***, *key=None*, *reverse=False*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Mengurutkan item list secara in-place (argumennya bisa dipakai untuk menyesuaikan pengurutan, lihat `sorted()` untuk penjelasannya).",
+                  "id": "more-on-lists.9.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.9"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.reverse()",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Membalik urutan elemen list secara in-place.",
+                  "id": "more-on-lists.10.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.10"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.copy()",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Mengembalikan salinan dangkal (shallow copy) dari list. Mirip dengan `a[:]`.",
+                  "id": "more-on-lists.11.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "Contoh yang memakai sebagian besar metode list:",
+          "id": "more-on-lists.12"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "buah = [\"jeruk\", \"apel\", \"pir\", \"pisang\", \"kiwi\", \"apel\", \"pisang\"]\n\nprint(buah.count(\"apel\"))\nprint(buah.count(\"anggur\"))\nprint(buah.index(\"pisang\"))\nprint(buah.index(\"pisang\", 4))\n\nbuah.reverse()\nprint(buah)\n\nbuah.append(\"anggur\")\nprint(buah)\n\nbuah.sort()\nprint(buah)\n\nprint(buah.pop())",
+          "id": "more-on-lists.13"
+        },
+        {
+          "type": "paragraph",
+          "md": "Kamu mungkin memperhatikan bahwa metode seperti `insert`, `remove`, atau `sort` yang hanya memodifikasi list tidak mencetak nilai kembalian – mereka mengembalikan `None` bawaan. Ini adalah prinsip desain untuk semua struktur data mutable di Python.",
+          "id": "more-on-lists.14"
+        },
+        {
+          "type": "paragraph",
+          "md": "Hal lain yang mungkin kamu perhatikan adalah tidak semua data bisa diurutkan atau dibandingkan. Misalnya, `[None, 'hello', 10]` tidak bisa diurutkan karena bilangan bulat tidak bisa dibandingkan dengan string dan `None` tidak bisa dibandingkan dengan tipe lain. Ada juga beberapa tipe yang tidak memiliki relasi urutan yang terdefinisi. Misalnya, `3+4j < 5+7j` bukan perbandingan yang valid.",
+          "id": "more-on-lists.15"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-lists.16",
+          "text": "Memakai List sebagai Stack"
+        },
+        {
+          "type": "paragraph",
+          "md": "Metode list membuatnya sangat mudah memakai list sebagai stack, di mana elemen terakhir yang ditambahkan adalah elemen pertama yang diambil ('last-in, first-out'). Untuk menambahkan item ke puncak stack, gunakan `append()`. Untuk mengambil item dari puncak stack, gunakan `pop()` tanpa indeks eksplisit. Sebagai contoh:",
+          "id": "more-on-lists.17"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "tumpukan = [3, 4, 5]\ntumpukan.append(6)\ntumpukan.append(7)\nprint(tumpukan)\n\nprint(tumpukan.pop())\nprint(tumpukan)\n\nprint(tumpukan.pop())\nprint(tumpukan.pop())\nprint(tumpukan)",
+          "id": "more-on-lists.18"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-lists.19",
+          "text": "Memakai List sebagai Queue"
+        },
+        {
+          "type": "paragraph",
+          "md": "Kamu juga bisa memakai list sebagai queue, di mana elemen pertama yang ditambahkan adalah elemen pertama yang diambil ('first-in, first-out'); namun, list tidak efisien untuk tujuan ini. Meskipun append dan pop dari akhir list cepat, melakukan insert atau pop dari awal list lambat (karena semua elemen lain harus digeser satu posisi).",
+          "id": "more-on-lists.20"
+        },
+        {
+          "type": "paragraph",
+          "md": "Untuk mengimplementasikan queue, gunakan `collections.deque` yang dirancang untuk memiliki append dan pop yang cepat dari kedua ujung. Sebagai contoh:",
+          "id": "more-on-lists.21"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "from collections import deque\n\nantrean = deque([\"Eric\", \"John\", \"Michael\"])\nantrean.append(\"Terry\")   # Terry datang\nantrean.append(\"Graham\")  # Graham datang\n\nprint(antrean.popleft())  # Yang pertama datang sekarang pergi\nprint(antrean.popleft())  # Yang kedua datang sekarang pergi\nprint(antrean)",
+          "id": "more-on-lists.22"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-lists.23",
+          "text": "List Comprehension"
+        },
+        {
+          "type": "paragraph",
+          "md": "List comprehension menyediakan cara ringkas untuk membuat list. Aplikasi umumnya adalah membuat list baru di mana setiap elemen adalah hasil beberapa operasi yang diterapkan pada setiap anggota sekuens atau iterable lain, atau membuat subsekuens dari elemen-elemen tersebut yang memenuhi kondisi tertentu.",
+          "id": "more-on-lists.24"
+        },
+        {
+          "type": "paragraph",
+          "md": "Misalnya, anggap kita ingin membuat list berisi kuadrat, seperti:",
+          "id": "more-on-lists.25"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "kuadrat = []\n\nfor x in range(10):\n    kuadrat.append(x ** 2)\n\nprint(kuadrat)",
+          "id": "more-on-lists.26"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perhatikan bahwa ini membuat (atau menimpa) variabel bernama `x` yang tetap ada setelah perulangan selesai. Kita bisa menghitung list kuadrat tanpa efek samping apa pun memakai:",
+          "id": "more-on-lists.27"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "kuadrat = list(map(lambda x: x ** 2, range(10)))\nprint(kuadrat)",
+          "id": "more-on-lists.28"
+        },
+        {
+          "type": "paragraph",
+          "md": "atau, secara setara:",
+          "id": "more-on-lists.29"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "kuadrat = [x ** 2 for x in range(10)]\nprint(kuadrat)",
+          "id": "more-on-lists.30"
+        },
+        {
+          "type": "paragraph",
+          "md": "yang lebih ringkas dan mudah dibaca.",
+          "id": "more-on-lists.31"
+        },
+        {
+          "type": "paragraph",
+          "md": "List comprehension terdiri dari tanda kurung siku yang berisi ekspresi diikuti klausa `for`, lalu nol atau lebih klausa `for` atau `if`. Hasilnya adalah list baru yang dihasilkan dari evaluasi ekspresi dalam konteks klausa `for` dan `if` yang mengikutinya. Misalnya, listcomp ini menggabungkan elemen dua list jika keduanya tidak sama:",
+          "id": "more-on-lists.32"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "hasil = [(x, y) for x in [1, 2, 3] for y in [3, 1, 4] if x != y]\nprint(hasil)",
+          "id": "more-on-lists.33"
+        },
+        {
+          "type": "paragraph",
+          "md": "dan itu setara dengan:",
+          "id": "more-on-lists.34"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "kombinasi = []\n\nfor x in [1, 2, 3]:\n    for y in [3, 1, 4]:\n        if x != y:\n            kombinasi.append((x, y))\n\nprint(kombinasi)",
+          "id": "more-on-lists.35"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perhatikan bagaimana urutan pernyataan `for` dan `if` sama pada kedua potongan kode ini.",
+          "id": "more-on-lists.36"
+        },
+        {
+          "type": "paragraph",
+          "md": "Jika ekspresinya berupa tuple (misalnya `(x, y)` pada contoh sebelumnya), tuple itu harus diapit tanda kurung.",
+          "id": "more-on-lists.37"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "vec = [-4, -2, 0, 2, 4]\n\nprint([x * 2 for x in vec])\nprint([x for x in vec if x >= 0])\nprint([abs(x) for x in vec])\n\nbuah_segar = [\"  pisang\", \"  loganberi \", \"markisa  \"]\nprint([item.strip() for item in buah_segar])\n\nprint([(x, x ** 2) for x in range(6)])\n\n# Tuple harus diapit tanda kurung di dalam comprehension.\n# [x, x**2 for x in range(6)]  # SyntaxError\n\nvec = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint([num for elem in vec for num in elem])",
+          "id": "more-on-lists.38"
+        },
+        {
+          "type": "paragraph",
+          "md": "List comprehension bisa berisi ekspresi kompleks dan fungsi bersarang:",
+          "id": "more-on-lists.39"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "from math import pi\n\nprint([str(round(pi, i)) for i in range(1, 6)])",
+          "id": "more-on-lists.40"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-lists.41",
+          "text": "List Comprehension Bersarang"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ekspresi awal dalam list comprehension bisa berupa ekspresi arbitrer apa pun, termasuk list comprehension lain.",
+          "id": "more-on-lists.42"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perhatikan contoh matriks 3x4 berikut yang diimplementasikan sebagai list berisi 3 list berpanjang 4:",
+          "id": "more-on-lists.43"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "matriks = [\n    [1, 2, 3, 4],\n    [5, 6, 7, 8],\n    [9, 10, 11, 12],\n]\nprint(matriks)",
+          "id": "more-on-lists.44"
+        },
+        {
+          "type": "paragraph",
+          "md": "List comprehension berikut akan menukar baris dan kolom:",
+          "id": "more-on-lists.45"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "matriks = [\n    [1, 2, 3, 4],\n    [5, 6, 7, 8],\n    [9, 10, 11, 12],\n]\ntranspos = [[baris[i] for baris in matriks] for i in range(4)]\nprint(transpos)",
+          "id": "more-on-lists.46"
+        },
+        {
+          "type": "paragraph",
+          "md": "Seperti yang kita lihat di bagian sebelumnya, list comprehension bagian dalam dievaluasi dalam konteks `for` yang mengikutinya, sehingga contoh ini setara dengan:",
+          "id": "more-on-lists.47"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "matriks = [\n    [1, 2, 3, 4],\n    [5, 6, 7, 8],\n    [9, 10, 11, 12],\n]\ntranspos = []\n\nfor i in range(4):\n    transpos.append([baris[i] for baris in matriks])\n\nprint(transpos)",
+          "id": "more-on-lists.48"
+        },
+        {
+          "type": "paragraph",
+          "md": "yang, pada gilirannya, sama dengan:",
+          "id": "more-on-lists.49"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "matriks = [\n    [1, 2, 3, 4],\n    [5, 6, 7, 8],\n    [9, 10, 11, 12],\n]\ntranspos = []\n\nfor i in range(4):\n    baris_transpos = []\n    for baris in matriks:\n        baris_transpos.append(baris[i])\n    transpos.append(baris_transpos)\n\nprint(transpos)",
+          "id": "more-on-lists.50"
+        },
+        {
+          "type": "paragraph",
+          "md": "Di dunia nyata, kamu sebaiknya lebih memilih fungsi bawaan daripada pernyataan alur yang kompleks. Fungsi `zip()` akan melakukan tugas ini dengan baik:",
+          "id": "more-on-lists.51"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "matriks = [\n    [1, 2, 3, 4],\n    [5, 6, 7, 8],\n    [9, 10, 11, 12],\n]\nprint(list(zip(*matriks)))",
+          "id": "more-on-lists.52"
+        },
+        {
+          "type": "paragraph",
+          "md": "Lihat Membongkar Daftar Argumen untuk detail tentang tanda bintang pada baris ini.",
+          "id": "more-on-lists.53"
+        }
+      ],
+      "blockCount": 54,
+      "wordCount": 1351
+    },
+    {
+      "id": "the-del-statement",
+      "title": "Pernyataan del",
+      "source": {
+        "doc": "tutorial/datastructures",
+        "docTitle": "Data Structures",
+        "url": "https://docs.python.org/3.13/tutorial/datastructures.html#the-del-statement"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Ada cara untuk menghapus item dari list berdasarkan indeksnya alih-alih nilainya: pernyataan `del`. Ini berbeda dari metode `pop()` yang mengembalikan nilai. Pernyataan `del` juga bisa dipakai untuk menghapus slice dari list atau mengosongkan seluruh list (yang kita lakukan sebelumnya dengan menugaskan list kosong ke slice). Sebagai contoh:",
+          "id": "the-del-statement.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "a = [-1, 1, 66.25, 333, 333, 1234.5]\n\ndel a[0]\nprint(a)\n\ndel a[2:4]\nprint(a)\n\ndel a[:]\nprint(a)",
+          "id": "the-del-statement.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "`del` juga bisa dipakai untuk menghapus seluruh variabel:",
+          "id": "the-del-statement.2"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "a = [1, 2, 3]\ndel a\n\n# Setelah dihapus, variabel a tidak lagi tersedia.\nprint(\"Variabel a sudah dihapus\")",
+          "id": "the-del-statement.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Merujuk nama `a` setelah ini adalah kesalahan (setidaknya sampai nilai lain ditugaskan kepadanya). Kita akan menemukan penggunaan lain untuk `del` nanti.",
+          "id": "the-del-statement.4"
+        }
+      ],
+      "blockCount": 5,
+      "wordCount": 114
+    },
+    {
+      "id": "dictionaries",
+      "title": "Dictionary",
+      "source": {
+        "doc": "tutorial/datastructures",
+        "docTitle": "Data Structures",
+        "url": "https://docs.python.org/3.13/tutorial/datastructures.html#dictionaries"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Tipe data berguna lain yang dibangun ke dalam Python adalah *dictionary* (lihat Tipe Mapping — dict). Dictionary kadang ditemukan di bahasa lain sebagai 'associative memory' atau 'associative array'. Berbeda dengan sekuens, yang diindeks oleh rentang angka, dictionary diindeks oleh *kunci*, yang bisa berupa tipe immutable apa pun; string dan angka selalu bisa menjadi kunci. Tuple bisa dipakai sebagai kunci jika hanya berisi string, angka, atau tuple; jika tuple berisi objek mutable baik secara langsung maupun tidak langsung, tuple itu tidak bisa dipakai sebagai kunci. Kamu tidak bisa memakai list sebagai kunci, karena list bisa dimodifikasi secara in-place memakai penugasan indeks, penugasan slice, atau metode seperti `append()` dan `extend()`.",
+          "id": "dictionaries.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "Cara terbaik memahami dictionary adalah sebagai himpunan pasangan *key: value*, dengan syarat kuncinya unik (dalam satu dictionary). Sepasang kurung kurawal membuat dictionary kosong: `{}`. Menempatkan daftar pasangan key:value yang dipisahkan koma di dalam kurung kurawal menambahkan pasangan key:value awal ke dictionary; ini juga cara dictionary dituliskan pada keluaran.",
+          "id": "dictionaries.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Operasi utama pada dictionary adalah menyimpan nilai dengan suatu kunci dan mengekstrak nilai berdasarkan kunci. Kamu juga bisa menghapus pasangan key:value dengan `del`. Jika kamu menyimpan memakai kunci yang sudah dipakai, nilai lama yang terkait kunci itu dilupakan. Merupakan kesalahan mengekstrak nilai memakai kunci yang tidak ada.",
+          "id": "dictionaries.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Melakukan `list(d)` pada dictionary mengembalikan list berisi semua kunci yang dipakai dalam dictionary, dalam urutan penyisipan (jika kamu ingin diurutkan, gunakan `sorted(d)` saja). Untuk memeriksa apakah satu kunci ada di dictionary, gunakan kata kunci `in`.",
+          "id": "dictionaries.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Berikut contoh kecil memakai dictionary:",
+          "id": "dictionaries.4"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "tel = {\"jack\": 4098, \"sape\": 4139}\ntel[\"guido\"] = 4127\nprint(tel)\n\nprint(tel[\"jack\"])\n\ndel tel[\"sape\"]\ntel[\"irv\"] = 4127\nprint(tel)\n\nprint(list(tel))\nprint(sorted(tel))\nprint(\"guido\" in tel)\nprint(\"jack\" not in tel)",
+          "id": "dictionaries.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "Konstruktor `dict()` membangun dictionary langsung dari sekuens pasangan key-value:",
+          "id": "dictionaries.6"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "print(dict([(\"sape\", 4139), (\"guido\", 4127), (\"jack\", 4098)]))",
+          "id": "dictionaries.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "Selain itu, dict comprehension bisa dipakai untuk membuat dictionary dari ekspresi kunci dan nilai arbitrer:",
+          "id": "dictionaries.8"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "print({x: x ** 2 for x in (2, 4, 6)})",
+          "id": "dictionaries.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ketika kuncinya berupa string sederhana, kadang lebih mudah menentukan pasangan memakai argumen kata kunci:",
+          "id": "dictionaries.10"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "print(dict(sape=4139, guido=4127, jack=4098))",
+          "id": "dictionaries.11"
+        }
+      ],
+      "blockCount": 12,
+      "wordCount": 381
+    },
+    {
+      "id": "looping-techniques",
+      "title": "Teknik Perulangan",
+      "source": {
+        "doc": "tutorial/datastructures",
+        "docTitle": "Data Structures",
+        "url": "https://docs.python.org/3.13/tutorial/datastructures.html#looping-techniques"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Saat melakukan perulangan melalui dictionary, kunci dan nilai yang bersesuaian bisa diambil sekaligus memakai metode `items()`.",
+          "id": "looping-techniques.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "ksatria = {\"gallahad\": \"yang murni\", \"robin\": \"yang pemberani\"}\n\nfor k, v in ksatria.items():\n    print(k, v)",
+          "id": "looping-techniques.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Saat melakukan perulangan melalui sekuens, indeks posisi dan nilai yang bersesuaian bisa diambil sekaligus memakai fungsi `enumerate()`.",
+          "id": "looping-techniques.2"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "for i, v in enumerate([\"tic\", \"tac\", \"toe\"]):\n    print(i, v)",
+          "id": "looping-techniques.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Untuk melakukan perulangan atas dua sekuens atau lebih secara bersamaan, entri-entrinya bisa dipasangkan dengan fungsi `zip()`.",
+          "id": "looping-techniques.4"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "pertanyaan = [\"nama\", \"misi\", \"warna favorit\"]\njawaban = [\"lancelot\", \"cawan suci\", \"biru\"]\n\nfor q, a in zip(pertanyaan, jawaban):\n    print(\"Apa {0}mu? Jawabannya {1}.\".format(q, a))",
+          "id": "looping-techniques.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "Untuk melakukan perulangan atas sekuens secara terbalik, tentukan dulu sekuensnya dalam arah maju lalu panggil fungsi `reversed()`.",
+          "id": "looping-techniques.6"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "for i in reversed(range(1, 10, 2)):\n    print(i)",
+          "id": "looping-techniques.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "Untuk melakukan perulangan atas sekuens dalam urutan terurut, gunakan fungsi `sorted()` yang mengembalikan list terurut baru sambil membiarkan sumbernya tidak berubah.",
+          "id": "looping-techniques.8"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "keranjang = [\"apel\", \"jeruk\", \"apel\", \"pir\", \"jeruk\", \"pisang\"]\n\nfor buah in sorted(keranjang):\n    print(buah)",
+          "id": "looping-techniques.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "Memakai `set()` pada sekuens menghilangkan elemen duplikat. Penggunaan `sorted()` dikombinasikan dengan `set()` pada sekuens adalah cara idiomatis untuk melakukan perulangan atas elemen unik sekuens dalam urutan terurut.",
+          "id": "looping-techniques.10"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "keranjang = [\"apel\", \"jeruk\", \"apel\", \"pir\", \"jeruk\", \"pisang\"]\n\nfor buah in sorted(set(keranjang)):\n    print(buah)",
+          "id": "looping-techniques.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "Kadang menggoda untuk mengubah list saat kamu melakukan perulangan di atasnya; namun, sering kali lebih sederhana dan aman membuat list baru saja.",
+          "id": "looping-techniques.12"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "import math\n\ndata_mentah = [56.2, float(\"NaN\"), 51.7, 55.3, 52.5, float(\"NaN\"), 47.8]\ndata_bersih = []\n\nfor nilai in data_mentah:\n    if not math.isnan(nilai):\n        data_bersih.append(nilai)\n\nprint(data_bersih)",
+          "id": "looping-techniques.13"
+        }
+      ],
+      "blockCount": 14,
+      "wordCount": 331
+    },
+    {
+      "id": "common-sequence-operations",
+      "title": "Operasi Sekuens Umum",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#common-sequence-operations"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Operasi pada tabel berikut didukung oleh sebagian besar tipe sekuens, baik mutable maupun immutable. ABC `collections.abc.Sequence` disediakan untuk memudahkan implementasi operasi ini dengan benar pada tipe sekuens buatan sendiri.",
+          "id": "common-sequence-operations.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "Tabel ini mendaftar operasi sekuens yang diurutkan berdasarkan prioritas menaik. Dalam tabel, *s* dan *t* adalah sekuens bertipe sama, *n*, *i*, *j*, dan *k* adalah bilangan bulat, dan *x* adalah objek arbitrer yang memenuhi batasan tipe dan nilai yang diberlakukan oleh *s*.",
+          "id": "common-sequence-operations.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Operasi `in` dan `not in` memiliki prioritas yang sama dengan operasi perbandingan. Operasi `+` (penggabungan) dan `*` (pengulangan) memiliki prioritas yang sama dengan operasi numerik yang bersesuaian.",
+          "id": "common-sequence-operations.2"
+        },
+        {
+          "type": "table",
+          "head": ["Operasi", "Hasil", "Catatan"],
+          "rows": [
+            [
+              "`x in s`",
+              "True jika ada item s yang sama dengan x, jika tidak False",
+              "(1)"
+            ],
+            [
+              "`x not in s`",
+              "False jika ada item s yang sama dengan x, jika tidak True",
+              "(1)"
+            ],
+            ["`s + t`", "penggabungan s dan t", "(6)(7)"],
+            [
+              "`s * n` atau `n * s`",
+              "setara dengan menambahkan s ke dirinya sendiri sebanyak n kali",
+              "(2)(7)"
+            ],
+            ["`s[i]`", "item ke-i dari s, asal 0", "(3)(9)"],
+            ["`s[i:j]`", "slice s dari i sampai j", "(3)(4)"],
+            [
+              "`s[i:j:k]`",
+              "slice s dari i sampai j dengan langkah k",
+              "(3)(5)"
+            ],
+            ["`len(s)`", "panjang s", ""],
+            ["`min(s)`", "item terkecil dari s", ""],
+            ["`max(s)`", "item terbesar dari s", ""],
+            [
+              "`s.index(x[, i[, j]])`",
+              "indeks kemunculan pertama x di s (pada atau setelah indeks i dan sebelum indeks j)",
+              "(8)"
+            ],
+            ["`s.count(x)`", "jumlah total kemunculan x di s", ""]
+          ],
+          "id": "common-sequence-operations.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Sekuens bertipe sama juga mendukung perbandingan. Secara khusus, tuple dan list dibandingkan secara leksikografis dengan membandingkan elemen yang bersesuaian. Artinya, agar dianggap sama, setiap elemen harus sama dan kedua sekuens harus bertipe sama serta berpanjang sama. (Untuk detail lengkap, lihat Perbandingan di referensi bahasa.)",
+          "id": "common-sequence-operations.4"
+        },
+        {
+          "type": "paragraph",
+          "md": "Iterator maju dan terbalik atas sekuens mutable mengakses nilai memakai indeks. Indeks itu akan terus bergerak maju (atau mundur) bahkan jika sekuens yang mendasarinya dimutasi. Iterator berhenti hanya ketika `IndexError` atau `StopIteration` ditemui (atau ketika indeks turun di bawah nol).",
+          "id": "common-sequence-operations.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "Catatan:",
+          "id": "common-sequence-operations.6"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "Meskipun operasi `in` dan `not in` hanya dipakai untuk uji keberadaan sederhana pada kasus umum, beberapa sekuens khusus (seperti `str`, `bytes`, dan `bytearray`) juga memakainya untuk uji subsekuens:",
+                "id": "common-sequence-operations.7.i0.0"
+              },
+              {
+                "type": "code",
+                "language": "text",
+                "code": ">>> \"gg\" in \"eggs\"\nTrue",
+                "id": "common-sequence-operations.7.i0.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Nilai *n* yang kurang dari `0` diperlakukan sebagai `0` (yang menghasilkan sekuens kosong bertipe sama dengan *s*). Perhatikan bahwa item dalam sekuens *s* tidak disalin; mereka dirujuk beberapa kali. Ini sering membingungkan programmer Python baru; pertimbangkan:",
+                "id": "common-sequence-operations.7.i1.0"
+              },
+              {
+                "type": "code",
+                "language": "text",
+                "code": ">>> lists = [[]] * 3\n>>> lists\n[[], [], []]\n>>> lists[0].append(3)\n>>> lists\n[[3], [3], [3]]",
+                "id": "common-sequence-operations.7.i1.1"
+              },
+              {
+                "type": "paragraph",
+                "md": "Yang terjadi adalah `[[]]` adalah list satu elemen yang berisi list kosong, sehingga ketiga elemen `[[]] * 3` adalah referensi ke satu list kosong ini. Memodifikasi salah satu elemen `lists` memodifikasi list tunggal ini. Kamu bisa membuat list berisi list-list berbeda dengan cara ini:",
+                "id": "common-sequence-operations.7.i1.2"
+              },
+              {
+                "type": "code",
+                "language": "text",
+                "code": ">>> lists = [[] for i in range(3)]\n>>> lists[0].append(3)\n>>> lists[1].append(5)\n>>> lists[2].append(7)\n>>> lists\n[[3], [5], [7]]",
+                "id": "common-sequence-operations.7.i1.3"
+              },
+              {
+                "type": "paragraph",
+                "md": "Penjelasan lebih lanjut tersedia di entri FAQ faq-multidimensional-list.",
+                "id": "common-sequence-operations.7.i1.4"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Jika *i* atau *j* negatif, indeksnya relatif terhadap akhir sekuens *s*: `len(s) + i` atau `len(s) + j` disubstitusikan. Tetapi perhatikan bahwa `-0` tetap `0`.",
+                "id": "common-sequence-operations.7.i2.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Slice *s* dari *i* ke *j* didefinisikan sebagai sekuens item dengan indeks *k* sehingga `i <= k < j`. Jika *i* atau *j* lebih besar dari `len(s)`, gunakan `len(s)`. Jika *i* dihilangkan atau `None`, gunakan `0`. Jika *j* dihilangkan atau `None`, gunakan `len(s)`. Jika *i* lebih besar dari atau sama dengan *j*, slice-nya kosong.",
+                "id": "common-sequence-operations.7.i3.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Slice *s* dari *i* ke *j* dengan langkah *k* didefinisikan sebagai sekuens item dengan indeks `x = i + n*k` sehingga `0 <= n < (j-i)/k`. Dengan kata lain, indeksnya adalah `i`, `i+k`, `i+2*k`, `i+3*k`, dan seterusnya, berhenti ketika *j* tercapai (tetapi tidak pernah menyertakan *j*). Ketika *k* positif, *i* dan *j* dikurangi menjadi `len(s)` jika nilainya lebih besar. Ketika *k* negatif, *i* dan *j* dikurangi menjadi `len(s) - 1` jika nilainya lebih besar. Jika *i* atau *j* dihilangkan atau `None`, mereka menjadi nilai 'end' (ujung mana bergantung pada tanda *k*). Perhatikan, *k* tidak boleh nol. Jika *k* adalah `None`, ia diperlakukan seperti `1`.",
+                "id": "common-sequence-operations.7.i4.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Menggabungkan sekuens immutable selalu menghasilkan objek baru. Ini berarti membangun sekuens dengan penggabungan berulang akan memiliki biaya runtime kuadratik terhadap panjang total sekuens. Untuk mendapatkan biaya runtime linear, kamu harus beralih ke salah satu alternatif berikut:",
+                "id": "common-sequence-operations.7.i5.0"
+              },
+              {
+                "type": "list",
+                "ordered": false,
+                "items": [
+                  [
+                    {
+                      "type": "paragraph",
+                      "md": "jika menggabungkan objek `str`, kamu bisa membangun list dan memakai `str.join()` di akhir atau menulis ke instance `io.StringIO` dan mengambil nilainya saat selesai",
+                      "id": "common-sequence-operations.7.i5.1.i0.0"
+                    }
+                  ],
+                  [
+                    {
+                      "type": "paragraph",
+                      "md": "jika menggabungkan objek `bytes`, kamu bisa memakai `bytes.join()` atau `io.BytesIO` dengan cara yang sama, atau melakukan penggabungan in-place dengan objek `bytearray`. Objek `bytearray` bersifat mutable dan memiliki mekanisme overallocation yang efisien",
+                      "id": "common-sequence-operations.7.i5.1.i1.0"
+                    }
+                  ],
+                  [
+                    {
+                      "type": "paragraph",
+                      "md": "jika menggabungkan objek `tuple`, perluas `list` saja",
+                      "id": "common-sequence-operations.7.i5.1.i2.0"
+                    }
+                  ],
+                  [
+                    {
+                      "type": "paragraph",
+                      "md": "untuk tipe lain, selidiki dokumentasi kelas yang relevan",
+                      "id": "common-sequence-operations.7.i5.1.i3.0"
+                    }
+                  ]
+                ],
+                "id": "common-sequence-operations.7.i5.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Beberapa tipe sekuens (seperti `range`) hanya mendukung sekuens item yang mengikuti pola tertentu, sehingga tidak mendukung penggabungan atau pengulangan sekuens.",
+                "id": "common-sequence-operations.7.i6.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "`index` memunculkan `ValueError` ketika *x* tidak ditemukan di *s*. Tidak semua implementasi mendukung pemberian argumen tambahan *i* dan *j*. Argumen ini memungkinkan pencarian efisien pada subbagian sekuens. Memberikan argumen tambahan kira-kira setara dengan memakai `s[i:j].index(x)`, hanya saja tanpa menyalin data apa pun dan dengan indeks yang dikembalikan relatif terhadap awal sekuens, bukan awal slice.",
+                "id": "common-sequence-operations.7.i7.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "`IndexError` dimunculkan jika *i* berada di luar rentang sekuens.",
+                "id": "common-sequence-operations.7.i8.0"
+              }
+            ]
+          ],
+          "id": "common-sequence-operations.7"
+        }
+      ],
+      "blockCount": 8,
+      "wordCount": 877
+    },
+    {
+      "id": "mutable-sequence-types",
+      "title": "Tipe Sekuens Mutable",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#mutable-sequence-types"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Operasi pada tabel berikut didefinisikan pada tipe sekuens mutable. ABC `collections.abc.MutableSequence` disediakan untuk memudahkan implementasi operasi ini dengan benar pada tipe sekuens buatan sendiri.",
+          "id": "mutable-sequence-types.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "Dalam tabel, *s* adalah instance tipe sekuens mutable, *t* adalah objek iterable apa pun, dan *x* adalah objek arbitrer yang memenuhi batasan tipe dan nilai yang diberlakukan oleh *s* (misalnya, `bytearray` hanya menerima bilangan bulat yang memenuhi batasan nilai `0 <= x <= 255`).",
+          "id": "mutable-sequence-types.1"
+        },
+        {
+          "type": "table",
+          "head": ["Operasi", "Hasil", "Catatan"],
+          "rows": [
+            ["`s[i] = x`", "item i dari s diganti dengan x", ""],
+            ["`del s[i]`", "menghapus item i dari s", ""],
+            [
+              "`s[i:j] = t`",
+              "slice s dari i sampai j diganti dengan isi iterable t",
+              ""
+            ],
+            [
+              "`del s[i:j]`",
+              "menghapus elemen s[i:j] dari list (sama dengan s[i:j] = [])",
+              ""
+            ],
+            [
+              "`s[i:j:k] = t`",
+              "elemen s[i:j:k] diganti dengan elemen t",
+              "(1)"
+            ],
+            ["`del s[i:j:k]`", "menghapus elemen s[i:j:k] dari list", ""],
+            [
+              "`s.append(x)`",
+              "menambahkan x ke akhir sekuens (sama dengan s[len(s):len(s)] = [x])",
+              ""
+            ],
+            [
+              "`s.clear()`",
+              "menghapus semua item dari s (sama dengan del s[:])",
+              "(5)"
+            ],
+            [
+              "`s.copy()`",
+              "membuat salinan dangkal s (sama dengan s[:])",
+              "(5)"
+            ],
+            [
+              "`s.extend(t)` atau `s += t`",
+              "memperluas s dengan isi t (sebagian besar sama dengan s[len(s):len(s)] = t)",
+              ""
+            ],
+            [
+              "`s *= n`",
+              "memperbarui s dengan isinya yang diulang n kali",
+              "(6)"
+            ],
+            [
+              "`s.insert(i, x)`",
+              "menyisipkan x ke s pada indeks i (sama dengan s[i:i] = [x])",
+              ""
+            ],
+            [
+              "`s.pop()` atau `s.pop(i)`",
+              "mengambil item di i dan juga menghapusnya dari s",
+              "(2)"
+            ],
+            [
+              "`s.remove(x)`",
+              "menghapus item pertama dari s yang mana s[i] sama dengan x",
+              "(3)"
+            ],
+            ["`s.reverse()`", "membalik item s secara in-place", "(4)"]
+          ],
+          "id": "mutable-sequence-types.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Catatan:",
+          "id": "mutable-sequence-types.3"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "Jika *k* tidak sama dengan `1`, *t* harus memiliki panjang yang sama dengan slice yang digantikannya.",
+                "id": "mutable-sequence-types.4.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Argumen opsional *i* bernilai bawaan `-1`, sehingga secara bawaan item terakhir dihapus dan dikembalikan.",
+                "id": "mutable-sequence-types.4.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "`remove()` memunculkan `ValueError` ketika *x* tidak ditemukan di *s*.",
+                "id": "mutable-sequence-types.4.i2.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Metode `reverse()` memodifikasi sekuens secara in-place demi penghematan ruang saat membalik sekuens besar. Untuk mengingatkan pengguna bahwa ia bekerja melalui efek samping, ia tidak mengembalikan sekuens yang dibalik.",
+                "id": "mutable-sequence-types.4.i3.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "`clear()` dan `copy()` disertakan demi konsistensi dengan antarmuka kontainer mutable yang tidak mendukung operasi slicing (seperti `dict` dan `set`). `copy()` bukan bagian dari ABC `collections.abc.MutableSequence`, tetapi sebagian besar kelas sekuens mutable konkret menyediakannya.",
+                "id": "mutable-sequence-types.4.i4.0"
+              },
+              {
+                "type": "note",
+                "kind": "versionadded",
+                "md": "Ditambahkan pada versi 3.3: Metode `clear()` dan `copy()`.",
+                "id": "mutable-sequence-types.4.i4.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Nilai *n* adalah bilangan bulat, atau objek yang mengimplementasikan `__index__()`. Nilai nol dan negatif dari *n* mengosongkan sekuens. Item dalam sekuens tidak disalin; mereka dirujuk beberapa kali, seperti dijelaskan untuk `s * n` di Operasi Sekuens Umum.",
+                "id": "mutable-sequence-types.4.i5.0"
+              }
+            ]
+          ],
+          "id": "mutable-sequence-types.4"
+        }
+      ],
+      "blockCount": 5,
+      "wordCount": 431
+    },
+    {
+      "id": "lists",
+      "title": "List",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#lists"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "List adalah sekuens mutable, biasanya dipakai untuk menyimpan kumpulan item homogen (di mana tingkat kesamaan yang tepat bervariasi menurut aplikasi).",
+          "id": "lists.0"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "*class *list([*iterable*])",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "List bisa dibangun dengan beberapa cara:",
+                  "id": "lists.1.d0.0"
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Memakai sepasang tanda kurung siku untuk menyatakan list kosong: `[]`",
+                        "id": "lists.1.d0.1.i0.0"
+                      }
+                    ],
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Memakai tanda kurung siku, memisahkan item dengan koma: `[a]`, `[a, b, c]`",
+                        "id": "lists.1.d0.1.i1.0"
+                      }
+                    ],
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Memakai list comprehension: `[x for x in iterable]`",
+                        "id": "lists.1.d0.1.i2.0"
+                      }
+                    ],
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Memakai konstruktor tipe: `list()` atau `list(iterable)`",
+                        "id": "lists.1.d0.1.i3.0"
+                      }
+                    ]
+                  ],
+                  "id": "lists.1.d0.1"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Konstruktor membangun list yang itemnya sama dan dalam urutan yang sama dengan item *iterable*. *iterable* bisa berupa sekuens, kontainer yang mendukung iterasi, atau objek iterator. Jika *iterable* sudah berupa list, salinan dibuat dan dikembalikan, mirip dengan `iterable[:]`. Misalnya, `list('abc')` mengembalikan `['a', 'b', 'c']` dan `list( (1, 2, 3) )` mengembalikan `[1, 2, 3]`. Jika tidak ada argumen yang diberikan, konstruktor membuat list kosong baru, `[]`.",
+                  "id": "lists.1.d0.2"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Banyak operasi lain juga menghasilkan list, termasuk bawaan `sorted()`.",
+                  "id": "lists.1.d0.3"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "List mengimplementasikan semua operasi sekuens umum dan mutable. List juga menyediakan metode tambahan berikut:",
+                  "id": "lists.1.d0.4"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "sort(***, *key=None*, *reverse=False*)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Metode ini mengurutkan list secara in-place, hanya memakai perbandingan `<` antar item. Pengecualian tidak ditekan - jika ada operasi perbandingan yang gagal, seluruh operasi pengurutan akan gagal (dan list kemungkinan tertinggal dalam keadaan termodifikasi sebagian).",
+                          "id": "lists.1.d0.5.d0.0"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "`sort()` menerima dua argumen yang hanya bisa dilewatkan berdasarkan kata kunci (argumen hanya-kata-kunci):",
+                          "id": "lists.1.d0.5.d0.1"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "*key* menentukan fungsi satu argumen yang dipakai untuk mengekstrak kunci perbandingan dari setiap elemen list (misalnya, `key=str.lower`). Kunci yang bersesuaian dengan setiap item di list dihitung sekali lalu dipakai untuk seluruh proses pengurutan. Nilai bawaan `None` berarti item list diurutkan langsung tanpa menghitung nilai kunci terpisah.",
+                          "id": "lists.1.d0.5.d0.2"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "Utilitas `functools.cmp_to_key()` tersedia untuk mengonversi fungsi *cmp* gaya 2.x menjadi fungsi *key*.",
+                          "id": "lists.1.d0.5.d0.3"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "*reverse* adalah nilai boolean. Jika diatur ke `True`, maka elemen list diurutkan seolah-olah setiap perbandingan dibalik.",
+                          "id": "lists.1.d0.5.d0.4"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "Metode ini memodifikasi sekuens secara in-place demi penghematan ruang saat mengurutkan sekuens besar. Untuk mengingatkan pengguna bahwa ia bekerja melalui efek samping, ia tidak mengembalikan sekuens terurut (gunakan `sorted()` untuk secara eksplisit meminta instance list terurut baru).",
+                          "id": "lists.1.d0.5.d0.5"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "Metode `sort()` dijamin stabil. Pengurutan stabil jika dijamin tidak mengubah urutan relatif elemen yang dianggap sama — ini berguna untuk mengurutkan dalam beberapa tahap (misalnya, urutkan berdasarkan departemen, lalu berdasarkan golongan gaji).",
+                          "id": "lists.1.d0.5.d0.6"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "Untuk contoh pengurutan dan tutorial singkat pengurutan, lihat sortinghowto.",
+                          "id": "lists.1.d0.5.d0.7"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "**Detail implementasi CPython:** Saat list sedang diurutkan, efek dari upaya memutasi, atau bahkan memeriksa, list tidak terdefinisi. Implementasi C Python membuat list tampak kosong selama proses, dan memunculkan `ValueError` jika bisa mendeteksi bahwa list telah dimutasi selama pengurutan.",
+                          "id": "lists.1.d0.5.d0.8"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "lists.1.d0.5"
+                }
+              ]
+            }
+          ],
+          "id": "lists.1"
+        }
+      ],
+      "blockCount": 2,
+      "wordCount": 401
+    },
+    {
+      "id": "mapping-types-dict",
+      "title": "Tipe Mapping — dict",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#mapping-types-dict"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Objek mapping memetakan nilai hashable ke objek arbitrer. Mapping adalah objek mutable. Saat ini hanya ada satu tipe mapping standar, yaitu *dictionary*. (Untuk kontainer lain, lihat kelas bawaan `list`, `set`, dan `tuple`, serta modul `collections`.)",
+          "id": "mapping-types-dict.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "Kunci dictionary adalah nilai yang *hampir* arbitrer. Nilai yang tidak hashable, yaitu nilai yang berisi list, dictionary, atau tipe mutable lain (yang dibandingkan berdasarkan nilai alih-alih identitas objek), tidak boleh dipakai sebagai kunci. Nilai yang dianggap sama (seperti `1`, `1.0`, dan `True`) bisa dipakai secara bergantian untuk mengindeks entri dictionary yang sama.",
+          "id": "mapping-types-dict.1"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "*class *dict(***kwargs*)",
+              "blocks": []
+            },
+            {
+              "term": "*class *dict(*mapping*, ***kwargs*)",
+              "blocks": []
+            },
+            {
+              "term": "*class *dict(*iterable*, ***kwargs*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Mengembalikan dictionary baru yang diinisialisasi dari argumen posisional opsional dan himpunan argumen kata kunci yang mungkin kosong.",
+                  "id": "mapping-types-dict.2.d2.0"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Dictionary bisa dibuat dengan beberapa cara:",
+                  "id": "mapping-types-dict.2.d2.1"
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Memakai daftar pasangan `key: value` yang dipisahkan koma di dalam kurung kurawal: `{'jack': 4098, 'sjoerd': 4127}` atau `{4098: 'jack', 4127: 'sjoerd'}`",
+                        "id": "mapping-types-dict.2.d2.2.i0.0"
+                      }
+                    ],
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Memakai dict comprehension: `{}`, `{x: x ** 2 for x in range(10)}`",
+                        "id": "mapping-types-dict.2.d2.2.i1.0"
+                      }
+                    ],
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Memakai konstruktor tipe: `dict()`, `dict([('foo', 100), ('bar', 200)])`, `dict(foo=100, bar=200)`",
+                        "id": "mapping-types-dict.2.d2.2.i2.0"
+                      }
+                    ]
+                  ],
+                  "id": "mapping-types-dict.2.d2.2"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Jika tidak ada argumen posisional yang diberikan, dictionary kosong dibuat. Jika argumen posisional diberikan dan ia mendefinisikan metode `keys()`, dictionary dibuat dengan memanggil `__getitem__()` pada argumen dengan setiap kunci yang dikembalikan metode tersebut. Jika tidak, argumen posisional harus berupa objek iterable. Setiap item dalam iterable itu sendiri harus berupa iterable dengan tepat dua elemen. Elemen pertama setiap item menjadi kunci di dictionary baru, dan elemen kedua menjadi nilai yang bersesuaian. Jika sebuah kunci muncul lebih dari sekali, nilai terakhir untuk kunci itu menjadi nilai yang bersesuaian di dictionary baru.",
+                  "id": "mapping-types-dict.2.d2.3"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Jika argumen kata kunci diberikan, argumen kata kunci dan nilainya ditambahkan ke dictionary yang dibuat dari argumen posisional. Jika kunci yang ditambahkan sudah ada, nilai dari argumen kata kunci menggantikan nilai dari argumen posisional.",
+                  "id": "mapping-types-dict.2.d2.4"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Memberikan argumen kata kunci seperti pada contoh pertama hanya berfungsi untuk kunci yang merupakan identifier Python yang valid. Jika tidak, kunci valid apa pun bisa dipakai.",
+                  "id": "mapping-types-dict.2.d2.5"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Dictionary dianggap sama jika dan hanya jika pasangan `(key, value)`-nya sama (terlepas dari urutan). Perbandingan urutan ('<', '<=', '>=', '>') memunculkan `TypeError`. Untuk mengilustrasikan pembuatan dan kesetaraan dictionary, contoh berikut semuanya mengembalikan dictionary yang sama dengan `{\"one\": 1, \"two\": 2, \"three\": 3}`:",
+                  "id": "mapping-types-dict.2.d2.6"
+                },
+                {
+                  "type": "code",
+                  "language": "text",
+                  "code": ">>> a = dict(one=1, two=2, three=3)\n>>> b = {'one': 1, 'two': 2, 'three': 3}\n>>> c = dict(zip(['one', 'two', 'three'], [1, 2, 3]))\n>>> d = dict([('two', 2), ('one', 1), ('three', 3)])\n>>> e = dict({'three': 3, 'one': 1, 'two': 2})\n>>> f = dict({'one': 1, 'three': 3}, two=2)\n>>> a == b == c == d == e == f\nTrue",
+                  "id": "mapping-types-dict.2.d2.7"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Memberikan argumen kata kunci seperti pada contoh pertama hanya berfungsi untuk kunci yang merupakan identifier Python yang valid. Jika tidak, kunci valid apa pun bisa dipakai.",
+                  "id": "mapping-types-dict.2.d2.8"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Dictionary mempertahankan urutan penyisipan. Perhatikan bahwa memperbarui kunci tidak mempengaruhi urutan. Kunci yang ditambahkan setelah penghapusan disisipkan di akhir.",
+                  "id": "mapping-types-dict.2.d2.9"
+                },
+                {
+                  "type": "code",
+                  "language": "text",
+                  "code": ">>> d = {\"one\": 1, \"two\": 2, \"three\": 3, \"four\": 4}\n>>> d\n{'one': 1, 'two': 2, 'three': 3, 'four': 4}\n>>> list(d)\n['one', 'two', 'three', 'four']\n>>> list(d.values())\n[1, 2, 3, 4]\n>>> d[\"one\"] = 42\n>>> d\n{'one': 42, 'two': 2, 'three': 3, 'four': 4}\n>>> del d[\"two\"]\n>>> d[\"two\"] = None\n>>> d\n{'one': 42, 'three': 3, 'four': 4, 'two': None}",
+                  "id": "mapping-types-dict.2.d2.10"
+                },
+                {
+                  "type": "note",
+                  "kind": "versionchanged",
+                  "md": "Diubah pada versi 3.7: Urutan dictionary dijamin mengikuti urutan penyisipan. Perilaku ini merupakan detail implementasi CPython sejak 3.6.",
+                  "id": "mapping-types-dict.2.d2.11"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Berikut adalah operasi yang didukung dictionary (dan karena itu, tipe mapping buatan sendiri juga harus mendukungnya):",
+                  "id": "mapping-types-dict.2.d2.12"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "list(d)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Mengembalikan list berisi semua kunci yang dipakai dalam dictionary *d*.",
+                          "id": "mapping-types-dict.2.d2.13.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.13"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "len(d)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Mengembalikan jumlah item dalam dictionary *d*.",
+                          "id": "mapping-types-dict.2.d2.14.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.14"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "d[key]",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Mengembalikan item *d* dengan kunci *key*. Memunculkan `KeyError` jika *key* tidak ada di map.",
+                          "id": "mapping-types-dict.2.d2.15.d0.0"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "Jika subkelas dict mendefinisikan metode `__missing__()` dan *key* tidak ada, operasi `d[key]` memanggil metode itu dengan kunci *key* sebagai argumen. Operasi `d[key]` kemudian mengembalikan atau memunculkan apa pun yang dikembalikan atau dimunculkan oleh pemanggilan `__missing__(key)`. Tidak ada operasi atau metode lain yang memanggil `__missing__()`. Jika `__missing__()` tidak didefinisikan, `KeyError` dimunculkan. `__missing__()` harus berupa metode; ia tidak bisa berupa variabel instance:",
+                          "id": "mapping-types-dict.2.d2.15.d0.1"
+                        },
+                        {
+                          "type": "code",
+                          "language": "text",
+                          "code": ">>> class Counter(dict):\n...     def __missing__(self, key):\n...         return 0\n...\n>>> c = Counter()\n>>> c['red']\n0\n>>> c['red'] += 1\n>>> c['red']\n1",
+                          "id": "mapping-types-dict.2.d2.15.d0.2"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "Contoh di atas menunjukkan sebagian implementasi `collections.Counter`. Metode `__missing__` yang berbeda dipakai oleh `collections.defaultdict`.",
+                          "id": "mapping-types-dict.2.d2.15.d0.3"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.15"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "d[key] = value",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Menetapkan `d[key]` ke *value*.",
+                          "id": "mapping-types-dict.2.d2.16.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.16"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "del d[key]",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Menghapus `d[key]` dari *d*. Memunculkan `KeyError` jika *key* tidak ada di map.",
+                          "id": "mapping-types-dict.2.d2.17.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.17"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "key in d",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Mengembalikan `True` jika *d* memiliki kunci *key*, jika tidak `False`.",
+                          "id": "mapping-types-dict.2.d2.18.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.18"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "key not in d",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Setara dengan `not key in d`.",
+                          "id": "mapping-types-dict.2.d2.19.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.19"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "iter(d)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Mengembalikan iterator atas kunci dictionary. Ini singkatan untuk `iter(d.keys())`.",
+                          "id": "mapping-types-dict.2.d2.20.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.20"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "clear()",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Menghapus semua item dari dictionary.",
+                          "id": "mapping-types-dict.2.d2.21.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.21"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "copy()",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Mengembalikan salinan dangkal (shallow copy) dari dictionary.",
+                          "id": "mapping-types-dict.2.d2.22.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.22"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "*classmethod *fromkeys(*iterable*, *value=None*, */*)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Membuat dictionary baru dengan kunci dari *iterable* dan nilai diatur ke *value*.",
+                          "id": "mapping-types-dict.2.d2.23.d0.0"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "`fromkeys()` adalah metode kelas yang mengembalikan dictionary baru. *value* bernilai bawaan `None`. Semua nilai merujuk ke satu instance yang sama, jadi umumnya tidak masuk akal jika *value* berupa objek mutable seperti list kosong. Untuk mendapatkan nilai yang berbeda, gunakan dict comprehension saja.",
+                          "id": "mapping-types-dict.2.d2.23.d0.1"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.23"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "get(*key*, *default=None*, */*)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Mengembalikan nilai untuk *key* jika *key* ada di dictionary, jika tidak *default*. Jika *default* tidak diberikan, nilainya bawaan `None`, sehingga metode ini tidak pernah memunculkan `KeyError`.",
+                          "id": "mapping-types-dict.2.d2.24.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.24"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "items()",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Mengembalikan view baru dari item dictionary (pasangan `(key, value)`). Lihat dokumentasi objek view.",
+                          "id": "mapping-types-dict.2.d2.25.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.25"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "keys()",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Mengembalikan view baru dari kunci dictionary. Lihat dokumentasi objek view.",
+                          "id": "mapping-types-dict.2.d2.26.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.26"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "pop(*key*[, *default*])",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Jika *key* ada di dictionary, hapus dan kembalikan nilainya, jika tidak kembalikan *default*. Jika *default* tidak diberikan dan *key* tidak ada di dictionary, `KeyError` dimunculkan.",
+                          "id": "mapping-types-dict.2.d2.27.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.27"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "popitem()",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Menghapus dan mengembalikan pasangan `(key, value)` dari dictionary. Pasangan dikembalikan dalam urutan LIFO.",
+                          "id": "mapping-types-dict.2.d2.28.d0.0"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "`popitem()` berguna untuk mengiterasi dictionary secara destruktif, seperti yang sering dipakai dalam algoritma himpunan. Jika dictionary kosong, memanggil `popitem()` memunculkan `KeyError`.",
+                          "id": "mapping-types-dict.2.d2.28.d0.1"
+                        },
+                        {
+                          "type": "note",
+                          "kind": "versionchanged",
+                          "md": "Diubah pada versi 3.7: Urutan LIFO kini dijamin. Pada versi sebelumnya, `popitem()` mengembalikan pasangan key/value arbitrer.",
+                          "id": "mapping-types-dict.2.d2.28.d0.2"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.28"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "reversed(d)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Mengembalikan iterator terbalik atas kunci dictionary. Ini singkatan untuk `reversed(d.keys())`.",
+                          "id": "mapping-types-dict.2.d2.29.d0.0"
+                        },
+                        {
+                          "type": "note",
+                          "kind": "versionadded",
+                          "md": "Ditambahkan pada versi 3.8.",
+                          "id": "mapping-types-dict.2.d2.29.d0.1"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.29"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "setdefault(*key*, *default=None*, */*)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Jika *key* ada di dictionary, kembalikan nilainya. Jika tidak, sisipkan *key* dengan nilai *default* dan kembalikan *default*. *default* bernilai bawaan `None`.",
+                          "id": "mapping-types-dict.2.d2.30.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.30"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "update([*other*])",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Memperbarui dictionary dengan pasangan key/value dari *other*, menimpa kunci yang sudah ada. Mengembalikan `None`.",
+                          "id": "mapping-types-dict.2.d2.31.d0.0"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "`update()` menerima objek lain dengan metode `keys()` (dalam hal ini `__getitem__()` dipanggil dengan setiap kunci yang dikembalikan metode tersebut) atau iterable pasangan key/value (sebagai tuple atau iterable lain berpanjang dua). Jika argumen kata kunci ditentukan, dictionary kemudian diperbarui dengan pasangan key/value tersebut: `d.update(red=1, blue=2)`.",
+                          "id": "mapping-types-dict.2.d2.31.d0.1"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.31"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "values()",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Mengembalikan view baru dari nilai dictionary. Lihat dokumentasi objek view.",
+                          "id": "mapping-types-dict.2.d2.32.d0.0"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "Perbandingan kesetaraan antara satu view `dict.values()` dan view lain akan selalu mengembalikan `False`. Ini juga berlaku saat membandingkan `dict.values()` dengan dirinya sendiri:",
+                          "id": "mapping-types-dict.2.d2.32.d0.1"
+                        },
+                        {
+                          "type": "code",
+                          "language": "text",
+                          "code": ">>> d = {'a': 1}\n>>> d.values() == d.values()\nFalse",
+                          "id": "mapping-types-dict.2.d2.32.d0.2"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.32"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "d | other",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Membuat dictionary baru dengan kunci dan nilai gabungan dari *d* dan *other*, yang keduanya harus berupa dictionary. Nilai dari *other* diprioritaskan ketika *d* dan *other* memiliki kunci yang sama.",
+                          "id": "mapping-types-dict.2.d2.33.d0.0"
+                        },
+                        {
+                          "type": "note",
+                          "kind": "versionadded",
+                          "md": "Ditambahkan pada versi 3.9.",
+                          "id": "mapping-types-dict.2.d2.33.d0.1"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.33"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "d |= other",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Memperbarui dictionary *d* dengan kunci dan nilai dari *other*, yang bisa berupa mapping atau iterable pasangan key/value. Nilai dari *other* diprioritaskan ketika *d* dan *other* memiliki kunci yang sama.",
+                          "id": "mapping-types-dict.2.d2.34.d0.0"
+                        },
+                        {
+                          "type": "note",
+                          "kind": "versionadded",
+                          "md": "Ditambahkan pada versi 3.9.",
+                          "id": "mapping-types-dict.2.d2.34.d0.1"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.34"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Dictionary dan view dictionary bersifat reversible.",
+                  "id": "mapping-types-dict.2.d2.35"
+                },
+                {
+                  "type": "code",
+                  "language": "text",
+                  "code": ">>> d = {\"one\": 1, \"two\": 2, \"three\": 3, \"four\": 4}\n>>> d\n{'one': 1, 'two': 2, 'three': 3, 'four': 4}\n>>> list(reversed(d))\n['four', 'three', 'two', 'one']\n>>> list(reversed(d.values()))\n[4, 3, 2, 1]\n>>> list(reversed(d.items()))\n[('four', 4), ('three', 3), ('two', 2), ('one', 1)]",
+                  "id": "mapping-types-dict.2.d2.36"
+                },
+                {
+                  "type": "note",
+                  "kind": "versionchanged",
+                  "md": "Diubah pada versi 3.8: Dictionary kini bersifat reversible.",
+                  "id": "mapping-types-dict.2.d2.37"
+                }
+              ]
+            }
+          ],
+          "id": "mapping-types-dict.2"
+        },
+        {
+          "type": "admonition",
+          "kind": "seealso",
+          "title": "Lihat juga",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "md": "`types.MappingProxyType` bisa dipakai untuk membuat view hanya-baca dari sebuah `dict`.",
+              "id": "mapping-types-dict.3.0"
+            }
+          ],
+          "id": "mapping-types-dict.3"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "mapping-types-dict.4",
+          "text": "Objek view dictionary"
+        },
+        {
+          "type": "paragraph",
+          "md": "Objek yang dikembalikan oleh `dict.keys()`, `dict.values()`, dan `dict.items()` adalah *objek view*. Mereka menyediakan view dinamis atas entri dictionary, yang berarti ketika dictionary berubah, view mencerminkan perubahan tersebut.",
+          "id": "mapping-types-dict.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "View dictionary bisa diiterasi untuk menghasilkan datanya masing-masing, dan mendukung uji keanggotaan:",
+          "id": "mapping-types-dict.6"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "len(dictview)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Mengembalikan jumlah entri dalam dictionary.",
+                  "id": "mapping-types-dict.7.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "mapping-types-dict.7"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "iter(dictview)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Mengembalikan iterator atas kunci, nilai, atau item (direpresentasikan sebagai tuple `(key, value)`) dalam dictionary.",
+                  "id": "mapping-types-dict.8.d0.0"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Kunci dan nilai diiterasi dalam urutan penyisipan. Ini memungkinkan pembuatan pasangan `(value, key)` memakai `zip()`: `pairs = zip(d.values(), d.keys())`. Cara lain untuk membuat list yang sama adalah `pairs = [(v, k) for (k, v) in d.items()]`.",
+                  "id": "mapping-types-dict.8.d0.1"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Mengiterasi view sambil menambah atau menghapus entri dalam dictionary bisa memunculkan `RuntimeError` atau gagal mengiterasi semua entri.",
+                  "id": "mapping-types-dict.8.d0.2"
+                },
+                {
+                  "type": "note",
+                  "kind": "versionchanged",
+                  "md": "Diubah pada versi 3.7: Urutan dictionary dijamin mengikuti urutan penyisipan.",
+                  "id": "mapping-types-dict.8.d0.3"
+                }
+              ]
+            }
+          ],
+          "id": "mapping-types-dict.8"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "x in dictview",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Mengembalikan `True` jika *x* ada di kunci, nilai, atau item dictionary yang mendasarinya (pada kasus terakhir, *x* harus berupa tuple `(key, value)`).",
+                  "id": "mapping-types-dict.9.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "mapping-types-dict.9"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "reversed(dictview)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Mengembalikan iterator terbalik atas kunci, nilai, atau item dictionary. View akan diiterasi dalam urutan kebalikan dari penyisipan.",
+                  "id": "mapping-types-dict.10.d0.0"
+                },
+                {
+                  "type": "note",
+                  "kind": "versionchanged",
+                  "md": "Diubah pada versi 3.8: View dictionary kini bersifat reversible.",
+                  "id": "mapping-types-dict.10.d0.1"
+                }
+              ]
+            }
+          ],
+          "id": "mapping-types-dict.10"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "dictview.mapping",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Mengembalikan `types.MappingProxyType` yang membungkus dictionary asli yang dirujuk view.",
+                  "id": "mapping-types-dict.11.d0.0"
+                },
+                {
+                  "type": "note",
+                  "kind": "versionadded",
+                  "md": "Ditambahkan pada versi 3.10.",
+                  "id": "mapping-types-dict.11.d0.1"
+                }
+              ]
+            }
+          ],
+          "id": "mapping-types-dict.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "View kunci bersifat set-like karena entrinya unik dan hashable. View item juga memiliki operasi set-like karena pasangan (key, value) unik dan kuncinya hashable. Jika semua nilai dalam view item juga hashable, maka view item bisa berinteroperasi dengan himpunan lain. (View nilai tidak diperlakukan sebagai set-like karena entrinya umumnya tidak unik.) Untuk view set-like, semua operasi yang didefinisikan untuk kelas dasar abstrak `collections.abc.Set` tersedia (misalnya, `==`, `<`, atau `^`). Saat memakai operator himpunan, view set-like menerima iterable apa pun sebagai operan lainnya, berbeda dengan himpunan yang hanya menerima himpunan sebagai input.",
+          "id": "mapping-types-dict.12"
+        },
+        {
+          "type": "paragraph",
+          "md": "Contoh penggunaan view dictionary:",
+          "id": "mapping-types-dict.13"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "makanan = {\"telur\": 2, \"sosis\": 1, \"bacon\": 1, \"spam\": 500}\nkunci = makanan.keys()\nnilai = makanan.values()\n\n# Iterasi nilai\nn = 0\nfor val in nilai:\n    n += val\nprint(n)\n\n# Kunci dan nilai diiterasi dalam urutan penyisipan yang sama\nprint(list(kunci))\nprint(list(nilai))\n\n# Objek view bersifat dinamis dan mencerminkan perubahan dictionary\ndel makanan[\"telur\"]\ndel makanan[\"sosis\"]\nprint(list(kunci))\n\n# Operasi himpunan\nprint(kunci & {\"telur\", \"bacon\", \"salad\"})\nprint(kunci ^ {\"sosis\", \"jus\"} == {\"jus\", \"sosis\", \"bacon\", \"spam\"})\nprint(kunci | [\"jus\", \"jus\", \"jus\"] == {\"bacon\", \"spam\", \"jus\"})\n\n# Proxy hanya-baca untuk dictionary asli\nprint(nilai.mapping)\nprint(nilai.mapping[\"spam\"])",
+          "id": "mapping-types-dict.14"
+        }
+      ],
+      "blockCount": 15,
+      "wordCount": 1675
+    }
+  ]
+}

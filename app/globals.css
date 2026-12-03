@@ -252,3 +252,107 @@
     animation: tabBoundaryStartBump 320ms cubic-bezier(0.2, 0, 0, 1);
   }
 }
+
+/* =========================================================
+   One Dark Pro — tema blok kode & editor
+   Palet mengikuti One Dark Pro (Atom).
+   ========================================================= */
+.hljs {
+  color: #abb2bf;
+  background: transparent;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #5c6370;
+  font-style: italic;
+}
+
+.hljs-doctag,
+.hljs-keyword,
+.hljs-formula,
+.hljs-selector-tag {
+  color: #c678dd;
+}
+
+.hljs-section,
+.hljs-name,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-title,
+.hljs-title.class_,
+.hljs-title.function_ {
+  color: #61afef;
+}
+
+.hljs-attr,
+.hljs-attribute,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-class .hljs-title,
+.hljs-params {
+  color: #e06c75;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link,
+.hljs-meta .hljs-keyword {
+  color: #d19a66;
+}
+
+.hljs-string,
+.hljs-regexp,
+.hljs-addition,
+.hljs-meta .hljs-string {
+  color: #98c379;
+}
+
+.hljs-built_in,
+.hljs-type,
+.hljs-selector-attr,
+.hljs-selector-pseudo {
+  color: #e5c07b;
+}
+
+.hljs-operator,
+.hljs-punctuation,
+.hljs-subst {
+  color: #56b6c2;
+}
+
+.hljs-meta {
+  color: #abb2bf;
+}
+
+.hljs-deletion {
+  color: #e06c75;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: 700;
+}
+
+/* =========================================================
+   Lapisan editor kode
+   Textarea dan lapisan highlight harus memakai metrik glyph
+   yang benar-benar identik. Ligatur dan kerning dimatikan
+   karena highlighter memecah teks menjadi <span>, sehingga
+   ligatur bisa terbentuk di textarea tetapi tidak di overlay
+   (atau sebaliknya) dan caret perlahan bergeser.
+   ========================================================= */
+.editor-code-layer {
+  font-variant-ligatures: none;
+  font-feature-settings:
+    "liga" 0,
+    "calt" 0;
+  font-kerning: none;
+  letter-spacing: 0;
+  word-spacing: 0;
+}

@@ -13,13 +13,18 @@
     "format:check": "prettier --check .",
     "validate": "npm run format:check && npm run lint && npm run typecheck",
     "content:build": "bash tools/build-content.sh",
-    "content:build:fast": "bash tools/build-content.sh --skip-sphinx"
+    "content:build:fast": "bash tools/build-content.sh --skip-sphinx",
+    "corpus:extract": "python3 tools/corpus/extract.py",
+    "corpus:build": "python3 tools/corpus/build.py",
+    "corpus:check": "python3 tools/corpus/build.py --check",
+    "corpus:report": "python3 tools/corpus/build.py --report"
   },
   "dependencies": {
     "@t3-oss/env-nextjs": "^0.11.1",
     "@tanstack/react-query": "^5.90.16",
     "axios": "^1.13.2",
     "clsx": "^2.1.1",
+    "highlight.js": "^11.12.0",
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",

@@ -1,0 +1,1924 @@
+{
+  "slug": "list-dan-dictionary",
+  "order": 5,
+  "title": "List & Dictionary",
+  "subtitle": "Menyimpan banyak data dan mengaksesnya dengan cepat",
+  "phase": "Data & OOP",
+  "level": "Menengah",
+  "minutes": 35,
+  "description": "Kuasai dua struktur data paling sering dipakai: list yang berurutan dan dictionary yang berbasis key-value, lengkap dengan operasi dan teknik iterasi.",
+  "objectives": [
+    "Membuat, mengubah, dan mengiris list.",
+    "Memakai method list seperti append, extend, pop, dan sort.",
+    "Menyimpan dan mengambil nilai dari dictionary berdasarkan key.",
+    "Menelusuri list dan dictionary dengan pola yang idiomatis."
+  ],
+  "keyPoints": [
+    "List bersifat mutable dan berurutan; indeks dimulai dari 0.",
+    "Dictionary menyimpan pasangan key-value dan diakses dengan data[key].",
+    "Method seperti append() mengubah list di tempat, sedangkan sorted() menghasilkan list baru.",
+    "Gunakan items() untuk menelusuri key dan value sekaligus."
+  ],
+  "docVersion": "3.13",
+  "sections": [
+    {
+      "id": "more-on-lists",
+      "title": "More on Lists",
+      "source": {
+        "doc": "tutorial/datastructures",
+        "docTitle": "Data Structures",
+        "url": "https://docs.python.org/3.13/tutorial/datastructures.html#more-on-lists"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "The list data type has some more methods. Here are all of the methods of list\nobjects:",
+          "id": "more-on-lists.0"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.append(*x*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Add an item to the end of the list. Similar to `a[len(a):] = [x]`.",
+                  "id": "more-on-lists.1.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.1"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.extend(*iterable*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Extend the list by appending all the items from the iterable. Similar to\n`a[len(a):] = iterable`.",
+                  "id": "more-on-lists.2.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.2"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.insert(*i*, *x*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Insert an item at a given position. The first argument is the index of the\nelement before which to insert, so `a.insert(0, x)` inserts at the front of\nthe list, and `a.insert(len(a), x)` is equivalent to `a.append(x)`.",
+                  "id": "more-on-lists.3.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.3"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.remove(*x*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Remove the first item from the list whose value is equal to *x*. It raises a\n`ValueError` if there is no such item.",
+                  "id": "more-on-lists.4.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.4"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.pop([*i*])",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Remove the item at the given position in the list, and return it. If no index\nis specified, `a.pop()` removes and returns the last item in the list.\nIt raises an `IndexError` if the list is empty or the index is\noutside the list range.",
+                  "id": "more-on-lists.5.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.5"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.clear()",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Remove all items from the list. Similar to `del a[:]`.",
+                  "id": "more-on-lists.6.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.6"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.index(*x*[, *start*[, *end*]])",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Return zero-based index in the list of the first item whose value is equal to *x*.\nRaises a `ValueError` if there is no such item.",
+                  "id": "more-on-lists.7.d0.0"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "The optional arguments *start* and *end* are interpreted as in the slice\nnotation and are used to limit the search to a particular subsequence of\nthe list. The returned index is computed relative to the beginning of the full\nsequence rather than the *start* argument.",
+                  "id": "more-on-lists.7.d0.1"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.7"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.count(*x*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Return the number of times *x* appears in the list.",
+                  "id": "more-on-lists.8.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.8"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.sort(***, *key=None*, *reverse=False*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Sort the items of the list in place (the arguments can be used for sort\ncustomization, see `sorted()` for their explanation).",
+                  "id": "more-on-lists.9.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.9"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.reverse()",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Reverse the elements of the list in place.",
+                  "id": "more-on-lists.10.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.10"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "list.copy()",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Return a shallow copy of the list. Similar to `a[:]`.",
+                  "id": "more-on-lists.11.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "more-on-lists.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "An example that uses most of the list methods:",
+          "id": "more-on-lists.12"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> fruits = ['orange', 'apple', 'pear', 'banana', 'kiwi', 'apple', 'banana']\n>>> fruits.count('apple')\n2\n>>> fruits.count('tangerine')\n0\n>>> fruits.index('banana')\n3\n>>> fruits.index('banana', 4)  # Find next banana starting at position 4\n6\n>>> fruits.reverse()\n>>> fruits\n['banana', 'apple', 'kiwi', 'banana', 'pear', 'apple', 'orange']\n>>> fruits.append('grape')\n>>> fruits\n['banana', 'apple', 'kiwi', 'banana', 'pear', 'apple', 'orange', 'grape']\n>>> fruits.sort()\n>>> fruits\n['apple', 'apple', 'banana', 'banana', 'grape', 'kiwi', 'orange', 'pear']\n>>> fruits.pop()\n'pear'",
+          "id": "more-on-lists.13"
+        },
+        {
+          "type": "paragraph",
+          "md": "You might have noticed that methods like `insert`, `remove` or `sort` that\nonly modify the list have no return value printed – they return the default\n`None`.  This is a design principle for all mutable data structures in\nPython.",
+          "id": "more-on-lists.14"
+        },
+        {
+          "type": "paragraph",
+          "md": "Another thing you might notice is that not all data can be sorted or\ncompared. For instance, `[None, 'hello', 10]` doesn’t sort because\nintegers can’t be compared to strings and `None` can’t be compared to\nother types. Also, there are some types that don’t have a defined\nordering relation. For example, `3+4j < 5+7j` isn’t a valid\ncomparison.",
+          "id": "more-on-lists.15"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-lists.16",
+          "text": "Using Lists as Stacks"
+        },
+        {
+          "type": "paragraph",
+          "md": "The list methods make it very easy to use a list as a stack, where the last\nelement added is the first element retrieved (“last-in, first-out”). To add an\nitem to the top of the stack, use `append()`. To retrieve an item from the\ntop of the stack, use `pop()` without an explicit index. For example:",
+          "id": "more-on-lists.17"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> stack = [3, 4, 5]\n>>> stack.append(6)\n>>> stack.append(7)\n>>> stack\n[3, 4, 5, 6, 7]\n>>> stack.pop()\n7\n>>> stack\n[3, 4, 5, 6]\n>>> stack.pop()\n6\n>>> stack.pop()\n5\n>>> stack\n[3, 4]",
+          "id": "more-on-lists.18"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-lists.19",
+          "text": "Using Lists as Queues"
+        },
+        {
+          "type": "paragraph",
+          "md": "It is also possible to use a list as a queue, where the first element added is\nthe first element retrieved (“first-in, first-out”); however, lists are not\nefficient for this purpose. While appends and pops from the end of list are\nfast, doing inserts or pops from the beginning of a list is slow (because all\nof the other elements have to be shifted by one).",
+          "id": "more-on-lists.20"
+        },
+        {
+          "type": "paragraph",
+          "md": "To implement a queue, use `collections.deque` which was designed to\nhave fast appends and pops from both ends. For example:",
+          "id": "more-on-lists.21"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> from collections import deque\n>>> queue = deque([\"Eric\", \"John\", \"Michael\"])\n>>> queue.append(\"Terry\")           # Terry arrives\n>>> queue.append(\"Graham\")          # Graham arrives\n>>> queue.popleft()                 # The first to arrive now leaves\n'Eric'\n>>> queue.popleft()                 # The second to arrive now leaves\n'John'\n>>> queue                           # Remaining queue in order of arrival\ndeque(['Michael', 'Terry', 'Graham'])",
+          "id": "more-on-lists.22"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-lists.23",
+          "text": "List Comprehensions"
+        },
+        {
+          "type": "paragraph",
+          "md": "List comprehensions provide a concise way to create lists.\nCommon applications are to make new lists where each element is the result of\nsome operations applied to each member of another sequence or iterable, or to\ncreate a subsequence of those elements that satisfy a certain condition.",
+          "id": "more-on-lists.24"
+        },
+        {
+          "type": "paragraph",
+          "md": "For example, assume we want to create a list of squares, like:",
+          "id": "more-on-lists.25"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> squares = []\n>>> for x in range(10):\n...     squares.append(x**2)\n...\n>>> squares\n[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]",
+          "id": "more-on-lists.26"
+        },
+        {
+          "type": "paragraph",
+          "md": "Note that this creates (or overwrites) a variable named `x` that still exists\nafter the loop completes. We can calculate the list of squares without any\nside effects using:",
+          "id": "more-on-lists.27"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "squares = list(map(lambda x: x**2, range(10)))",
+          "id": "more-on-lists.28"
+        },
+        {
+          "type": "paragraph",
+          "md": "or, equivalently:",
+          "id": "more-on-lists.29"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": "squares = [x**2 for x in range(10)]",
+          "id": "more-on-lists.30"
+        },
+        {
+          "type": "paragraph",
+          "md": "which is more concise and readable.",
+          "id": "more-on-lists.31"
+        },
+        {
+          "type": "paragraph",
+          "md": "A list comprehension consists of brackets containing an expression followed\nby a `for` clause, then zero or more `for` or `if`\nclauses. The result will be a new list resulting from evaluating the expression\nin the context of the `for` and `if` clauses which follow it.\nFor example, this listcomp combines the elements of two lists if they are not\nequal:",
+          "id": "more-on-lists.32"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> [(x, y) for x in [1,2,3] for y in [3,1,4] if x != y]\n[(1, 3), (1, 4), (2, 3), (2, 1), (2, 4), (3, 1), (3, 4)]",
+          "id": "more-on-lists.33"
+        },
+        {
+          "type": "paragraph",
+          "md": "and it’s equivalent to:",
+          "id": "more-on-lists.34"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> combs = []\n>>> for x in [1,2,3]:\n...     for y in [3,1,4]:\n...         if x != y:\n...             combs.append((x, y))\n...\n>>> combs\n[(1, 3), (1, 4), (2, 3), (2, 1), (2, 4), (3, 1), (3, 4)]",
+          "id": "more-on-lists.35"
+        },
+        {
+          "type": "paragraph",
+          "md": "Note how the order of the `for` and `if` statements is the\nsame in both these snippets.",
+          "id": "more-on-lists.36"
+        },
+        {
+          "type": "paragraph",
+          "md": "If the expression is a tuple (e.g. the `(x, y)` in the previous example),\nit must be parenthesized.",
+          "id": "more-on-lists.37"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> vec = [-4, -2, 0, 2, 4]\n>>> # create a new list with the values doubled\n>>> [x*2 for x in vec]\n[-8, -4, 0, 4, 8]\n>>> # filter the list to exclude negative numbers\n>>> [x for x in vec if x >= 0]\n[0, 2, 4]\n>>> # apply a function to all the elements\n>>> [abs(x) for x in vec]\n[4, 2, 0, 2, 4]\n>>> # call a method on each element\n>>> freshfruit = ['  banana', '  loganberry ', 'passion fruit  ']\n>>> [weapon.strip() for weapon in freshfruit]\n['banana', 'loganberry', 'passion fruit']\n>>> # create a list of 2-tuples like (number, square)\n>>> [(x, x**2) for x in range(6)]\n[(0, 0), (1, 1), (2, 4), (3, 9), (4, 16), (5, 25)]\n>>> # the tuple must be parenthesized, otherwise an error is raised\n>>> [x, x**2 for x in range(6)]\n  File \"<stdin>\", line 1\n    [x, x**2 for x in range(6)]\n     ^^^^^^^\nSyntaxError: did you forget parentheses around the comprehension target?\n>>> # flatten a list using a listcomp with two 'for'\n>>> vec = [[1,2,3], [4,5,6], [7,8,9]]\n>>> [num for elem in vec for num in elem]\n[1, 2, 3, 4, 5, 6, 7, 8, 9]",
+          "id": "more-on-lists.38"
+        },
+        {
+          "type": "paragraph",
+          "md": "List comprehensions can contain complex expressions and nested functions:",
+          "id": "more-on-lists.39"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> from math import pi\n>>> [str(round(pi, i)) for i in range(1, 6)]\n['3.1', '3.14', '3.142', '3.1416', '3.14159']",
+          "id": "more-on-lists.40"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "more-on-lists.41",
+          "text": "Nested List Comprehensions"
+        },
+        {
+          "type": "paragraph",
+          "md": "The initial expression in a list comprehension can be any arbitrary expression,\nincluding another list comprehension.",
+          "id": "more-on-lists.42"
+        },
+        {
+          "type": "paragraph",
+          "md": "Consider the following example of a 3x4 matrix implemented as a list of\n3 lists of length 4:",
+          "id": "more-on-lists.43"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> matrix = [\n...     [1, 2, 3, 4],\n...     [5, 6, 7, 8],\n...     [9, 10, 11, 12],\n... ]",
+          "id": "more-on-lists.44"
+        },
+        {
+          "type": "paragraph",
+          "md": "The following list comprehension will transpose rows and columns:",
+          "id": "more-on-lists.45"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> [[row[i] for row in matrix] for i in range(4)]\n[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]",
+          "id": "more-on-lists.46"
+        },
+        {
+          "type": "paragraph",
+          "md": "As we saw in the previous section, the inner list comprehension is evaluated in\nthe context of the `for` that follows it, so this example is\nequivalent to:",
+          "id": "more-on-lists.47"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> transposed = []\n>>> for i in range(4):\n...     transposed.append([row[i] for row in matrix])\n...\n>>> transposed\n[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]",
+          "id": "more-on-lists.48"
+        },
+        {
+          "type": "paragraph",
+          "md": "which, in turn, is the same as:",
+          "id": "more-on-lists.49"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> transposed = []\n>>> for i in range(4):\n...     # the following 3 lines implement the nested listcomp\n...     transposed_row = []\n...     for row in matrix:\n...         transposed_row.append(row[i])\n...     transposed.append(transposed_row)\n...\n>>> transposed\n[[1, 5, 9], [2, 6, 10], [3, 7, 11], [4, 8, 12]]",
+          "id": "more-on-lists.50"
+        },
+        {
+          "type": "paragraph",
+          "md": "In the real world, you should prefer built-in functions to complex flow statements.\nThe `zip()` function would do a great job for this use case:",
+          "id": "more-on-lists.51"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> list(zip(*matrix))\n[(1, 5, 9), (2, 6, 10), (3, 7, 11), (4, 8, 12)]",
+          "id": "more-on-lists.52"
+        },
+        {
+          "type": "paragraph",
+          "md": "See Unpacking Argument Lists for details on the asterisk in this line.",
+          "id": "more-on-lists.53"
+        }
+      ]
+    },
+    {
+      "id": "the-del-statement",
+      "title": "The del statement",
+      "source": {
+        "doc": "tutorial/datastructures",
+        "docTitle": "Data Structures",
+        "url": "https://docs.python.org/3.13/tutorial/datastructures.html#the-del-statement"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "There is a way to remove an item from a list given its index instead of its\nvalue: the `del` statement. This differs from the `pop()` method\nwhich returns a value. The `del` statement can also be used to remove\nslices from a list or clear the entire list (which we did earlier by assignment\nof an empty list to the slice). For example:",
+          "id": "the-del-statement.0"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> a = [-1, 1, 66.25, 333, 333, 1234.5]\n>>> del a[0]\n>>> a\n[1, 66.25, 333, 333, 1234.5]\n>>> del a[2:4]\n>>> a\n[1, 66.25, 1234.5]\n>>> del a[:]\n>>> a\n[]",
+          "id": "the-del-statement.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "`del` can also be used to delete entire variables:",
+          "id": "the-del-statement.2"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> del a",
+          "id": "the-del-statement.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Referencing the name `a` hereafter is an error (at least until another value\nis assigned to it). We’ll find other uses for `del` later.",
+          "id": "the-del-statement.4"
+        }
+      ]
+    },
+    {
+      "id": "dictionaries",
+      "title": "Dictionaries",
+      "source": {
+        "doc": "tutorial/datastructures",
+        "docTitle": "Data Structures",
+        "url": "https://docs.python.org/3.13/tutorial/datastructures.html#dictionaries"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Another useful data type built into Python is the *dictionary* (see\nMapping Types — dict). Dictionaries are sometimes found in other languages as\n“associative memories” or “associative arrays”. Unlike sequences, which are\nindexed by a range of numbers, dictionaries are indexed by *keys*, which can be\nany immutable type; strings and numbers can always be keys. Tuples can be used\nas keys if they contain only strings, numbers, or tuples; if a tuple contains\nany mutable object either directly or indirectly, it cannot be used as a key.\nYou can’t use lists as keys, since lists can be modified in place using index\nassignments, slice assignments, or methods like `append()` and\n`extend()`.",
+          "id": "dictionaries.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "It is best to think of a dictionary as a set of *key: value* pairs,\nwith the requirement that the keys are unique (within one dictionary). A pair of\nbraces creates an empty dictionary: `{}`. Placing a comma-separated list of\nkey:value pairs within the braces adds initial key:value pairs to the\ndictionary; this is also the way dictionaries are written on output.",
+          "id": "dictionaries.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "The main operations on a dictionary are storing a value with some key and\nextracting the value given the key. It is also possible to delete a key:value\npair with `del`. If you store using a key that is already in use, the old\nvalue associated with that key is forgotten. It is an error to extract a value\nusing a non-existent key.",
+          "id": "dictionaries.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Performing `list(d)` on a dictionary returns a list of all the keys\nused in the dictionary, in insertion order (if you want it sorted, just use\n`sorted(d)` instead). To check whether a single key is in the\ndictionary, use the `in` keyword.",
+          "id": "dictionaries.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Here is a small example using a dictionary:",
+          "id": "dictionaries.4"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> tel = {'jack': 4098, 'sape': 4139}\n>>> tel['guido'] = 4127\n>>> tel\n{'jack': 4098, 'sape': 4139, 'guido': 4127}\n>>> tel['jack']\n4098\n>>> del tel['sape']\n>>> tel['irv'] = 4127\n>>> tel\n{'jack': 4098, 'guido': 4127, 'irv': 4127}\n>>> list(tel)\n['jack', 'guido', 'irv']\n>>> sorted(tel)\n['guido', 'irv', 'jack']\n>>> 'guido' in tel\nTrue\n>>> 'jack' not in tel\nFalse",
+          "id": "dictionaries.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "The `dict()` constructor builds dictionaries directly from sequences of\nkey-value pairs:",
+          "id": "dictionaries.6"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> dict([('sape', 4139), ('guido', 4127), ('jack', 4098)])\n{'sape': 4139, 'guido': 4127, 'jack': 4098}",
+          "id": "dictionaries.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "In addition, dict comprehensions can be used to create dictionaries from\narbitrary key and value expressions:",
+          "id": "dictionaries.8"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> {x: x**2 for x in (2, 4, 6)}\n{2: 4, 4: 16, 6: 36}",
+          "id": "dictionaries.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "When the keys are simple strings, it is sometimes easier to specify pairs using\nkeyword arguments:",
+          "id": "dictionaries.10"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> dict(sape=4139, guido=4127, jack=4098)\n{'sape': 4139, 'guido': 4127, 'jack': 4098}",
+          "id": "dictionaries.11"
+        }
+      ]
+    },
+    {
+      "id": "looping-techniques",
+      "title": "Looping Techniques",
+      "source": {
+        "doc": "tutorial/datastructures",
+        "docTitle": "Data Structures",
+        "url": "https://docs.python.org/3.13/tutorial/datastructures.html#looping-techniques"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "When looping through dictionaries, the key and corresponding value can be\nretrieved at the same time using the `items()` method.",
+          "id": "looping-techniques.0"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> knights = {'gallahad': 'the pure', 'robin': 'the brave'}\n>>> for k, v in knights.items():\n...     print(k, v)\n...\ngallahad the pure\nrobin the brave",
+          "id": "looping-techniques.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "When looping through a sequence, the position index and corresponding value can\nbe retrieved at the same time using the `enumerate()` function.",
+          "id": "looping-techniques.2"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> for i, v in enumerate(['tic', 'tac', 'toe']):\n...     print(i, v)\n...\n0 tic\n1 tac\n2 toe",
+          "id": "looping-techniques.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "To loop over two or more sequences at the same time, the entries can be paired\nwith the `zip()` function.",
+          "id": "looping-techniques.4"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> questions = ['name', 'quest', 'favorite color']\n>>> answers = ['lancelot', 'the holy grail', 'blue']\n>>> for q, a in zip(questions, answers):\n...     print('What is your {0}?  It is {1}.'.format(q, a))\n...\nWhat is your name?  It is lancelot.\nWhat is your quest?  It is the holy grail.\nWhat is your favorite color?  It is blue.",
+          "id": "looping-techniques.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "To loop over a sequence in reverse, first specify the sequence in a forward\ndirection and then call the `reversed()` function.",
+          "id": "looping-techniques.6"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> for i in reversed(range(1, 10, 2)):\n...     print(i)\n...\n9\n7\n5\n3\n1",
+          "id": "looping-techniques.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "To loop over a sequence in sorted order, use the `sorted()` function which\nreturns a new sorted list while leaving the source unaltered.",
+          "id": "looping-techniques.8"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> basket = ['apple', 'orange', 'apple', 'pear', 'orange', 'banana']\n>>> for i in sorted(basket):\n...     print(i)\n...\napple\napple\nbanana\norange\norange\npear",
+          "id": "looping-techniques.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "Using `set()` on a sequence eliminates duplicate elements. The use of\n`sorted()` in combination with `set()` over a sequence is an idiomatic\nway to loop over unique elements of the sequence in sorted order.",
+          "id": "looping-techniques.10"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> basket = ['apple', 'orange', 'apple', 'pear', 'orange', 'banana']\n>>> for f in sorted(set(basket)):\n...     print(f)\n...\napple\nbanana\norange\npear",
+          "id": "looping-techniques.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "It is sometimes tempting to change a list while you are looping over it;\nhowever, it is often simpler and safer to create a new list instead.",
+          "id": "looping-techniques.12"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> import math\n>>> raw_data = [56.2, float('NaN'), 51.7, 55.3, 52.5, float('NaN'), 47.8]\n>>> filtered_data = []\n>>> for value in raw_data:\n...     if not math.isnan(value):\n...         filtered_data.append(value)\n...\n>>> filtered_data\n[56.2, 51.7, 55.3, 52.5, 47.8]",
+          "id": "looping-techniques.13"
+        }
+      ]
+    },
+    {
+      "id": "common-sequence-operations",
+      "title": "Common Sequence Operations",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#common-sequence-operations"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "The operations in the following table are supported by most sequence types,\nboth mutable and immutable. The `collections.abc.Sequence` ABC is\nprovided to make it easier to correctly implement these operations on\ncustom sequence types.",
+          "id": "common-sequence-operations.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "This table lists the sequence operations sorted in ascending priority. In the\ntable, *s* and *t* are sequences of the same type, *n*, *i*, *j* and *k* are\nintegers and *x* is an arbitrary object that meets any type and value\nrestrictions imposed by *s*.",
+          "id": "common-sequence-operations.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "The `in` and `not in` operations have the same priorities as the\ncomparison operations. The `+` (concatenation) and `*` (repetition)\noperations have the same priority as the corresponding numeric operations. ",
+          "id": "common-sequence-operations.2"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Operation",
+            "Result",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "x in s",
+              "True if an item of s is\nequal to x, else False",
+              "(1)"
+            ],
+            [
+              "x not in s",
+              "False if an item of s is\nequal to x, else True",
+              "(1)"
+            ],
+            [
+              "s + t",
+              "the concatenation of s and\nt",
+              "(6)(7)"
+            ],
+            [
+              "s * n or\nn * s",
+              "equivalent to adding s to\nitself n times",
+              "(2)(7)"
+            ],
+            [
+              "s[i]",
+              "ith item of s, origin 0",
+              "(3)(9)"
+            ],
+            [
+              "s[i:j]",
+              "slice of s from i to j",
+              "(3)(4)"
+            ],
+            [
+              "s[i:j:k]",
+              "slice of s from i to j\nwith step k",
+              "(3)(5)"
+            ],
+            [
+              "len(s)",
+              "length of s",
+              ""
+            ],
+            [
+              "min(s)",
+              "smallest item of s",
+              ""
+            ],
+            [
+              "max(s)",
+              "largest item of s",
+              ""
+            ],
+            [
+              "s.index(x[, i[, j]])",
+              "index of the first occurrence\nof x in s (at or after\nindex i and before index j)",
+              "(8)"
+            ],
+            [
+              "s.count(x)",
+              "total number of occurrences of\nx in s",
+              ""
+            ]
+          ],
+          "id": "common-sequence-operations.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Sequences of the same type also support comparisons. In particular, tuples\nand lists are compared lexicographically by comparing corresponding elements.\nThis means that to compare equal, every element must compare equal and the\ntwo sequences must be of the same type and have the same length. (For full\ndetails see Comparisons in the language reference.)",
+          "id": "common-sequence-operations.4"
+        },
+        {
+          "type": "paragraph",
+          "md": "Forward and reversed iterators over mutable sequences access values using an\nindex. That index will continue to march forward (or backward) even if the\nunderlying sequence is mutated. The iterator terminates only when an\n`IndexError` or a `StopIteration` is encountered (or when the index\ndrops below zero).",
+          "id": "common-sequence-operations.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "Notes:",
+          "id": "common-sequence-operations.6"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "While the `in` and `not in` operations are used only for simple\ncontainment testing in the general case, some specialised sequences\n(such as `str`, `bytes` and `bytearray`) also use\nthem for subsequence testing:",
+                "id": "common-sequence-operations.7.i0.0"
+              },
+              {
+                "type": "code",
+                "language": "text",
+                "code": ">>> \"gg\" in \"eggs\"\nTrue",
+                "id": "common-sequence-operations.7.i0.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Values of *n* less than `0` are treated as `0` (which yields an empty\nsequence of the same type as *s*). Note that items in the sequence *s*\nare not copied; they are referenced multiple times. This often haunts\nnew Python programmers; consider:",
+                "id": "common-sequence-operations.7.i1.0"
+              },
+              {
+                "type": "code",
+                "language": "text",
+                "code": ">>> lists = [[]] * 3\n>>> lists\n[[], [], []]\n>>> lists[0].append(3)\n>>> lists\n[[3], [3], [3]]",
+                "id": "common-sequence-operations.7.i1.1"
+              },
+              {
+                "type": "paragraph",
+                "md": "What has happened is that `[[]]` is a one-element list containing an empty\nlist, so all three elements of `[[]] * 3` are references to this single empty\nlist. Modifying any of the elements of `lists` modifies this single list.\nYou can create a list of different lists this way:",
+                "id": "common-sequence-operations.7.i1.2"
+              },
+              {
+                "type": "code",
+                "language": "text",
+                "code": ">>> lists = [[] for i in range(3)]\n>>> lists[0].append(3)\n>>> lists[1].append(5)\n>>> lists[2].append(7)\n>>> lists\n[[3], [5], [7]]",
+                "id": "common-sequence-operations.7.i1.3"
+              },
+              {
+                "type": "paragraph",
+                "md": "Further explanation is available in the FAQ entry\nfaq-multidimensional-list.",
+                "id": "common-sequence-operations.7.i1.4"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "If *i* or *j* is negative, the index is relative to the end of sequence *s*:\n`len(s) + i` or `len(s) + j` is substituted. But note that `-0` is\nstill `0`.",
+                "id": "common-sequence-operations.7.i2.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "The slice of *s* from *i* to *j* is defined as the sequence of items with index\n*k* such that `i <= k < j`. If *i* or *j* is greater than `len(s)`, use\n`len(s)`. If *i* is omitted or `None`, use `0`. If *j* is omitted or\n`None`, use `len(s)`. If *i* is greater than or equal to *j*, the slice is\nempty.",
+                "id": "common-sequence-operations.7.i3.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "The slice of *s* from *i* to *j* with step *k* is defined as the sequence of\nitems with index `x = i + n*k` such that `0 <= n < (j-i)/k`. In other words,\nthe indices are `i`, `i+k`, `i+2*k`, `i+3*k` and so on, stopping when\n*j* is reached (but never including *j*). When *k* is positive,\n*i* and *j* are reduced to `len(s)` if they are greater.\nWhen *k* is negative, *i* and *j* are reduced to `len(s) - 1` if\nthey are greater. If *i* or *j* are omitted or `None`, they become\n“end” values (which end depends on the sign of *k*). Note, *k* cannot be zero.\nIf *k* is `None`, it is treated like `1`.",
+                "id": "common-sequence-operations.7.i4.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Concatenating immutable sequences always results in a new object. This\nmeans that building up a sequence by repeated concatenation will have a\nquadratic runtime cost in the total sequence length. To get a linear\nruntime cost, you must switch to one of the alternatives below:",
+                "id": "common-sequence-operations.7.i5.0"
+              },
+              {
+                "type": "list",
+                "ordered": false,
+                "items": [
+                  [
+                    {
+                      "type": "paragraph",
+                      "md": "if concatenating `str` objects, you can build a list and use\n`str.join()` at the end or else write to an `io.StringIO`\ninstance and retrieve its value when complete",
+                      "id": "common-sequence-operations.7.i5.1.i0.0"
+                    }
+                  ],
+                  [
+                    {
+                      "type": "paragraph",
+                      "md": "if concatenating `bytes` objects, you can similarly use\n`bytes.join()` or `io.BytesIO`, or you can do in-place\nconcatenation with a `bytearray` object. `bytearray`\nobjects are mutable and have an efficient overallocation mechanism",
+                      "id": "common-sequence-operations.7.i5.1.i1.0"
+                    }
+                  ],
+                  [
+                    {
+                      "type": "paragraph",
+                      "md": "if concatenating `tuple` objects, extend a `list` instead",
+                      "id": "common-sequence-operations.7.i5.1.i2.0"
+                    }
+                  ],
+                  [
+                    {
+                      "type": "paragraph",
+                      "md": "for other types, investigate the relevant class documentation",
+                      "id": "common-sequence-operations.7.i5.1.i3.0"
+                    }
+                  ]
+                ],
+                "id": "common-sequence-operations.7.i5.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Some sequence types (such as `range`) only support item sequences\nthat follow specific patterns, and hence don’t support sequence\nconcatenation or repetition.",
+                "id": "common-sequence-operations.7.i6.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "`index` raises `ValueError` when *x* is not found in *s*.\nNot all implementations support passing the additional arguments *i* and *j*.\nThese arguments allow efficient searching of subsections of the sequence. Passing\nthe extra arguments is roughly equivalent to using `s[i:j].index(x)`, only\nwithout copying any data and with the returned index being relative to\nthe start of the sequence rather than the start of the slice.",
+                "id": "common-sequence-operations.7.i7.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "An `IndexError` is raised if *i* is outside the sequence range.",
+                "id": "common-sequence-operations.7.i8.0"
+              }
+            ]
+          ],
+          "id": "common-sequence-operations.7"
+        }
+      ]
+    },
+    {
+      "id": "mutable-sequence-types",
+      "title": "Mutable Sequence Types",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#mutable-sequence-types"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "The operations in the following table are defined on mutable sequence types.\nThe `collections.abc.MutableSequence` ABC is provided to make it\neasier to correctly implement these operations on custom sequence types.",
+          "id": "mutable-sequence-types.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "In the table *s* is an instance of a mutable sequence type, *t* is any\niterable object and *x* is an arbitrary object that meets any type\nand value restrictions imposed by *s* (for example, `bytearray` only\naccepts integers that meet the value restriction `0 <= x <= 255`).",
+          "id": "mutable-sequence-types.1"
+        },
+        {
+          "type": "table",
+          "head": [
+            "Operation",
+            "Result",
+            "Notes"
+          ],
+          "rows": [
+            [
+              "s[i] = x",
+              "item i of s is replaced by\nx",
+              ""
+            ],
+            [
+              "del s[i]",
+              "removes item i of s",
+              ""
+            ],
+            [
+              "s[i:j] = t",
+              "slice of s from i to j\nis replaced by the contents of\nthe iterable t",
+              ""
+            ],
+            [
+              "del s[i:j]",
+              "removes the elements of\ns[i:j] from the list\n(same as s[i:j] = [])",
+              ""
+            ],
+            [
+              "s[i:j:k] = t",
+              "the elements of s[i:j:k]\nare replaced by those of t",
+              "(1)"
+            ],
+            [
+              "del s[i:j:k]",
+              "removes the elements of\ns[i:j:k] from the list",
+              ""
+            ],
+            [
+              "s.append(x)",
+              "appends x to the end of the\nsequence (same as\ns[len(s):len(s)] = [x])",
+              ""
+            ],
+            [
+              "s.clear()",
+              "removes all items from s\n(same as del s[:])",
+              "(5)"
+            ],
+            [
+              "s.copy()",
+              "creates a shallow copy of s\n(same as s[:])",
+              "(5)"
+            ],
+            [
+              "s.extend(t) or\ns += t",
+              "extends s with the\ncontents of t (for the\nmost part the same as\ns[len(s):len(s)] = t)",
+              ""
+            ],
+            [
+              "s *= n",
+              "updates s with its contents\nrepeated n times",
+              "(6)"
+            ],
+            [
+              "s.insert(i, x)",
+              "inserts x into s at the\nindex given by i\n(same as s[i:i] = [x])",
+              ""
+            ],
+            [
+              "s.pop() or s.pop(i)",
+              "retrieves the item at i and\nalso removes it from s",
+              "(2)"
+            ],
+            [
+              "s.remove(x)",
+              "removes the first item from\ns where s[i] is equal to\nx",
+              "(3)"
+            ],
+            [
+              "s.reverse()",
+              "reverses the items of s in\nplace",
+              "(4)"
+            ]
+          ],
+          "id": "mutable-sequence-types.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Notes:",
+          "id": "mutable-sequence-types.3"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "If *k* is not equal to `1`, *t* must have the same length as the slice it is replacing.",
+                "id": "mutable-sequence-types.4.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "The optional argument *i* defaults to `-1`, so that by default the last\nitem is removed and returned.",
+                "id": "mutable-sequence-types.4.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "`remove()` raises `ValueError` when *x* is not found in *s*.",
+                "id": "mutable-sequence-types.4.i2.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "The `reverse()` method modifies the sequence in place for economy of\nspace when reversing a large sequence. To remind users that it operates by\nside effect, it does not return the reversed sequence.",
+                "id": "mutable-sequence-types.4.i3.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "`clear()` and `copy()` are included for consistency with the\ninterfaces of mutable containers that don’t support slicing operations\n(such as `dict` and `set`). `copy()` is not part of the\n`collections.abc.MutableSequence` ABC, but most concrete\nmutable sequence classes provide it.",
+                "id": "mutable-sequence-types.4.i4.0"
+              },
+              {
+                "type": "note",
+                "kind": "versionadded",
+                "md": "Added in version 3.3: `clear()` and `copy()` methods.",
+                "id": "mutable-sequence-types.4.i4.1"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "The value *n* is an integer, or an object implementing\n`__index__()`. Zero and negative values of *n* clear\nthe sequence. Items in the sequence are not copied; they are referenced\nmultiple times, as explained for `s * n` under Common Sequence Operations.",
+                "id": "mutable-sequence-types.4.i5.0"
+              }
+            ]
+          ],
+          "id": "mutable-sequence-types.4"
+        }
+      ]
+    },
+    {
+      "id": "lists",
+      "title": "Lists",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#lists"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Lists are mutable sequences, typically used to store collections of\nhomogeneous items (where the precise degree of similarity will vary by\napplication).",
+          "id": "lists.0"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "*class *list([*iterable*])",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Lists may be constructed in several ways:",
+                  "id": "lists.1.d0.0"
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Using a pair of square brackets to denote the empty list: `[]`",
+                        "id": "lists.1.d0.1.i0.0"
+                      }
+                    ],
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Using square brackets, separating items with commas: `[a]`, `[a, b, c]`",
+                        "id": "lists.1.d0.1.i1.0"
+                      }
+                    ],
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Using a list comprehension: `[x for x in iterable]`",
+                        "id": "lists.1.d0.1.i2.0"
+                      }
+                    ],
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Using the type constructor: `list()` or `list(iterable)`",
+                        "id": "lists.1.d0.1.i3.0"
+                      }
+                    ]
+                  ],
+                  "id": "lists.1.d0.1"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "The constructor builds a list whose items are the same and in the same\norder as *iterable*’s items. *iterable* may be either a sequence, a\ncontainer that supports iteration, or an iterator object. If *iterable*\nis already a list, a copy is made and returned, similar to `iterable[:]`.\nFor example, `list('abc')` returns `['a', 'b', 'c']` and\n`list( (1, 2, 3) )` returns `[1, 2, 3]`.\nIf no argument is given, the constructor creates a new empty list, `[]`.",
+                  "id": "lists.1.d0.2"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Many other operations also produce lists, including the `sorted()`\nbuilt-in.",
+                  "id": "lists.1.d0.3"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Lists implement all of the common and\nmutable sequence operations. Lists also provide the\nfollowing additional method:",
+                  "id": "lists.1.d0.4"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "sort(***, *key=None*, *reverse=False*)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "This method sorts the list in place, using only `<` comparisons\nbetween items. Exceptions are not suppressed - if any comparison operations\nfail, the entire sort operation will fail (and the list will likely be left\nin a partially modified state).",
+                          "id": "lists.1.d0.5.d0.0"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "`sort()` accepts two arguments that can only be passed by keyword\n(keyword-only arguments):",
+                          "id": "lists.1.d0.5.d0.1"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "*key* specifies a function of one argument that is used to extract a\ncomparison key from each list element (for example, `key=str.lower`).\nThe key corresponding to each item in the list is calculated once and\nthen used for the entire sorting process. The default value of `None`\nmeans that list items are sorted directly without calculating a separate\nkey value.",
+                          "id": "lists.1.d0.5.d0.2"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "The `functools.cmp_to_key()` utility is available to convert a 2.x\nstyle *cmp* function to a *key* function.",
+                          "id": "lists.1.d0.5.d0.3"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "*reverse* is a boolean value. If set to `True`, then the list elements\nare sorted as if each comparison were reversed.",
+                          "id": "lists.1.d0.5.d0.4"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "This method modifies the sequence in place for economy of space when\nsorting a large sequence. To remind users that it operates by side\neffect, it does not return the sorted sequence (use `sorted()` to\nexplicitly request a new sorted list instance).",
+                          "id": "lists.1.d0.5.d0.5"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "The `sort()` method is guaranteed to be stable. A sort is stable if it\nguarantees not to change the relative order of elements that compare equal\n— this is helpful for sorting in multiple passes (for example, sort by\ndepartment, then by salary grade).",
+                          "id": "lists.1.d0.5.d0.6"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "For sorting examples and a brief sorting tutorial, see sortinghowto.",
+                          "id": "lists.1.d0.5.d0.7"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "**CPython implementation detail:** While a list is being sorted, the effect of attempting to mutate, or even\ninspect, the list is undefined. The C implementation of Python makes the\nlist appear empty for the duration, and raises `ValueError` if it can\ndetect that the list has been mutated during a sort.",
+                          "id": "lists.1.d0.5.d0.8"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "lists.1.d0.5"
+                }
+              ]
+            }
+          ],
+          "id": "lists.1"
+        }
+      ]
+    },
+    {
+      "id": "mapping-types-dict",
+      "title": "Mapping Types — dict",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#mapping-types-dict"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "A mapping object maps hashable values to arbitrary objects.\nMappings are mutable objects. There is currently only one standard mapping\ntype, the *dictionary*. (For other containers see the built-in\n`list`, `set`, and `tuple` classes, and the\n`collections` module.)",
+          "id": "mapping-types-dict.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "A dictionary’s keys are *almost* arbitrary values. Values that are not\nhashable, that is, values containing lists, dictionaries or other\nmutable types (that are compared by value rather than by object identity) may\nnot be used as keys.\nValues that compare equal (such as `1`, `1.0`, and `True`)\ncan be used interchangeably to index the same dictionary entry.",
+          "id": "mapping-types-dict.1"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "*class *dict(***kwargs*)",
+              "blocks": []
+            },
+            {
+              "term": "*class *dict(*mapping*, ***kwargs*)",
+              "blocks": []
+            },
+            {
+              "term": "*class *dict(*iterable*, ***kwargs*)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Return a new dictionary initialized from an optional positional argument\nand a possibly empty set of keyword arguments.",
+                  "id": "mapping-types-dict.2.d2.0"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Dictionaries can be created by several means:",
+                  "id": "mapping-types-dict.2.d2.1"
+                },
+                {
+                  "type": "list",
+                  "ordered": false,
+                  "items": [
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Use a comma-separated list of `key: value` pairs within braces:\n`{'jack': 4098, 'sjoerd': 4127}` or `{4098: 'jack', 4127: 'sjoerd'}`",
+                        "id": "mapping-types-dict.2.d2.2.i0.0"
+                      }
+                    ],
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Use a dict comprehension: `{}`, `{x: x ** 2 for x in range(10)}`",
+                        "id": "mapping-types-dict.2.d2.2.i1.0"
+                      }
+                    ],
+                    [
+                      {
+                        "type": "paragraph",
+                        "md": "Use the type constructor: `dict()`,\n`dict([('foo', 100), ('bar', 200)])`, `dict(foo=100, bar=200)`",
+                        "id": "mapping-types-dict.2.d2.2.i2.0"
+                      }
+                    ]
+                  ],
+                  "id": "mapping-types-dict.2.d2.2"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "If no positional argument is given, an empty dictionary is created.\nIf a positional argument is given and it defines a `keys()` method, a\ndictionary is created by calling `__getitem__()` on the argument with\neach returned key from the method. Otherwise, the positional argument must be an\niterable object. Each item in the iterable must itself be an iterable\nwith exactly two elements. The first element of each item becomes a key in the\nnew dictionary, and the second element the corresponding value. If a key occurs\nmore than once, the last value for that key becomes the corresponding value in\nthe new dictionary.",
+                  "id": "mapping-types-dict.2.d2.3"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "If keyword arguments are given, the keyword arguments and their values are\nadded to the dictionary created from the positional argument. If a key\nbeing added is already present, the value from the keyword argument\nreplaces the value from the positional argument.",
+                  "id": "mapping-types-dict.2.d2.4"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Providing keyword arguments as in the first example only works for keys that\nare valid Python identifiers. Otherwise, any valid keys can be used.",
+                  "id": "mapping-types-dict.2.d2.5"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Dictionaries compare equal if and only if they have the same `(key,\nvalue)` pairs (regardless of ordering). Order comparisons (‘<’, ‘<=’, ‘>=’, ‘>’) raise\n`TypeError`. To illustrate dictionary creation and equality,\nthe following examples all return a dictionary equal to\n`{\"one\": 1, \"two\": 2, \"three\": 3}`:",
+                  "id": "mapping-types-dict.2.d2.6"
+                },
+                {
+                  "type": "code",
+                  "language": "text",
+                  "code": ">>> a = dict(one=1, two=2, three=3)\n>>> b = {'one': 1, 'two': 2, 'three': 3}\n>>> c = dict(zip(['one', 'two', 'three'], [1, 2, 3]))\n>>> d = dict([('two', 2), ('one', 1), ('three', 3)])\n>>> e = dict({'three': 3, 'one': 1, 'two': 2})\n>>> f = dict({'one': 1, 'three': 3}, two=2)\n>>> a == b == c == d == e == f\nTrue",
+                  "id": "mapping-types-dict.2.d2.7"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Providing keyword arguments as in the first example only works for keys that\nare valid Python identifiers. Otherwise, any valid keys can be used.",
+                  "id": "mapping-types-dict.2.d2.8"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Dictionaries preserve insertion order. Note that updating a key does not\naffect the order. Keys added after deletion are inserted at the end.",
+                  "id": "mapping-types-dict.2.d2.9"
+                },
+                {
+                  "type": "code",
+                  "language": "text",
+                  "code": ">>> d = {\"one\": 1, \"two\": 2, \"three\": 3, \"four\": 4}\n>>> d\n{'one': 1, 'two': 2, 'three': 3, 'four': 4}\n>>> list(d)\n['one', 'two', 'three', 'four']\n>>> list(d.values())\n[1, 2, 3, 4]\n>>> d[\"one\"] = 42\n>>> d\n{'one': 42, 'two': 2, 'three': 3, 'four': 4}\n>>> del d[\"two\"]\n>>> d[\"two\"] = None\n>>> d\n{'one': 42, 'three': 3, 'four': 4, 'two': None}",
+                  "id": "mapping-types-dict.2.d2.10"
+                },
+                {
+                  "type": "note",
+                  "kind": "versionchanged",
+                  "md": "Changed in version 3.7: Dictionary order is guaranteed to be insertion order. This behavior was\nan implementation detail of CPython from 3.6.",
+                  "id": "mapping-types-dict.2.d2.11"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "These are the operations that dictionaries support (and therefore, custom\nmapping types should support too):",
+                  "id": "mapping-types-dict.2.d2.12"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "list(d)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Return a list of all the keys used in the dictionary *d*.",
+                          "id": "mapping-types-dict.2.d2.13.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.13"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "len(d)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Return the number of items in the dictionary *d*.",
+                          "id": "mapping-types-dict.2.d2.14.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.14"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "d[key]",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Return the item of *d* with key *key*. Raises a `KeyError` if *key* is\nnot in the map.",
+                          "id": "mapping-types-dict.2.d2.15.d0.0"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "If a subclass of dict defines a method `__missing__()` and *key*\nis not present, the `d[key]` operation calls that method with the key *key*\nas argument. The `d[key]` operation then returns or raises whatever is\nreturned or raised by the `__missing__(key)` call.\nNo other operations or methods invoke `__missing__()`. If\n`__missing__()` is not defined, `KeyError` is raised.\n`__missing__()` must be a method; it cannot be an instance variable:",
+                          "id": "mapping-types-dict.2.d2.15.d0.1"
+                        },
+                        {
+                          "type": "code",
+                          "language": "text",
+                          "code": ">>> class Counter(dict):\n...     def __missing__(self, key):\n...         return 0\n...\n>>> c = Counter()\n>>> c['red']\n0\n>>> c['red'] += 1\n>>> c['red']\n1",
+                          "id": "mapping-types-dict.2.d2.15.d0.2"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "The example above shows part of the implementation of\n`collections.Counter`. A different `__missing__` method is used\nby `collections.defaultdict`.",
+                          "id": "mapping-types-dict.2.d2.15.d0.3"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.15"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "d[key] = value",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Set `d[key]` to *value*.",
+                          "id": "mapping-types-dict.2.d2.16.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.16"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "del d[key]",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Remove `d[key]` from *d*. Raises a `KeyError` if *key* is not in the\nmap.",
+                          "id": "mapping-types-dict.2.d2.17.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.17"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "key in d",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Return `True` if *d* has a key *key*, else `False`.",
+                          "id": "mapping-types-dict.2.d2.18.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.18"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "key not in d",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Equivalent to `not key in d`.",
+                          "id": "mapping-types-dict.2.d2.19.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.19"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "iter(d)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Return an iterator over the keys of the dictionary. This is a shortcut\nfor `iter(d.keys())`.",
+                          "id": "mapping-types-dict.2.d2.20.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.20"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "clear()",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Remove all items from the dictionary.",
+                          "id": "mapping-types-dict.2.d2.21.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.21"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "copy()",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Return a shallow copy of the dictionary.",
+                          "id": "mapping-types-dict.2.d2.22.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.22"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "*classmethod *fromkeys(*iterable*, *value=None*, */*)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Create a new dictionary with keys from *iterable* and values set to *value*.",
+                          "id": "mapping-types-dict.2.d2.23.d0.0"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "`fromkeys()` is a class method that returns a new dictionary. *value*\ndefaults to `None`. All of the values refer to just a single instance,\nso it generally doesn’t make sense for *value* to be a mutable object\nsuch as an empty list. To get distinct values, use a dict\ncomprehension instead.",
+                          "id": "mapping-types-dict.2.d2.23.d0.1"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.23"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "get(*key*, *default=None*, */*)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Return the value for *key* if *key* is in the dictionary, else *default*.\nIf *default* is not given, it defaults to `None`, so that this method\nnever raises a `KeyError`.",
+                          "id": "mapping-types-dict.2.d2.24.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.24"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "items()",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Return a new view of the dictionary’s items (`(key, value)` pairs).\nSee the documentation of view objects.",
+                          "id": "mapping-types-dict.2.d2.25.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.25"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "keys()",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Return a new view of the dictionary’s keys. See the documentation\nof view objects.",
+                          "id": "mapping-types-dict.2.d2.26.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.26"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "pop(*key*[, *default*])",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "If *key* is in the dictionary, remove it and return its value, else return\n*default*. If *default* is not given and *key* is not in the dictionary,\na `KeyError` is raised.",
+                          "id": "mapping-types-dict.2.d2.27.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.27"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "popitem()",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Remove and return a `(key, value)` pair from the dictionary.\nPairs are returned in LIFO order.",
+                          "id": "mapping-types-dict.2.d2.28.d0.0"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "`popitem()` is useful to destructively iterate over a dictionary, as\noften used in set algorithms. If the dictionary is empty, calling\n`popitem()` raises a `KeyError`.",
+                          "id": "mapping-types-dict.2.d2.28.d0.1"
+                        },
+                        {
+                          "type": "note",
+                          "kind": "versionchanged",
+                          "md": "Changed in version 3.7: LIFO order is now guaranteed. In prior versions, `popitem()` would\nreturn an arbitrary key/value pair.",
+                          "id": "mapping-types-dict.2.d2.28.d0.2"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.28"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "reversed(d)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Return a reverse iterator over the keys of the dictionary. This is a\nshortcut for `reversed(d.keys())`.",
+                          "id": "mapping-types-dict.2.d2.29.d0.0"
+                        },
+                        {
+                          "type": "note",
+                          "kind": "versionadded",
+                          "md": "Added in version 3.8.",
+                          "id": "mapping-types-dict.2.d2.29.d0.1"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.29"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "setdefault(*key*, *default=None*, */*)",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "If *key* is in the dictionary, return its value. If not, insert *key*\nwith a value of *default* and return *default*. *default* defaults to\n`None`.",
+                          "id": "mapping-types-dict.2.d2.30.d0.0"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.30"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "update([*other*])",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Update the dictionary with the key/value pairs from *other*, overwriting\nexisting keys. Return `None`.",
+                          "id": "mapping-types-dict.2.d2.31.d0.0"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "`update()` accepts either another object with a `keys()` method (in\nwhich case `__getitem__()` is called with every key returned from\nthe method) or an iterable of key/value pairs (as tuples or other iterables\nof length two). If keyword arguments are specified, the dictionary is then\nupdated with those key/value pairs: `d.update(red=1, blue=2)`.",
+                          "id": "mapping-types-dict.2.d2.31.d0.1"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.31"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "values()",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Return a new view of the dictionary’s values. See the\ndocumentation of view objects.",
+                          "id": "mapping-types-dict.2.d2.32.d0.0"
+                        },
+                        {
+                          "type": "paragraph",
+                          "md": "An equality comparison between one `dict.values()` view and another\nwill always return `False`. This also applies when comparing\n`dict.values()` to itself:",
+                          "id": "mapping-types-dict.2.d2.32.d0.1"
+                        },
+                        {
+                          "type": "code",
+                          "language": "text",
+                          "code": ">>> d = {'a': 1}\n>>> d.values() == d.values()\nFalse",
+                          "id": "mapping-types-dict.2.d2.32.d0.2"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.32"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "d | other",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Create a new dictionary with the merged keys and values of *d* and\n*other*, which must both be dictionaries. The values of *other* take\npriority when *d* and *other* share keys.",
+                          "id": "mapping-types-dict.2.d2.33.d0.0"
+                        },
+                        {
+                          "type": "note",
+                          "kind": "versionadded",
+                          "md": "Added in version 3.9.",
+                          "id": "mapping-types-dict.2.d2.33.d0.1"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.33"
+                },
+                {
+                  "type": "definition",
+                  "items": [
+                    {
+                      "term": "d |= other",
+                      "blocks": [
+                        {
+                          "type": "paragraph",
+                          "md": "Update the dictionary *d* with keys and values from *other*, which may be\neither a mapping or an iterable of key/value pairs. The\nvalues of *other* take priority when *d* and *other* share keys.",
+                          "id": "mapping-types-dict.2.d2.34.d0.0"
+                        },
+                        {
+                          "type": "note",
+                          "kind": "versionadded",
+                          "md": "Added in version 3.9.",
+                          "id": "mapping-types-dict.2.d2.34.d0.1"
+                        }
+                      ]
+                    }
+                  ],
+                  "id": "mapping-types-dict.2.d2.34"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Dictionaries and dictionary views are reversible.",
+                  "id": "mapping-types-dict.2.d2.35"
+                },
+                {
+                  "type": "code",
+                  "language": "text",
+                  "code": ">>> d = {\"one\": 1, \"two\": 2, \"three\": 3, \"four\": 4}\n>>> d\n{'one': 1, 'two': 2, 'three': 3, 'four': 4}\n>>> list(reversed(d))\n['four', 'three', 'two', 'one']\n>>> list(reversed(d.values()))\n[4, 3, 2, 1]\n>>> list(reversed(d.items()))\n[('four', 4), ('three', 3), ('two', 2), ('one', 1)]",
+                  "id": "mapping-types-dict.2.d2.36"
+                },
+                {
+                  "type": "note",
+                  "kind": "versionchanged",
+                  "md": "Changed in version 3.8: Dictionaries are now reversible.",
+                  "id": "mapping-types-dict.2.d2.37"
+                }
+              ]
+            }
+          ],
+          "id": "mapping-types-dict.2"
+        },
+        {
+          "type": "admonition",
+          "kind": "seealso",
+          "title": "See also",
+          "blocks": [
+            {
+              "type": "paragraph",
+              "md": "`types.MappingProxyType` can be used to create a read-only view\nof a `dict`.",
+              "id": "mapping-types-dict.3.0"
+            }
+          ],
+          "id": "mapping-types-dict.3"
+        },
+        {
+          "type": "heading",
+          "level": 3,
+          "id": "mapping-types-dict.4",
+          "text": "Dictionary view objects"
+        },
+        {
+          "type": "paragraph",
+          "md": "The objects returned by `dict.keys()`, `dict.values()` and\n`dict.items()` are *view objects*. They provide a dynamic view on the\ndictionary’s entries, which means that when the dictionary changes, the view\nreflects these changes.",
+          "id": "mapping-types-dict.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "Dictionary views can be iterated over to yield their respective data, and\nsupport membership tests:",
+          "id": "mapping-types-dict.6"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "len(dictview)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Return the number of entries in the dictionary.",
+                  "id": "mapping-types-dict.7.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "mapping-types-dict.7"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "iter(dictview)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Return an iterator over the keys, values or items (represented as tuples of\n`(key, value)`) in the dictionary.",
+                  "id": "mapping-types-dict.8.d0.0"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Keys and values are iterated over in insertion order.\nThis allows the creation of `(value, key)` pairs\nusing `zip()`: `pairs = zip(d.values(), d.keys())`. Another way to\ncreate the same list is `pairs = [(v, k) for (k, v) in d.items()]`.",
+                  "id": "mapping-types-dict.8.d0.1"
+                },
+                {
+                  "type": "paragraph",
+                  "md": "Iterating views while adding or deleting entries in the dictionary may raise\na `RuntimeError` or fail to iterate over all entries.",
+                  "id": "mapping-types-dict.8.d0.2"
+                },
+                {
+                  "type": "note",
+                  "kind": "versionchanged",
+                  "md": "Changed in version 3.7: Dictionary order is guaranteed to be insertion order.",
+                  "id": "mapping-types-dict.8.d0.3"
+                }
+              ]
+            }
+          ],
+          "id": "mapping-types-dict.8"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "x in dictview",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Return `True` if *x* is in the underlying dictionary’s keys, values or\nitems (in the latter case, *x* should be a `(key, value)` tuple).",
+                  "id": "mapping-types-dict.9.d0.0"
+                }
+              ]
+            }
+          ],
+          "id": "mapping-types-dict.9"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "reversed(dictview)",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Return a reverse iterator over the keys, values or items of the dictionary.\nThe view will be iterated in reverse order of the insertion.",
+                  "id": "mapping-types-dict.10.d0.0"
+                },
+                {
+                  "type": "note",
+                  "kind": "versionchanged",
+                  "md": "Changed in version 3.8: Dictionary views are now reversible.",
+                  "id": "mapping-types-dict.10.d0.1"
+                }
+              ]
+            }
+          ],
+          "id": "mapping-types-dict.10"
+        },
+        {
+          "type": "definition",
+          "items": [
+            {
+              "term": "dictview.mapping",
+              "blocks": [
+                {
+                  "type": "paragraph",
+                  "md": "Return a `types.MappingProxyType` that wraps the original\ndictionary to which the view refers.",
+                  "id": "mapping-types-dict.11.d0.0"
+                },
+                {
+                  "type": "note",
+                  "kind": "versionadded",
+                  "md": "Added in version 3.10.",
+                  "id": "mapping-types-dict.11.d0.1"
+                }
+              ]
+            }
+          ],
+          "id": "mapping-types-dict.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "Keys views are set-like since their entries are unique and hashable.\nItems views also have set-like operations since the (key, value) pairs\nare unique and the keys are hashable.\nIf all values in an items view are hashable as well,\nthen the items view can interoperate with other sets.\n(Values views are not treated as set-like\nsince the entries are generally not unique.) For set-like views, all of the\noperations defined for the abstract base class `collections.abc.Set` are\navailable (for example, `==`, `<`, or `^`). While using set operators,\nset-like views accept any iterable as the other operand,\nunlike sets which only accept sets as the input.",
+          "id": "mapping-types-dict.12"
+        },
+        {
+          "type": "paragraph",
+          "md": "An example of dictionary view usage:",
+          "id": "mapping-types-dict.13"
+        },
+        {
+          "type": "code",
+          "language": "text",
+          "code": ">>> dishes = {'eggs': 2, 'sausage': 1, 'bacon': 1, 'spam': 500}\n>>> keys = dishes.keys()\n>>> values = dishes.values()\n\n>>> # iteration\n>>> n = 0\n>>> for val in values:\n...     n += val\n...\n>>> print(n)\n504\n\n>>> # keys and values are iterated over in the same order (insertion order)\n>>> list(keys)\n['eggs', 'sausage', 'bacon', 'spam']\n>>> list(values)\n[2, 1, 1, 500]\n\n>>> # view objects are dynamic and reflect dict changes\n>>> del dishes['eggs']\n>>> del dishes['sausage']\n>>> list(keys)\n['bacon', 'spam']\n\n>>> # set operations\n>>> keys & {'eggs', 'bacon', 'salad'}\n{'bacon'}\n>>> keys ^ {'sausage', 'juice'} == {'juice', 'sausage', 'bacon', 'spam'}\nTrue\n>>> keys | ['juice', 'juice', 'juice'] == {'bacon', 'spam', 'juice'}\nTrue\n\n>>> # get back a read-only proxy for the original dictionary\n>>> values.mapping\nmappingproxy({'bacon': 1, 'spam': 500})\n>>> values.mapping['spam']\n500",
+          "id": "mapping-types-dict.14"
+        }
+      ]
+    }
+  ],
+  "sectionCount": 8,
+  "blockCount": 115,
+  "wordCount": 7812
+}

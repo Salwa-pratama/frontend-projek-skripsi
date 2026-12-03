@@ -2,7 +2,8 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 
-export type LearningNodeType = "active" | "locked" | "chest" | "exam";
+export type LearningNodeType =
+  "active" | "available" | "locked" | "chest" | "exam";
 
 export type LearningNodeProps = {
   type: LearningNodeType;
@@ -41,7 +42,7 @@ export function LearningNode({
     const content = (
       <div
         className={cn(
-          "relative z-20 flex w-[200px] shrink-0 flex-col items-center",
+          "group relative z-20 flex w-[200px] shrink-0 flex-col items-center",
           offsetClass,
           className,
         )}
@@ -58,26 +59,77 @@ export function LearningNode({
         {/* Tombol Utama 3D Nodus Aktif */}
         <div className="relative flex items-center justify-center">
           <span className="pointer-events-none absolute h-24 w-24 animate-ping rounded-full bg-primary/20" />
-          <button
-            type="button"
-            onClick={onClick}
-            aria-label={`Pelajaran aktif: ${title}`}
-            className="flex h-20 w-20 cursor-pointer items-center justify-center rounded-full bg-primary-container text-on-primary-container shadow-rim-primary-xl transition-all hover:bg-primary hover:text-on-primary active:translate-y-2 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          >
+          <span className="flex h-20 w-20 items-center justify-center rounded-full bg-primary-container text-on-primary-container shadow-rim-primary-xl transition-all group-hover:bg-primary group-hover:text-on-primary">
             <Icon name="star" filled className="text-[36px]" />
-          </button>
+          </span>
         </div>
 
-        {/* Chip Label Kode di bawah tombol */}
-        <div className="mt-space-sm flex items-center gap-space-xs rounded-xl border border-surface-container-high bg-surface-container px-space-md py-space-xs text-center shadow-tactile-sm">
-          <span className="font-mono text-code-md font-bold text-tertiary">
+        {/* Chip Label Section di bawah tombol */}
+        <div className="mt-space-sm flex max-w-[220px] items-center gap-space-xs rounded-xl border border-surface-container-high bg-surface-container px-space-md py-space-xs text-center shadow-tactile-sm">
+          <span className="font-sans text-body-sm font-bold leading-snug text-tertiary">
             {title}
           </span>
         </div>
+        {subtitle ? (
+          <span className="mt-1 font-mono text-[10px] text-on-surface-variant">
+            {subtitle}
+          </span>
+        ) : null}
       </div>
     );
 
-    return href ? <Link href={href}>{content}</Link> : content;
+    return href ? (
+      <Link
+        href={href}
+        aria-label={`Pelajaran aktif: ${title}`}
+        className="block shrink-0 cursor-pointer"
+      >
+        {content}
+      </Link>
+    ) : (
+      content
+    );
+  }
+
+  if (type === "available") {
+    const content = (
+      <div
+        className={cn(
+          "group relative z-10 flex w-[200px] shrink-0 flex-col items-center",
+          offsetClass,
+          className,
+        )}
+      >
+        <div className="relative flex items-center justify-center">
+          <span className="flex h-16 w-16 items-center justify-center rounded-full border border-tertiary/40 bg-tertiary-container text-on-tertiary-container shadow-tactile-md transition-all group-hover:scale-105 group-hover:bg-tertiary group-hover:text-on-tertiary">
+            <Icon name="menu_book" filled className="text-[28px]" />
+          </span>
+        </div>
+
+        <div className="mt-space-sm flex max-w-[220px] items-center gap-space-xs rounded-xl border border-surface-container-high bg-surface-container px-space-md py-space-xs text-center shadow-tactile-sm">
+          <span className="font-sans text-body-sm font-bold leading-snug text-on-surface">
+            {title}
+          </span>
+        </div>
+        {subtitle ? (
+          <span className="mt-1 font-mono text-[10px] text-on-surface-variant">
+            {subtitle}
+          </span>
+        ) : null}
+      </div>
+    );
+
+    return href ? (
+      <Link
+        href={href}
+        aria-label={`Buka materi: ${title}`}
+        className="block shrink-0 cursor-pointer"
+      >
+        {content}
+      </Link>
+    ) : (
+      content
+    );
   }
 
   if (type === "chest") {

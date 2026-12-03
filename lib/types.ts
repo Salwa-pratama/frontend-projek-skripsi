@@ -154,3 +154,97 @@ export type QuizQuestion = {
   answer: number;
   explanation: string;
 };
+
+/* -------------------------------------------------------------------------- */
+/* Korpus final (content/corpus/*.json)                                       */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Blok korpus memakai Markdown ringan: inline code di dalam backtick,
+ * *miring*, dan **tebal**. Tidak ada HTML dekoratif Sphinx.
+ */
+export type CorpusBlock =
+  | { type: "heading"; id: string; level: number; text: string }
+  | { type: "paragraph"; id: string; md: string }
+  | { type: "code"; id: string; language: string; code: string }
+  | { type: "list"; id: string; ordered: boolean; items: CorpusBlock[][] }
+  | {
+      type: "definition";
+      id: string;
+      items: { term: string; blocks: CorpusBlock[] }[];
+    }
+  | { type: "table"; id: string; head: string[]; rows: string[][] }
+  | {
+      type: "admonition";
+      id: string;
+      kind: string;
+      title: string | null;
+      blocks: CorpusBlock[];
+    }
+  | { type: "note"; id: string; kind: string; md: string }
+  | { type: "quote"; id: string; blocks: CorpusBlock[] }
+  | { type: "separator"; id: string };
+
+export type CorpusSource = {
+  doc: string;
+  docTitle: string;
+  url: string;
+};
+
+export type CorpusSection = {
+  id: string;
+  title: string;
+  source: CorpusSource;
+  blocks: CorpusBlock[];
+  blockCount: number;
+  wordCount: number;
+};
+
+export type CorpusChapter = {
+  slug: string;
+  order: number;
+  title: string;
+  subtitle: string;
+  phase: string;
+  level: string;
+  minutes: number;
+  description: string;
+  objectives: string[];
+  keyPoints: string[];
+  docVersion: string;
+  pipeline: string;
+  sectionCount: number;
+  blockCount: number;
+  wordCount: number;
+  sections: CorpusSection[];
+};
+
+export type CorpusSectionIndex = {
+  id: string;
+  title: string;
+  blockCount: number;
+  wordCount: number;
+  source: CorpusSource;
+};
+
+export type CorpusChapterIndex = {
+  slug: string;
+  order: number;
+  title: string;
+  subtitle: string;
+  phase: string;
+  level: string;
+  minutes: number;
+  sectionCount: number;
+  blockCount: number;
+  wordCount: number;
+  sections: CorpusSectionIndex[];
+};
+
+export type CorpusIndex = {
+  version: number;
+  docVersion: string;
+  pythonVersion: string;
+  docUrl: string;
+  chapters: CorpusChapterIndex[];
+};

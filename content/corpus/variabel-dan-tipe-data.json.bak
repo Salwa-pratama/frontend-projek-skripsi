@@ -1,0 +1,835 @@
+{
+  "slug": "variabel-dan-tipe-data",
+  "order": 1,
+  "title": "Variabel & Tipe Data",
+  "subtitle": "Menyimpan nilai, mengenali tipe, dan melakukan operasi dasar",
+  "phase": "Fondasi",
+  "level": "Pemula",
+  "minutes": 25,
+  "description": "Mulai dari cara Python mengevaluasi ekspresi, memberi nama pada nilai, lalu berkenalan dengan angka, teks, boolean, dan perbandingan.",
+  "objectives": [
+    "Membuat variabel dan memahami bahwa Python tidak memerlukan deklarasi tipe.",
+    "Mengenali tipe data dasar: int, float, str, dan bool.",
+    "Melakukan operasi aritmetika, perbandingan, dan operasi boolean.",
+    "Memahami konsep truth value serta konversi tipe dasar."
+  ],
+  "keyPoints": [
+    "Variabel adalah nama yang merujuk ke sebuah objek; tipe mengikuti nilainya.",
+    "Gunakan type() untuk memeriksa tipe dan int(), float(), str() untuk konversi.",
+    "Operator // adalah floor division, % menghasilkan sisa bagi, dan ** adalah perpangkatan.",
+    "Nilai seperti 0, 0.0, '', [], {}, dan None dianggap falsy."
+  ],
+  "docVersion": "3.13",
+  "pipeline": "sphinx-json -> corpus-v1",
+  "sectionCount": 7,
+  "blockCount": 96,
+  "wordCount": 2595,
+  "sections": [
+    {
+      "id": "numbers",
+      "title": "Bilangan",
+      "source": {
+        "doc": "tutorial/introduction",
+        "docTitle": "An Informal Introduction to Python",
+        "url": "https://docs.python.org/3.13/tutorial/introduction.html#numbers"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Interpreter bertindak seperti kalkulator sederhana: kamu bisa mengetikkan ekspresi dan ia akan menuliskan nilainya. Sintaks ekspresi sangat lugas: operator `+`, `-`, `*`, dan `/` bisa dipakai untuk melakukan aritmetika; tanda kurung (`()`) bisa dipakai untuk pengelompokan. Sebagai contoh:",
+          "id": "numbers.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "angka_pertama = 2\nangka_kedua = 2\nhasil = angka_pertama + angka_kedua\nprint(hasil)\n\nangka_pertama = 50\nangka_kedua = 5\nfaktor = 6\nhasil = angka_pertama - angka_kedua * faktor\nprint(hasil)\n\nhasil = (angka_pertama - angka_kedua * faktor) / 4\nprint(hasil)\n\nangka_pertama = 8\nangka_kedua = 5\nhasil = angka_pertama / angka_kedua  # pembagian menghasilkan bilangan pecahan\nprint(hasil)",
+          "id": "numbers.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Bilangan bulat (misalnya `2`, `4`, `20`) bertipe `int`, sedangkan bilangan dengan bagian pecahan (misalnya `5.0`, `1.6`) bertipe `float`. Kita akan melihat lebih banyak tentang tipe numerik nanti di tutorial.",
+          "id": "numbers.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Pembagian (`/`) selalu mengembalikan float. Untuk melakukan floor division dan mendapatkan hasil bilangan bulat, kamu bisa memakai operator `//`; untuk menghitung sisa bagi, kamu bisa memakai `%`:",
+          "id": "numbers.3"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "angka_pertama = 17\nangka_kedua = 3\n\nhasil = angka_pertama / angka_kedua  # pembagian biasa menghasilkan bilangan pecahan\nprint(hasil)\n\nhasil = angka_pertama // angka_kedua  # pembagian bulat membuang bagian pecahan\nprint(hasil)\n\nsisa = angka_pertama % angka_kedua  # operator % menghasilkan sisa pembagian\nprint(sisa)\n\nhasil = (angka_pertama // angka_kedua) * 3 + sisa  # hasil bagi bulat * pembagi + sisa\nprint(hasil)",
+          "id": "numbers.4"
+        },
+        {
+          "type": "paragraph",
+          "md": "Dengan Python, kamu bisa memakai operator `**` untuk menghitung pangkat:",
+          "id": "numbers.5"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "angka = 5\npangkat = 2\nhasil = angka ** pangkat  # 5 kuadrat\nprint(hasil)\n\nangka = 2\npangkat = 7\nhasil = angka ** pangkat  # 2 pangkat 7\nprint(hasil)",
+          "id": "numbers.6"
+        },
+        {
+          "type": "paragraph",
+          "md": "Tanda sama dengan (`=`) dipakai untuk menugaskan nilai ke sebuah variabel. Setelahnya, tidak ada hasil yang ditampilkan sebelum prompt interaktif berikutnya:",
+          "id": "numbers.7"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "lebar = 20\ntinggi = 5 * 9\nhasil = lebar * tinggi\nprint(hasil)",
+          "id": "numbers.8"
+        },
+        {
+          "type": "paragraph",
+          "md": "Jika sebuah variabel belum 'didefinisikan' (belum diberi nilai), mencoba memakainya akan menghasilkan kesalahan:",
+          "id": "numbers.9"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Variabel \"n\" belum didefinisikan.\n# Jika langsung memakai n, Python akan menampilkan NameError.\n# Definisikan nilainya terlebih dahulu agar program valid.\n\nn = 10\nprint(n)",
+          "id": "numbers.10"
+        },
+        {
+          "type": "paragraph",
+          "md": "Dukungan floating point tersedia penuh; operator dengan operan bertipe campuran mengonversi operan bilangan bulat menjadi floating point:",
+          "id": "numbers.11"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "bilangan_bulat = 4\nbilangan_desimal = 3.75\nhasil = bilangan_bulat * bilangan_desimal - 1\nprint(hasil)",
+          "id": "numbers.12"
+        },
+        {
+          "type": "paragraph",
+          "md": "Dalam mode interaktif, ekspresi terakhir yang dicetak ditugaskan ke variabel `_`. Artinya, saat kamu memakai Python sebagai kalkulator meja, melanjutkan perhitungan menjadi sedikit lebih mudah, misalnya:",
+          "id": "numbers.13"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "pajak = 12.5 / 100\nharga = 100.50\ntotal_pajak = harga * pajak\nprint(total_pajak)\n\ntotal_harga = harga + total_pajak\nprint(total_harga)\n\nhasil_pembulatan = round(total_harga, 2)\nprint(hasil_pembulatan)",
+          "id": "numbers.14"
+        },
+        {
+          "type": "paragraph",
+          "md": "Variabel ini sebaiknya dianggap hanya-baca oleh pengguna. Jangan secara eksplisit menugaskan nilai kepadanya — kamu akan membuat variabel lokal independen dengan nama yang sama yang menutupi variabel bawaan dengan perilaku magisnya.",
+          "id": "numbers.15"
+        },
+        {
+          "type": "paragraph",
+          "md": "Selain `int` dan `float`, Python mendukung tipe bilangan lain, seperti `Decimal` dan `Fraction`. Python juga mendukung bilangan kompleks secara bawaan, dan memakai akhiran `j` atau `J` untuk menandakan bagian imajiner (misalnya `3+5j`).",
+          "id": "numbers.16"
+        }
+      ],
+      "blockCount": 17,
+      "wordCount": 369
+    },
+    {
+      "id": "text",
+      "title": "Teks",
+      "source": {
+        "doc": "tutorial/introduction",
+        "docTitle": "An Informal Introduction to Python",
+        "url": "https://docs.python.org/3.13/tutorial/introduction.html#text"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Python bisa memanipulasi teks (direpresentasikan oleh tipe `str`, yang disebut 'string') sebagaimana bilangan. Ini mencakup karakter '`!`', kata '`rabbit`', nama '`Paris`', kalimat '`Got your back.`', dan sebagainya. '`Yay! :)`'. Teks bisa diapit tanda kutip tunggal (`'...'`) atau tanda kutip ganda (`\"...\"`) dengan hasil yang sama.",
+          "id": "text.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "kata1 = \"telur spam\"  # tanda kutip tunggal\nprint(kata1)\n\nkata2 = \"Kelinci Paris mendukungmu :)! Hore!\"  # tanda kutip ganda\nprint(kata2)\n\nangka_teks = \"1975\"  # digit yang diapit tanda kutip tetap berupa string\nprint(angka_teks)",
+          "id": "text.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Untuk mengutip sebuah kutipan, kita perlu 'meloloskan' (escape) karakter itu dengan mendahuluinya memakai `\\`. Sebagai alternatif, kita bisa memakai jenis tanda kutip yang lain:",
+          "id": "text.2"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "print('doesn\\'t')  # gunakan \\' untuk meloloskan tanda kutip tunggal\nprint(\"doesn't\")   # atau pakai tanda kutip ganda saja\nprint('\"Ya,\" kata mereka.')\nprint(\"\\\"Ya,\\\" kata mereka.\")\nprint('\"Bukankah,\" kata mereka.')",
+          "id": "text.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Di shell Python, definisi string dan string keluaran bisa terlihat berbeda. Fungsi `print()` menghasilkan keluaran yang lebih mudah dibaca, dengan menghilangkan tanda kutip pembungkus dan mencetak karakter escaped serta karakter khusus:",
+          "id": "text.4"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "s = \"Baris pertama.\\nBaris kedua.\"  # \\n berarti baris baru\nprint(s)  # dengan print(), \\n ditafsirkan sebagai baris baru\nprint(repr(s))  # repr menampilkan karakter khusus secara literal",
+          "id": "text.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "Jika kamu tidak ingin karakter yang didahului `\\` ditafsirkan sebagai karakter khusus, kamu bisa memakai *raw string* dengan menambahkan `r` sebelum tanda kutip pertama:",
+          "id": "text.6"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "print(\"C:\\some\\name\")  # \\n di sini berarti baris baru\nprint(r\"C:\\some\\name\")  # raw string: \\n tidak ditafsirkan",
+          "id": "text.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ada satu aspek halus pada raw string: raw string tidak boleh berakhir dengan jumlah karakter `\\` yang ganjil; lihat entri FAQ untuk informasi lebih lanjut dan solusinya.",
+          "id": "text.8"
+        },
+        {
+          "type": "paragraph",
+          "md": "Literal string bisa merentang beberapa baris. Salah satu caranya memakai kutip tiga: `\"\"\"...\"\"\"` atau `'''...'''`. Karakter akhir baris otomatis disertakan dalam string, tetapi hal ini bisa dicegah dengan menambahkan `\\` di akhir baris. Pada contoh berikut, baris baru di awal tidak disertakan:",
+          "id": "text.9"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "print(\"\"\"\\\nUsage: thingy [OPTIONS]\n     -h                        Tampilkan pesan penggunaan ini\n     -H hostname               Nama host yang akan dihubungkan\n\"\"\")",
+          "id": "text.10"
+        },
+        {
+          "type": "paragraph",
+          "md": "String bisa digabungkan (disambung) dengan operator `+`, dan diulang dengan `*`:",
+          "id": "text.11"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# 3 kali \"un\", diikuti \"ium\"\nhasil = 3 * \"un\" + \"ium\"\nprint(hasil)",
+          "id": "text.12"
+        },
+        {
+          "type": "paragraph",
+          "md": "Dua atau lebih *literal string* (yaitu yang diapit tanda kutip) yang bersebelahan otomatis digabungkan.",
+          "id": "text.13"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Dua literal string yang berdampingan otomatis digabung.\nprint(\"Py\" \"thon\")",
+          "id": "text.14"
+        },
+        {
+          "type": "paragraph",
+          "md": "Fitur ini sangat berguna saat kamu ingin memecah string panjang:",
+          "id": "text.15"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "teks = (\"Gabungkan beberapa string di dalam tanda kurung \"\n        \"agar menjadi satu kesatuan.\")\nprint(teks)",
+          "id": "text.16"
+        },
+        {
+          "type": "paragraph",
+          "md": "Namun ini hanya berlaku untuk dua literal, bukan untuk variabel atau ekspresi:",
+          "id": "text.17"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "prefix = \"Py\"\n\n# Cara yang benar: gunakan operator +\nprint(prefix + \"thon\")\n\n# Cara berikut akan menghasilkan SyntaxError:\n# print(prefix \"thon\")\n\n# Ekspresi dalam tanda kurung juga harus digabung dengan operator +\nprint((\"un\" * 3) + \"ium\")",
+          "id": "text.18"
+        },
+        {
+          "type": "paragraph",
+          "md": "Jika kamu ingin menggabungkan variabel, atau variabel dengan literal, gunakan `+`:",
+          "id": "text.19"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "prefix = \"Py\"\nprint(prefix + \"thon\")",
+          "id": "text.20"
+        },
+        {
+          "type": "paragraph",
+          "md": "String bisa *diindeks* (disubskrip), dengan karakter pertama berindeks 0. Tidak ada tipe karakter terpisah; karakter hanyalah string berukuran satu:",
+          "id": "text.21"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "word = \"Python\"\nprint(word[0])  # karakter di posisi 0\nprint(word[5])  # karakter di posisi 5",
+          "id": "text.22"
+        },
+        {
+          "type": "paragraph",
+          "md": "Indeks juga bisa berupa bilangan negatif, untuk mulai menghitung dari kanan:",
+          "id": "text.23"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "word = \"Python\"\nprint(word[-1])  # karakter terakhir\nprint(word[-2])  # karakter kedua dari belakang\nprint(word[-6])  # karakter pertama",
+          "id": "text.24"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perhatikan bahwa karena -0 sama dengan 0, indeks negatif dimulai dari -1.",
+          "id": "text.25"
+        },
+        {
+          "type": "paragraph",
+          "md": "Selain pengindeksan, *slicing* juga didukung. Jika pengindeksan dipakai untuk memperoleh karakter individual, *slicing* memungkinkan kamu memperoleh substring:",
+          "id": "text.26"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "word = \"Python\"\nprint(word[0:2])  # dari posisi 0 (disertakan) sampai 2 (dikecualikan)\nprint(word[2:5])  # dari posisi 2 (disertakan) sampai 5 (dikecualikan)",
+          "id": "text.27"
+        },
+        {
+          "type": "paragraph",
+          "md": "Indeks slice memiliki nilai bawaan yang berguna; indeks pertama yang dihilangkan bernilai nol, indeks kedua yang dihilangkan bernilai ukuran string yang di-slice.",
+          "id": "text.28"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "word = \"Python\"\nprint(word[:2])   # dari awal sampai posisi 2 (dikecualikan)\nprint(word[4:])   # dari posisi 4 (disertakan) sampai akhir\nprint(word[-2:])  # dari dua karakter terakhir sampai akhir",
+          "id": "text.29"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perhatikan bagaimana awal selalu disertakan, dan akhir selalu dikecualikan. Ini memastikan bahwa `s[:i] + s[i:]` selalu sama dengan `s`:",
+          "id": "text.30"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "word = \"Python\"\nprint(word[:2] + word[2:])\nprint(word[:4] + word[4:])",
+          "id": "text.31"
+        },
+        {
+          "type": "paragraph",
+          "md": "Salah satu cara mengingat cara kerja slice adalah membayangkan indeks menunjuk *di antara* karakter, dengan tepi kiri karakter pertama bernomor 0. Maka tepi kanan karakter terakhir dari string berpanjang *n* karakter memiliki indeks *n*, misalnya:",
+          "id": "text.32"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Diagram indeks string \"Python\":\n#  +---+---+---+---+---+---+\n#  | P | y | t | h | o | n |\n#  +---+---+---+---+---+---+\n#  0   1   2   3   4   5   6\n# -6  -5  -4  -3  -2  -1\n\nword = \"Python\"\nprint(word)",
+          "id": "text.33"
+        },
+        {
+          "type": "paragraph",
+          "md": "Baris angka pertama memberikan posisi indeks 0…6 dalam string; baris kedua memberikan indeks negatif yang bersesuaian. Slice dari *i* ke *j* terdiri dari semua karakter di antara tepi berlabel *i* dan *j*.",
+          "id": "text.34"
+        },
+        {
+          "type": "paragraph",
+          "md": "Untuk indeks non-negatif, panjang slice adalah selisih indeksnya, jika keduanya berada dalam batas. Misalnya, panjang `word[1:3]` adalah 2.",
+          "id": "text.35"
+        },
+        {
+          "type": "paragraph",
+          "md": "Mencoba memakai indeks yang terlalu besar akan menghasilkan kesalahan:",
+          "id": "text.36"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "word = \"Python\"\n\n# Kata ini hanya punya 6 karakter, sehingga indeks 42 berada di luar jangkauan.\n# Baris berikut akan menghasilkan IndexError jika dijalankan:\n# print(word[42])\n\nprint(word[5])  # indeks terakhir yang valid",
+          "id": "text.37"
+        },
+        {
+          "type": "paragraph",
+          "md": "Namun, indeks slice di luar rentang ditangani dengan baik saat dipakai untuk slicing:",
+          "id": "text.38"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "word = \"Python\"\nprint(word[4:42])  # slicing tetap aman meskipun batasnya terlalu besar\nprint(word[42:])   # hasilnya string kosong",
+          "id": "text.39"
+        },
+        {
+          "type": "paragraph",
+          "md": "String Python tidak bisa diubah — string bersifat immutable. Karena itu, menugaskan nilai ke posisi berindeks dalam string menghasilkan kesalahan:",
+          "id": "text.40"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "word = \"Python\"\n\n# String bersifat immutable, jadi item tidak bisa diubah langsung.\n# Baris berikut akan menghasilkan TypeError:\n# word[0] = \"J\"\n\n# Buat string baru dengan penggabungan:\nprint(\"J\" + word[1:])\nprint(word[:2] + \"py\")",
+          "id": "text.41"
+        },
+        {
+          "type": "paragraph",
+          "md": "Jika kamu membutuhkan string yang berbeda, kamu harus membuat string baru:",
+          "id": "text.42"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "word = \"Python\"\nprint(\"J\" + word[1:])\nprint(word[:2] + \"py\")",
+          "id": "text.43"
+        },
+        {
+          "type": "paragraph",
+          "md": "Fungsi bawaan `len()` mengembalikan panjang sebuah string:",
+          "id": "text.44"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "s = \"supercalifragilisticexpialidocious\"\nprint(len(s))",
+          "id": "text.45"
+        },
+        {
+          "type": "admonition",
+          "kind": "seealso",
+          "title": "Lihat juga",
+          "blocks": [
+            {
+              "type": "definition",
+              "items": [
+                {
+                  "term": "Text Sequence Type — str",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "String adalah contoh *tipe sekuens*, dan mendukung operasi umum yang didukung tipe tersebut.",
+                      "id": "text.46.0.d0.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "String Methods",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "String mendukung banyak metode untuk transformasi dasar dan pencarian.",
+                      "id": "text.46.0.d1.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "f-strings",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Literal string yang memiliki ekspresi tersemat.",
+                      "id": "text.46.0.d2.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "formatstrings",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Informasi tentang pemformatan string dengan `str.format()`.",
+                      "id": "text.46.0.d3.0"
+                    }
+                  ]
+                },
+                {
+                  "term": "printf-style String Formatting",
+                  "blocks": [
+                    {
+                      "type": "paragraph",
+                      "md": "Operasi pemformatan lama yang dipanggil ketika string menjadi operan kiri operator `%` dijelaskan lebih rinci di sini.",
+                      "id": "text.46.0.d4.0"
+                    }
+                  ]
+                }
+              ],
+              "id": "text.46.0"
+            }
+          ],
+          "id": "text.46"
+        }
+      ],
+      "blockCount": 47,
+      "wordCount": 1013
+    },
+    {
+      "id": "truth-value-testing",
+      "title": "Uji Nilai Kebenaran",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#truth-value-testing"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Objek apa pun bisa diuji nilai kebenarannya, untuk dipakai dalam kondisi `if` atau `while` atau sebagai operan operasi Boolean di bawah ini.",
+          "id": "truth-value-testing.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "Secara bawaan, sebuah objek dianggap benar kecuali kelasnya mendefinisikan metode `__bool__()` yang mengembalikan `False` atau metode `__len__()` yang mengembalikan nol saat dipanggil dengan objek tersebut. Berikut sebagian besar objek bawaan yang dianggap salah:",
+          "id": "truth-value-testing.1"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "konstanta yang didefinisikan sebagai salah: `None` dan `False`",
+                "id": "truth-value-testing.2.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "nol dari tipe numerik apa pun: `0`, `0.0`, `0j`, `Decimal(0)`, `Fraction(0, 1)`",
+                "id": "truth-value-testing.2.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "sekuens dan koleksi kosong: `''`, `()`, `[]`, `{}`, `set()`, `range(0)`",
+                "id": "truth-value-testing.2.i2.0"
+              }
+            ]
+          ],
+          "id": "truth-value-testing.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Operasi dan fungsi bawaan yang menghasilkan Boolean selalu mengembalikan `0` atau `False` untuk salah dan `1` atau `True` untuk benar, kecuali dinyatakan lain. (Pengecualian penting: operasi Boolean `or` dan `and` selalu mengembalikan salah satu operannya.)",
+          "id": "truth-value-testing.3"
+        }
+      ],
+      "blockCount": 4,
+      "wordCount": 120
+    },
+    {
+      "id": "boolean-operations-and-or-not",
+      "title": "Operasi Boolean — and, or, not",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#boolean-operations-and-or-not"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Berikut adalah operasi Boolean, diurutkan berdasarkan prioritas menaik:",
+          "id": "boolean-operations-and-or-not.0"
+        },
+        {
+          "type": "table",
+          "head": ["Operasi", "Hasil", "Catatan"],
+          "rows": [
+            ["`x or y`", "jika x benar, maka x, selain itu y", "(1)"],
+            ["`x and y`", "jika x salah, maka x, selain itu y", "(2)"],
+            ["`not x`", "jika x salah, maka True, selain itu False", "(3)"]
+          ],
+          "id": "boolean-operations-and-or-not.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Catatan:",
+          "id": "boolean-operations-and-or-not.2"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "Ini operator short-circuit, jadi ia hanya mengevaluasi argumen kedua jika argumen pertama salah.",
+                "id": "boolean-operations-and-or-not.3.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Ini operator short-circuit, jadi ia hanya mengevaluasi argumen kedua jika argumen pertama benar.",
+                "id": "boolean-operations-and-or-not.3.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "`not` memiliki prioritas lebih rendah daripada operator non-Boolean, sehingga `not a == b` ditafsirkan sebagai `not (a == b)`, dan `a == not b` adalah kesalahan sintaks.",
+                "id": "boolean-operations-and-or-not.3.i2.0"
+              }
+            ]
+          ],
+          "id": "boolean-operations-and-or-not.3"
+        }
+      ],
+      "blockCount": 4,
+      "wordCount": 103
+    },
+    {
+      "id": "comparisons",
+      "title": "Perbandingan",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#comparisons"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Ada delapan operasi perbandingan di Python. Semuanya memiliki prioritas yang sama (lebih tinggi daripada operasi Boolean). Perbandingan bisa dirangkai secara bebas; misalnya, `x < y <= z` setara dengan `x < y and y <= z`, kecuali bahwa *y* hanya dievaluasi sekali (tetapi dalam kedua kasus *z* tidak dievaluasi sama sekali ketika `x < y` ternyata salah).",
+          "id": "comparisons.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "Tabel ini merangkum operasi perbandingan:",
+          "id": "comparisons.1"
+        },
+        {
+          "type": "table",
+          "head": ["Operasi", "Makna"],
+          "rows": [
+            ["`<`", "lebih kecil dari (ketat)"],
+            ["`<=`", "lebih kecil dari atau sama dengan"],
+            ["`>`", "lebih besar dari (ketat)"],
+            ["`>=`", "lebih besar dari atau sama dengan"],
+            ["`==`", "sama dengan"],
+            ["`!=`", "tidak sama dengan"],
+            ["`is`", "identitas objek"],
+            ["`is not`", "negasi identitas objek"]
+          ],
+          "id": "comparisons.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Objek dengan tipe berbeda, kecuali tipe numerik yang berbeda, tidak pernah dianggap sama. Operator `==` selalu terdefinisi, tetapi untuk beberapa tipe objek (misalnya objek kelas) setara dengan `is`. Operator `<`, `<=`, `>` dan `>=` hanya terdefinisi jika masuk akal; misalnya, mereka memunculkan pengecualian `TypeError` ketika salah satu argumennya bilangan kompleks.",
+          "id": "comparisons.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Instance kelas yang tidak identik biasanya dianggap tidak sama, kecuali kelas mendefinisikan metode `__eq__()`.",
+          "id": "comparisons.4"
+        },
+        {
+          "type": "paragraph",
+          "md": "Instance sebuah kelas tidak bisa diurutkan terhadap instance lain dari kelas yang sama, atau tipe objek lain, kecuali kelas mendefinisikan cukup banyak metode `__lt__()`, `__le__()`, `__gt__()`, dan `__ge__()` (secara umum, `__lt__()` dan `__eq__()` sudah cukup, jika kamu menginginkan makna konvensional dari operator perbandingan).",
+          "id": "comparisons.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perilaku operator `is` dan `is not` tidak bisa disesuaikan; keduanya juga bisa diterapkan pada dua objek apa pun dan tidak pernah memunculkan pengecualian.",
+          "id": "comparisons.6"
+        },
+        {
+          "type": "paragraph",
+          "md": "Dua operasi lain dengan prioritas sintaksis yang sama, `in` dan `not in`, didukung oleh tipe yang iterable atau mengimplementasikan metode `__contains__()`.",
+          "id": "comparisons.7"
+        }
+      ],
+      "blockCount": 8,
+      "wordCount": 238
+    },
+    {
+      "id": "numeric-types-int-float-complex",
+      "title": "Tipe Numerik — int, float, complex",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#numeric-types-int-float-complex"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Ada tiga tipe numerik yang berbeda: *bilangan bulat*, *bilangan floating-point*, dan *bilangan kompleks*. Selain itu, Boolean adalah subtipe bilangan bulat. Bilangan bulat memiliki presisi tak terbatas. Bilangan floating-point biasanya diimplementasikan memakai double di C; informasi tentang presisi dan representasi internal bilangan floating-point untuk mesin tempat programmu berjalan tersedia di `sys.float_info`. Bilangan kompleks memiliki bagian real dan imajiner, yang masing-masing berupa bilangan floating-point. Untuk mengekstrak bagian-bagian ini dari bilangan kompleks *z*, gunakan `z.real` dan `z.imag`. (Pustaka standar menyertakan tipe numerik tambahan `fractions.Fraction`, untuk bilangan rasional, dan `decimal.Decimal`, untuk bilangan floating-point dengan presisi yang bisa ditentukan pengguna.)",
+          "id": "numeric-types-int-float-complex.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "Bilangan dibuat oleh literal numerik atau sebagai hasil fungsi dan operator bawaan. Literal bilangan bulat tanpa hiasan (termasuk bilangan hex, oktal, dan biner) menghasilkan bilangan bulat. Literal numerik yang mengandung titik desimal atau tanda eksponen menghasilkan bilangan floating-point. Menambahkan `'j'` atau `'J'` ke literal numerik menghasilkan bilangan imajiner (bilangan kompleks dengan bagian real nol) yang bisa kamu tambahkan ke bilangan bulat atau float untuk mendapatkan bilangan kompleks dengan bagian real dan imajiner.",
+          "id": "numeric-types-int-float-complex.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Python mendukung sepenuhnya aritmetika campuran: ketika operator aritmetika biner memiliki operan dengan tipe numerik berbeda, operan dengan tipe yang 'lebih sempit' dilebarkan ke tipe operan lainnya, di mana bilangan bulat lebih sempit daripada floating point, yang lebih sempit daripada kompleks. Perbandingan antara bilangan bertipe berbeda berperilaku seolah-olah nilai eksak bilangan tersebut yang dibandingkan.",
+          "id": "numeric-types-int-float-complex.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Konstruktor `int()`, `float()`, dan `complex()` bisa dipakai untuk menghasilkan bilangan dengan tipe tertentu.",
+          "id": "numeric-types-int-float-complex.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Semua tipe numerik (kecuali complex) mendukung operasi berikut (untuk prioritas operasi, lihat Prioritas Operator):",
+          "id": "numeric-types-int-float-complex.4"
+        },
+        {
+          "type": "table",
+          "head": ["Operasi", "Hasil", "Catatan", "Dokumentasi lengkap"],
+          "rows": [
+            ["`x + y`", "jumlah x dan y", "", ""],
+            ["`x - y`", "selisih x dan y", "", ""],
+            ["`x * y`", "hasil kali x dan y", "", ""],
+            ["`x / y`", "hasil bagi x dan y", "", ""],
+            ["`x // y`", "hasil bagi yang di-floor dari x dan y", "(1)(2)", ""],
+            ["`x % y`", "sisa bagi x / y", "(2)", ""],
+            ["`-x`", "x dinegasikan", "", ""],
+            ["`+x`", "x tidak berubah", "", ""],
+            ["`abs(x)`", "nilai absolut atau magnitudo x", "", "`abs()`"],
+            ["`int(x)`", "x dikonversi ke bilangan bulat", "(3)(6)", "`int()`"],
+            [
+              "`float(x)`",
+              "x dikonversi ke floating point",
+              "(4)(6)",
+              "`float()`"
+            ],
+            [
+              "`complex(re, im)`",
+              "bilangan kompleks dengan bagian real re dan bagian imajiner im. im bernilai bawaan nol.",
+              "(6)",
+              "`complex()`"
+            ],
+            ["`c.conjugate()`", "konjugat dari bilangan kompleks c", "", ""],
+            ["`divmod(x, y)`", "pasangan (x // y, x % y)", "(2)", "`divmod()`"],
+            ["`pow(x, y)`", "x pangkat y", "(5)", "`pow()`"],
+            ["`x ** y`", "x pangkat y", "(5)", ""]
+          ],
+          "id": "numeric-types-int-float-complex.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "Catatan:",
+          "id": "numeric-types-int-float-complex.6"
+        },
+        {
+          "type": "list",
+          "ordered": true,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "Juga disebut pembagian bilangan bulat. Untuk operan bertipe `int`, hasilnya bertipe `int`. Untuk operan bertipe `float`, hasilnya bertipe `float`. Secara umum, hasilnya adalah bilangan bulat utuh, meskipun tipe hasilnya belum tentu `int`. Hasilnya selalu dibulatkan ke arah minus tak hingga: `1//2` adalah `0`, `(-1)//2` adalah `-1`, `1//(-2)` adalah `-1`, dan `(-1)//(-2)` adalah `0`.",
+                "id": "numeric-types-int-float-complex.7.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Tidak untuk bilangan kompleks. Sebagai gantinya, konversikan ke float memakai `abs()` jika sesuai.",
+                "id": "numeric-types-int-float-complex.7.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Konversi dari `float` ke `int` memotong, membuang bagian pecahan. Lihat fungsi `math.floor()` dan `math.ceil()` untuk konversi alternatif.",
+                "id": "numeric-types-int-float-complex.7.i2.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "float juga menerima string 'nan' dan 'inf' dengan awalan opsional '+' atau '-' untuk Not a Number (NaN) dan tak hingga positif atau negatif.",
+                "id": "numeric-types-int-float-complex.7.i3.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Python mendefinisikan `pow(0, 0)` dan `0 ** 0` sebagai `1`, sebagaimana lazim di bahasa pemrograman.",
+                "id": "numeric-types-int-float-complex.7.i4.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Literal numerik yang diterima mencakup digit `0` sampai `9` atau padanan Unicode apa pun (titik kode dengan properti `Nd`).",
+                "id": "numeric-types-int-float-complex.7.i5.0"
+              },
+              {
+                "type": "paragraph",
+                "md": "Lihat Standar Unicode untuk daftar lengkap titik kode dengan properti `Nd`.",
+                "id": "numeric-types-int-float-complex.7.i5.1"
+              }
+            ]
+          ],
+          "id": "numeric-types-int-float-complex.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "Semua tipe `numbers.Real` (`int` dan `float`) juga menyertakan operasi berikut:",
+          "id": "numeric-types-int-float-complex.8"
+        },
+        {
+          "type": "table",
+          "head": ["Operasi", "Hasil"],
+          "rows": [
+            ["`math.trunc(x)`", "x dipotong menjadi Integral"],
+            [
+              "`round(x[, n])`",
+              "x dibulatkan ke n digit, pembulatan setengah ke genap. Jika n dihilangkan, nilainya bawaan 0."
+            ],
+            ["`math.floor(x)`", "Integral terbesar <= x"],
+            ["`math.ceil(x)`", "Integral terkecil >= x"]
+          ],
+          "id": "numeric-types-int-float-complex.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "Untuk operasi numerik tambahan, lihat modul `math` dan `cmath`.",
+          "id": "numeric-types-int-float-complex.10"
+        }
+      ],
+      "blockCount": 11,
+      "wordCount": 619
+    },
+    {
+      "id": "boolean-type-bool",
+      "title": "Tipe Boolean - bool",
+      "source": {
+        "doc": "library/stdtypes",
+        "docTitle": "Built-in Types",
+        "url": "https://docs.python.org/3.13/library/stdtypes.html#boolean-type-bool"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Boolean merepresentasikan nilai kebenaran. Tipe `bool` memiliki tepat dua instance konstanta: `True` dan `False`.",
+          "id": "boolean-type-bool.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "Fungsi bawaan `bool()` mengonversi nilai apa pun menjadi boolean, jika nilai tersebut bisa ditafsirkan sebagai nilai kebenaran (lihat bagian Uji Nilai Kebenaran di atas).",
+          "id": "boolean-type-bool.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Untuk operasi logika, gunakan operator boolean `and`, `or`, dan `not`. Saat menerapkan operator bitwise `&`, `|`, `^` pada dua boolean, mereka mengembalikan bool yang setara dengan operasi logika 'and', 'or', 'xor'. Namun, operator logika `and`, `or`, dan `!=` sebaiknya lebih dipilih daripada `&`, `|`, dan `^`.",
+          "id": "boolean-type-bool.2"
+        },
+        {
+          "type": "note",
+          "kind": "deprecated",
+          "md": "Deprecated sejak versi 3.12: Penggunaan operator inversi bitwise `~` sudah deprecated dan akan memunculkan kesalahan di Python 3.16.",
+          "id": "boolean-type-bool.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "`bool` adalah subkelas dari `int` (lihat Tipe Numerik — int, float, complex). Dalam banyak konteks numerik, `False` dan `True` berperilaku seperti bilangan bulat 0 dan 1. Namun, bergantung pada hal ini tidak dianjurkan; konversikan secara eksplisit memakai `int()`.",
+          "id": "boolean-type-bool.4"
+        }
+      ],
+      "blockCount": 5,
+      "wordCount": 133
+    }
+  ]
+}

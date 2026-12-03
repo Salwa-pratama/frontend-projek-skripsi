@@ -1,0 +1,412 @@
+{
+  "slug": "perulangan",
+  "order": 3,
+  "title": "Perulangan for & while",
+  "subtitle": "Mengulang pekerjaan dan mengontrol alur iterasi",
+  "phase": "Kontrol & Fungsi",
+  "level": "Pemula",
+  "minutes": 30,
+  "description": "Dari while untuk mengulang selama kondisi benar, for untuk menelusuri urutan, range() untuk membangkitkan angka, sampai break, continue, dan else pada loop.",
+  "objectives": [
+    "Membedakan kapan memakai for dan kapan memakai while.",
+    "Menggunakan range() untuk membuat urutan angka.",
+    "Menghentikan atau melewati iterasi dengan break dan continue.",
+    "Memahami else pada loop dan sintaks resmi while/for."
+  ],
+  "keyPoints": [
+    "for menelusuri item dari sebuah iterable; while mengulang selama kondisi truthy.",
+    "range(start, stop, step) tidak memasukkan nilai stop.",
+    "break keluar dari loop terdekat; continue langsung ke iterasi berikutnya.",
+    "else pada loop berjalan jika loop selesai tanpa break."
+  ],
+  "docVersion": "3.13",
+  "pipeline": "sphinx-json -> corpus-v1",
+  "sectionCount": 7,
+  "blockCount": 46,
+  "wordCount": 1570,
+  "sections": [
+    {
+      "id": "first-steps-towards-programming",
+      "title": "Langkah Pertama Menuju Pemrograman",
+      "source": {
+        "doc": "tutorial/introduction",
+        "docTitle": "An Informal Introduction to Python",
+        "url": "https://docs.python.org/3.13/tutorial/introduction.html#first-steps-towards-programming"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Tentu saja, kita bisa memakai Python untuk tugas yang lebih rumit daripada menjumlahkan dua dan dua. Sebagai contoh, kita bisa menulis sub-urutan awal deret Fibonacci seperti berikut:",
+          "id": "first-steps-towards-programming.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Deret Fibonacci: jumlah dua elemen menentukan elemen berikutnya\na, b = 0, 1\n\nwhile a < 10:\n    print(a)\n    a, b = b, a + b",
+          "id": "first-steps-towards-programming.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Contoh ini memperkenalkan beberapa fitur baru.",
+          "id": "first-steps-towards-programming.2"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            [
+              {
+                "type": "paragraph",
+                "md": "Baris pertama berisi *penugasan ganda*: variabel `a` dan `b` secara bersamaan mendapat nilai baru 0 dan 1. Pada baris terakhir hal ini dipakai lagi, menunjukkan bahwa ekspresi di ruas kanan semuanya dievaluasi terlebih dahulu sebelum penugasan terjadi. Ekspresi ruas kanan dievaluasi dari kiri ke kanan.",
+                "id": "first-steps-towards-programming.3.i0.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Perulangan `while` berjalan selama kondisinya (di sini: `a < 10`) tetap benar. Di Python, seperti di C, bilangan bulat apa pun yang tidak nol bernilai benar; nol bernilai salah. Kondisinya juga bisa berupa string atau list, bahkan sekuens apa pun; apa pun yang panjangnya tidak nol bernilai benar, sedangkan sekuens kosong bernilai salah. Uji yang dipakai pada contoh adalah perbandingan sederhana. Operator perbandingan standar ditulis sama seperti di C: `<` (kurang dari), `>` (lebih dari), `==` (sama dengan), `<=` (kurang dari atau sama dengan), `>=` (lebih dari atau sama dengan), dan `!=` (tidak sama dengan).",
+                "id": "first-steps-towards-programming.3.i1.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "*Badan* perulangan *diindentasi*: indentasi adalah cara Python mengelompokkan pernyataan. Pada prompt interaktif, kamu harus mengetikkan tab atau spasi untuk setiap baris yang diindentasi. Dalam praktiknya, kamu akan menyiapkan input yang lebih rumit untuk Python dengan editor teks; semua editor teks yang layak punya fasilitas indentasi otomatis. Saat sebuah pernyataan majemuk dimasukkan secara interaktif, pernyataan itu harus diikuti baris kosong untuk menandakan selesai (karena parser tidak bisa menebak kapan kamu selesai mengetik baris terakhir). Perhatikan bahwa setiap baris dalam satu blok dasar harus diindentasi dengan jumlah yang sama.",
+                "id": "first-steps-towards-programming.3.i2.0"
+              }
+            ],
+            [
+              {
+                "type": "paragraph",
+                "md": "Fungsi `print()` menuliskan nilai argumen yang diberikan kepadanya. Ia berbeda dari sekadar menuliskan ekspresi yang ingin kamu tampilkan (seperti pada contoh kalkulator sebelumnya) dalam cara menangani banyak argumen, bilangan floating-point, dan string. String dicetak tanpa tanda kutip, dan spasi disisipkan di antara item, sehingga kamu bisa memformat keluaran dengan rapi, seperti ini:",
+                "id": "first-steps-towards-programming.3.i3.0"
+              },
+              {
+                "type": "code",
+                "language": "text",
+                "code": ">>> i = 256*256\n>>> print('The value of i is', i)\nThe value of i is 65536",
+                "id": "first-steps-towards-programming.3.i3.1"
+              },
+              {
+                "type": "paragraph",
+                "md": "Argumen kata kunci *end* bisa dipakai untuk menghindari baris baru setelah keluaran, atau mengakhiri keluaran dengan string yang berbeda:",
+                "id": "first-steps-towards-programming.3.i3.2"
+              },
+              {
+                "type": "code",
+                "language": "text",
+                "code": ">>> a, b = 0, 1\n>>> while a < 1000:\n...     print(a, end=',')\n...     a, b = b, a+b\n...\n0,1,1,2,3,5,8,13,21,34,55,89,144,233,377,610,987,",
+                "id": "first-steps-towards-programming.3.i3.3"
+              }
+            ]
+          ],
+          "id": "first-steps-towards-programming.3"
+        }
+      ],
+      "blockCount": 4,
+      "wordCount": 406
+    },
+    {
+      "id": "for-statements",
+      "title": "Pernyataan for",
+      "source": {
+        "doc": "tutorial/controlflow",
+        "docTitle": "More Control Flow Tools",
+        "url": "https://docs.python.org/3.13/tutorial/controlflow.html#for-statements"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Pernyataan `for` di Python sedikit berbeda dari yang mungkin biasa kamu pakai di C atau Pascal. Alih-alih selalu mengiterasi progresi aritmetika bilangan (seperti di Pascal), atau memberi pengguna kemampuan menentukan langkah iterasi sekaligus kondisi berhenti (seperti di C), pernyataan `for` Python mengiterasi item dari sekuens apa pun (list atau string), sesuai urutan kemunculannya di sekuens. Sebagai contoh (tanpa maksud bermain kata):",
+          "id": "for-statements.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Ukur beberapa string\nkata_kata = [\"kucing\", \"jendela\", \"meja\"]\n\nfor kata in kata_kata:\n    print(kata, len(kata))",
+          "id": "for-statements.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Kode yang mengubah koleksi sambil mengiterasi koleksi yang sama bisa sulit ditulis dengan benar. Biasanya lebih mudah melakukan perulangan pada salinan koleksi atau membuat koleksi baru:",
+          "id": "for-statements.2"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Buat koleksi contoh\npengguna = {\"Hans\": \"aktif\", \"Éléonore\": \"nonaktif\", \"景太郎\": \"aktif\"}\n\n# Strategi: iterasi atas salinan\nfor nama, status in pengguna.copy().items():\n    if status == \"nonaktif\":\n        del pengguna[nama]\n\n# Strategi: buat koleksi baru\npengguna_aktif = {}\nfor nama, status in pengguna.items():\n    if status == \"aktif\":\n        pengguna_aktif[nama] = status\n\nprint(pengguna)\nprint(pengguna_aktif)",
+          "id": "for-statements.3"
+        }
+      ],
+      "blockCount": 4,
+      "wordCount": 155
+    },
+    {
+      "id": "the-range-function",
+      "title": "Fungsi range()",
+      "source": {
+        "doc": "tutorial/controlflow",
+        "docTitle": "More Control Flow Tools",
+        "url": "https://docs.python.org/3.13/tutorial/controlflow.html#the-range-function"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Jika kamu memang perlu mengiterasi sekuens bilangan, fungsi bawaan `range()` akan berguna. Ia membangkitkan progresi aritmetika:",
+          "id": "the-range-function.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "for i in range(5):\n    print(i)",
+          "id": "the-range-function.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Titik akhir yang diberikan tidak pernah menjadi bagian dari sekuens yang dibangkitkan; `range(10)` membangkitkan 10 nilai, yaitu indeks yang sah untuk item sekuens berpanjang 10. Range juga bisa dimulai dari bilangan lain, atau memakai kenaikan yang berbeda (bahkan negatif; kadang disebut 'step'):",
+          "id": "the-range-function.2"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "print(list(range(5, 10)))\nprint(list(range(0, 10, 3)))\nprint(list(range(-10, -100, -30)))",
+          "id": "the-range-function.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Untuk mengiterasi indeks sebuah sekuens, kamu bisa menggabungkan `range()` dan `len()` seperti berikut:",
+          "id": "the-range-function.4"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "a = [\"Mary\", \"punya\", \"seekor\", \"anak\", \"domba\"]\n\nfor i in range(len(a)):\n    print(i, a[i])",
+          "id": "the-range-function.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "Namun, pada sebagian besar kasus seperti itu, akan lebih praktis memakai fungsi `enumerate()`; lihat Teknik Perulangan.",
+          "id": "the-range-function.6"
+        },
+        {
+          "type": "paragraph",
+          "md": "Hal aneh terjadi jika kamu langsung mencetak sebuah range:",
+          "id": "the-range-function.7"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "print(range(10))",
+          "id": "the-range-function.8"
+        },
+        {
+          "type": "paragraph",
+          "md": "Dalam banyak hal, objek yang dikembalikan `range()` berperilaku seperti list, tetapi sebenarnya bukan list. Ia adalah objek yang mengembalikan item-item berurutan dari sekuens yang diinginkan saat kamu mengiterasinya, tanpa benar-benar membuat list, sehingga menghemat ruang.",
+          "id": "the-range-function.9"
+        },
+        {
+          "type": "paragraph",
+          "md": "Kita menyebut objek seperti itu iterable, yaitu cocok menjadi target bagi fungsi dan konstruksi yang mengharapkan sesuatu untuk menghasilkan item berurutan sampai pasokannya habis. Kita sudah melihat bahwa pernyataan `for` adalah konstruksi seperti itu, sedangkan contoh fungsi yang menerima iterable adalah `sum()`:",
+          "id": "the-range-function.10"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Menjumlahkan angka 0 sampai 3\nprint(sum(range(4)))",
+          "id": "the-range-function.11"
+        },
+        {
+          "type": "paragraph",
+          "md": "Nanti kita akan melihat lebih banyak fungsi yang mengembalikan iterable dan menerima iterable sebagai argumen. Di bab Struktur Data, kita akan membahas `list()` secara lebih rinci.",
+          "id": "the-range-function.12"
+        }
+      ],
+      "blockCount": 13,
+      "wordCount": 284
+    },
+    {
+      "id": "break-and-continue-statements",
+      "title": "Pernyataan break dan continue",
+      "source": {
+        "doc": "tutorial/controlflow",
+        "docTitle": "More Control Flow Tools",
+        "url": "https://docs.python.org/3.13/tutorial/controlflow.html#break-and-continue-statements"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Pernyataan `break` keluar dari perulangan `for` atau `while` terdekat yang membungkusnya:",
+          "id": "break-and-continue-statements.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "for n in range(2, 10):\n    for x in range(2, n):\n        if n % x == 0:\n            print(f\"{n} = {x} * {n // x}\")\n            break",
+          "id": "break-and-continue-statements.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Pernyataan `continue` melanjutkan ke iterasi berikutnya dari perulangan:",
+          "id": "break-and-continue-statements.2"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "for num in range(2, 10):\n    if num % 2 == 0:\n        print(f\"Menemukan bilangan genap {num}\")\n        continue\n    print(f\"Menemukan bilangan ganjil {num}\")",
+          "id": "break-and-continue-statements.3"
+        }
+      ],
+      "blockCount": 4,
+      "wordCount": 126
+    },
+    {
+      "id": "else-clauses-on-loops",
+      "title": "Klausa else pada Perulangan",
+      "source": {
+        "doc": "tutorial/controlflow",
+        "docTitle": "More Control Flow Tools",
+        "url": "https://docs.python.org/3.13/tutorial/controlflow.html#else-clauses-on-loops"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Dalam perulangan `for` atau `while`, pernyataan `break` bisa dipasangkan dengan klausa `else`. Jika perulangan selesai tanpa menjalankan `break`, klausa `else` akan dijalankan.",
+          "id": "else-clauses-on-loops.0"
+        },
+        {
+          "type": "paragraph",
+          "md": "Pada perulangan `for`, klausa `else` dijalankan setelah perulangan menyelesaikan iterasi terakhirnya, yaitu jika tidak ada break yang terjadi.",
+          "id": "else-clauses-on-loops.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Pada perulangan `while`, klausa itu dijalankan setelah kondisi perulangan menjadi salah.",
+          "id": "else-clauses-on-loops.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Pada kedua jenis perulangan, klausa `else` **tidak** dijalankan jika perulangan dihentikan oleh `break`. Tentu saja, cara lain untuk mengakhiri perulangan lebih awal, seperti `return` atau pengecualian yang dimunculkan, juga akan melewati eksekusi klausa `else`.",
+          "id": "else-clauses-on-loops.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Hal ini dicontohkan pada perulangan `for` berikut, yang mencari bilangan prima:",
+          "id": "else-clauses-on-loops.4"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "for n in range(2, 10):\n    for x in range(2, n):\n        if n % x == 0:\n            print(n, \"=\", x, \"*\", n // x)\n            break\n    else:\n        # Perulangan selesai tanpa menemukan faktor\n        print(n, \"adalah bilangan prima\")",
+          "id": "else-clauses-on-loops.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "(Ya, ini kode yang benar. Perhatikan baik-baik: klausa `else` milik perulangan `for`, **bukan** pernyataan `if`.)",
+          "id": "else-clauses-on-loops.6"
+        },
+        {
+          "type": "paragraph",
+          "md": "Salah satu cara memahami klausa else adalah membayangkannya dipasangkan dengan `if` di dalam perulangan. Saat perulangan berjalan, ia akan menjalankan urutan seperti if/if/if/else. `if` berada di dalam perulangan dan ditemui beberapa kali. Jika kondisinya pernah benar, `break` akan terjadi. Jika kondisinya tidak pernah benar, klausa `else` di luar perulangan akan dijalankan.",
+          "id": "else-clauses-on-loops.7"
+        },
+        {
+          "type": "paragraph",
+          "md": "Saat dipakai dengan perulangan, klausa `else` lebih mirip dengan klausa `else` pada pernyataan `try` daripada klausa `else` pada pernyataan `if`: klausa `else` pada `try` berjalan ketika tidak ada pengecualian, dan klausa `else` pada perulangan berjalan ketika tidak ada `break`. Untuk pembahasan lebih lanjut tentang pernyataan `try` dan pengecualian, lihat bagian Penanganan Pengecualian.",
+          "id": "else-clauses-on-loops.8"
+        }
+      ],
+      "blockCount": 9,
+      "wordCount": 290
+    },
+    {
+      "id": "the-while-statement",
+      "title": "Pernyataan while",
+      "source": {
+        "doc": "reference/compound_stmts",
+        "docTitle": "Compound statements",
+        "url": "https://docs.python.org/3.13/reference/compound_stmts.html#the-while-statement"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Pernyataan `while` dipakai untuk mengeksekusi berulang selama sebuah ekspresi bernilai benar:",
+          "id": "the-while-statement.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Bentuk umum pernyataan while:\n# while kondisi:\n#     blok_kode\n# else:\n#     blok_kode_setelah_perulangan\n\nhitungan = 0\nwhile hitungan < 3:\n    print(hitungan)\n    hitungan += 1\nelse:\n    print(\"Perulangan selesai\")",
+          "id": "the-while-statement.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Pernyataan ini menguji ekspresi secara berulang dan, jika benar, menjalankan suite pertama; jika ekspresi salah (yang bisa terjadi pada pengujian pertama), suite dari klausa `else`—jika ada—dijalankan dan perulangan berhenti.",
+          "id": "the-while-statement.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Pernyataan `break` yang dijalankan di suite pertama menghentikan perulangan tanpa menjalankan suite klausa `else`. Pernyataan `continue` yang dijalankan di suite pertama melewati sisa suite dan kembali menguji ekspresi.",
+          "id": "the-while-statement.3"
+        }
+      ],
+      "blockCount": 4,
+      "wordCount": 77
+    },
+    {
+      "id": "the-for-statement",
+      "title": "Pernyataan for",
+      "source": {
+        "doc": "reference/compound_stmts",
+        "docTitle": "Compound statements",
+        "url": "https://docs.python.org/3.13/reference/compound_stmts.html#the-for-statement"
+      },
+      "blocks": [
+        {
+          "type": "paragraph",
+          "md": "Pernyataan `for` dipakai untuk mengiterasi elemen sebuah sekuens (seperti string, tuple, atau list) atau objek iterable lain:",
+          "id": "the-for-statement.0"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "# Bentuk umum pernyataan for:\n# for target in iterable:\n#     blok_kode\n# else:\n#     blok_kode_setelah_perulangan\n\nfor angka in range(3):\n    print(angka)\nelse:\n    print(\"Perulangan selesai\")",
+          "id": "the-for-statement.1"
+        },
+        {
+          "type": "paragraph",
+          "md": "Ekspresi `starred_list` dievaluasi sekali; ekspresi itu harus menghasilkan objek iterable. Sebuah iterator dibuat untuk iterable tersebut. Item pertama yang disediakan iterator kemudian ditugaskan ke daftar target memakai aturan penugasan standar (lihat penugasan), dan suite dijalankan. Proses ini berulang untuk setiap item yang disediakan iterator. Saat iterator habis, suite pada klausa `else`—jika ada—dijalankan, lalu perulangan berhenti.",
+          "id": "the-for-statement.2"
+        },
+        {
+          "type": "paragraph",
+          "md": "Pernyataan `break` yang dijalankan di suite pertama menghentikan perulangan tanpa menjalankan suite klausa `else`. Pernyataan `continue` yang dijalankan di suite pertama melewati sisa suite dan melanjutkan dengan item berikutnya, atau dengan klausa `else` jika tidak ada item berikutnya.",
+          "id": "the-for-statement.3"
+        },
+        {
+          "type": "paragraph",
+          "md": "Perulangan for melakukan penugasan ke variabel-variabel di daftar target. Ini menimpa semua penugasan sebelumnya ke variabel tersebut, termasuk yang dilakukan di dalam suite perulangan for:",
+          "id": "the-for-statement.4"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "code": "for i in range(10):\n    print(i)\n    i = 5  # Nilai i akan ditimpa oleh indeks berikutnya dari range",
+          "id": "the-for-statement.5"
+        },
+        {
+          "type": "paragraph",
+          "md": "Nama-nama di daftar target tidak dihapus saat perulangan selesai, tetapi jika sekuensnya kosong, nama-nama itu sama sekali tidak akan diberi nilai oleh perulangan. Petunjuk: tipe bawaan `range()` merepresentasikan sekuens aritmetika bilangan bulat yang tidak dapat diubah. Misalnya, mengiterasi `range(3)` menghasilkan 0, 1, lalu 2.",
+          "id": "the-for-statement.6"
+        },
+        {
+          "type": "note",
+          "kind": "versionchanged",
+          "md": "Diubah pada versi 3.11: Elemen berbintang (starred) kini diperbolehkan dalam daftar ekspresi.",
+          "id": "the-for-statement.7"
+        }
+      ],
+      "blockCount": 8,
+      "wordCount": 232
+    }
+  ]
+}
