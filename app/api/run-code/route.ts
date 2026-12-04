@@ -1,89 +1,112 @@
 import { NextRequest, NextResponse } from "next/server";
-import { spawn } from "node:child_process";
-import path from "node:path";
-import { getQuest } from "@/lib/quests";
+import { backendBaseUrl } from "@/lib/backend-auth";
 
-export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const { code, chapterSlug } = body;
+/**
+ * POST /api/run-code — proxy ke backend Flask `/execution/run`.
+ *
+ * Backend yang menjalankan AST analysis + sandbox subprocess.
+ * Data penilaian (requiredNodes / expectedOutputSnippet) diambil dari
+ * quest backend berdasarkan `chapterSlug`, bukan dari client.
+ */
+export async function POST(request: NextRequest) {
+  const accessToken =
+    request.cookies.get("access_token")?.value ??
+    request.headers.get("Authorization")?.replace("Bearer ", "");
 
-    if (typeof code !== "string") {
-      return NextResponse.json(
-        { error: "Parameter 'code' harus berupa string" },
-        { status: 400 },
-      );
-    }
-
-    const quest = chapterSlug ? getQuest(chapterSlug) : null;
-    const requiredNodes = quest?.requiredNodes ?? [];
-    const expectedOutputSnippet = quest?.expectedOutputSnippet ?? "";
-
-    const runnerPayload = JSON.stringify({
-      code,
-      requiredNodes,
-      expectedOutputSnippet,
-    });
-
-    const scriptPath = path.join(process.cwd(), "tools", "ast_runner.py");
-
-    const result = await new Promise<string>((resolve, reject) => {
-      const child = spawn("python3", [scriptPath], {
-        stdio: ["pipe", "pipe", "pipe"],
-      });
-
-      let stdoutData = "";
-      let stderrData = "";
-
-      child.stdout.on("data", (chunk) => {
-        stdoutData += chunk.toString("utf-8");
-      });
-
-      child.stderr.on("data", (chunk) => {
-        stderrData += chunk.toString("utf-8");
-      });
-
-      child.on("error", (err) => {
-        reject(err);
-      });
-
-      child.on("close", (code) => {
-        if (code !== 0 && !stdoutData) {
-          reject(new Error(`Runner error code ${code}: ${stderrData}`));
-        } else {
-          resolve(stdoutData);
-        }
-      });
-
-      child.stdin.write(runnerPayload);
-      child.stdin.end();
-    });
-
-    const parsed = JSON.parse(result);
-    return NextResponse.json(parsed);
-  } catch (error) {
-    console.error("API /api/run-code error:", error);
+  if (!accessToken) {
     return NextResponse.json(
       {
         success: false,
         stdout: "",
-        stderr:
-          error instanceof Error
-            ? error.message
-            : "Terjadi kesalahan internal pada server runner Python.",
-        ast: {
-          syntaxValid: false,
-          syntaxError: null,
-          nodesFound: [],
-          requiredNodes: [],
-          missingNodes: [],
-          hasAllRequiredNodes: false,
-          astTree: "",
-        },
+        stderr: "Sesi berakhir. Silakan masuk kembali.",
         passed: false,
-        feedback: "Gagal memproses kode pada backend Python.",
+        feedback: "Sesi berakhir. Silakan masuk kembali.",
       },
-      { status: 500 },
+      { status: 401 },
+    );
+  }
+
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json(
+      {
+        success: false,
+        stdout: "",
+        stderr: "Body bukan JSON yang valid.",
+        passed: false,
+        feedback: "Body bukan JSON yang valid.",
+      },
+      { status: 400 },
+    );
+  }
+
+  const { code, chapterSlug } = (body ?? {}) as {
+    code?: unknown;
+    chapterSlug?: unknown;
+  };
+  if (typeof code !== "string") {
+    return NextResponse.json(
+      {
+        success: false,
+        stdout: "",
+        stderr: "Parameter 'code' harus berupa string.",
+        passed: false,
+        feedback: "Parameter 'code' harus berupa string.",
+      },
+      { status: 400 },
+    );
+  }
+
+  try {
+    const upstream = await fetch(`${backendBaseUrl()}/execution/run`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${accessToken}`,
+      },
+      body: JSON.stringify({
+        code,
+        ...(typeof chapterSlug === "string" ? { chapterSlug } : {}),
+      }),
+      cache: "no-store",
+    });
+
+    const text = await upstream.text();
+    let data: unknown;
+    try {
+      data = JSON.parse(text);
+    } catch {
+      data = {
+        success: false,
+        stdout: "",
+        stderr: `Respons backend tidak valid (HTTP ${upstream.status}).`,
+        passed: false,
+        feedback: "Respons backend tidak valid.",
+      };
+      return NextResponse.json(data, { status: 502 });
+    }
+
+    if (upstream.status === 401) {
+      const res = NextResponse.json(data, { status: 401 });
+      res.cookies.delete("access_token");
+      res.cookies.delete("refresh_token");
+      return res;
+    }
+
+    return NextResponse.json(data, { status: upstream.status });
+  } catch (error) {
+    console.error("/api/run-code proxy error:", error);
+    return NextResponse.json(
+      {
+        success: false,
+        stdout: "",
+        stderr: "Backend eksekusi tidak tersedia. Coba lagi sebentar.",
+        passed: false,
+        feedback: "Backend eksekusi tidak tersedia. Coba lagi sebentar.",
+      },
+      { status: 502 },
     );
   }
 }

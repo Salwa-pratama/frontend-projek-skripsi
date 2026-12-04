@@ -1,18 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
 import { apiClient } from "@/lib/api-client";
-import { env } from "@/env";
+import { backendBaseUrl } from "@/lib/backend-auth";
 
-/** POST /api/auth/logout — proxy ke FastAPI backend */
+/** POST /api/auth/logout — proxy ke backend Flask */
 export async function POST(request: NextRequest) {
   try {
     // Ambil refresh token dari cookie
     const refreshToken = request.cookies.get("refresh_token")?.value;
 
-    // Forward ke FastAPI backend (optional, untuk invalidasi server-side)
+    // Forward ke backend (opsional, untuk invalidasi server-side)
     if (refreshToken) {
       try {
         await apiClient.post(
-          `${env.NEXT_PUBLIC_API_URL}/auth/logout`,
+          `${backendBaseUrl()}/auth/logout`,
           {},
           {
             headers: {

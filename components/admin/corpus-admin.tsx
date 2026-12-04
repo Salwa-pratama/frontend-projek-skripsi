@@ -8,10 +8,20 @@ import { SectionEditor } from "./section-editor";
 
 type SaveState = "idle" | "saving" | "saved" | "error";
 
+type ResyncState = "idle" | "syncing" | "synced" | "error";
+
 type SaveResponse = {
   ok?: boolean;
   chapter?: CorpusChapter;
   index?: CorpusIndex;
+  error?: string;
+};
+
+type ResyncResponse = {
+  ok?: boolean;
+  regenerated?: number;
+  chapters?: number;
+  sections?: number;
   error?: string;
 };
 
@@ -39,6 +49,7 @@ export function CorpusAdmin({
   const [loadingSlug, setLoadingSlug] = useState<string | null>(null);
   const [dirty, setDirty] = useState(false);
   const [saveState, setSaveState] = useState<SaveState>("idle");
+  const [resyncState, setResyncState] = useState<ResyncState>("idle");
   const [message, setMessage] = useState<string | null>(null);
 
   const chapters = useMemo(
@@ -89,6 +100,38 @@ export function CorpusAdmin({
     }
   }, []);
 
+  const resync = useCallback(async (slug?: string) => {
+    setResyncState("syncing");
+    setMessage(null);
+
+    try {
+      const response = await fetch("/api/admin/corpus/resync", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(slug ? { slug } : {}),
+      });
+      const payload = (await response
+        .json()
+        .catch(() => null)) as ResyncResponse | null;
+
+      if (!response.ok || !payload?.ok) {
+        throw new Error(payload?.error ?? "Sinkronisasi gagal.");
+      }
+
+      setResyncState("synced");
+      setMessage(
+        `Sinkron selesai: ${payload.regenerated} bab diregenerasi, ${payload.chapters} bab, ${payload.sections} section.`,
+      );
+      window.setTimeout(() => setResyncState("idle"), 5000);
+    } catch (error) {
+      setResyncState("error");
+      setMessage(
+        error instanceof Error ? error.message : "Sinkronisasi gagal.",
+      );
+      window.setTimeout(() => setResyncState("idle"), 5000);
+    }
+  }, []);
+
   const save = useCallback(async () => {
     if (!chapter || !dirty || saveState === "saving") return;
 
@@ -114,16 +157,17 @@ export function CorpusAdmin({
       setDirty(false);
       setSaveState("saved");
       setMessage(
-        `Tersimpan. Backup versi sebelumnya: ${chapter.slug}.json.bak`,
+        `Tersimpan. Backup versi sebelumnya: ${chapter.slug}.json.bak. Menyinkronkan ke backend...`,
       );
-      window.setTimeout(() => setSaveState("idle"), 3000);
+      // Auto-trigger resync for this chapter
+      void resync(chapter.slug);
     } catch (error) {
       setSaveState("error");
       setMessage(
         error instanceof Error ? error.message : "Gagal menyimpan perubahan.",
       );
     }
-  }, [chapter, dirty, saveState]);
+  }, [chapter, dirty, saveState, resync]);
 
   const discard = useCallback(async () => {
     if (!chapter) return;
@@ -183,6 +227,61 @@ export function CorpusAdmin({
     setDirty(true);
     setSaveState("idle");
     setMessage(null);
+  }
+
+  function addSection() {
+    if (!chapter) return;
+    const newSection: CorpusSection = {
+      id: `section-${Date.now()}`,
+      title: "Section Baru",
+      blocks: [],
+      blockCount: 0,
+      wordCount: 0,
+      source: {
+        doc: chapter.slug,
+        docTitle: chapter.title,
+        url: "",
+      },
+    };
+    setChapter((previous) =>
+      previous
+        ? {
+            ...previous,
+            sections: [...previous.sections, newSection],
+          }
+        : previous,
+    );
+    setDirty(true);
+    setSaveState("idle");
+    setMessage(null);
+    // Auto-select the new section
+    setActiveSectionId(newSection.id);
+  }
+
+  function removeSection(sectionId: string) {
+    if (!chapter) return;
+    if (chapter.sections.length <= 1) {
+      alert("Minimal harus ada 1 section per bab.");
+      return;
+    }
+    if (!window.confirm("Hapus section ini? Tindakan ini tidak bisa dibatalkan.")) {
+      return;
+    }
+    setChapter((previous) =>
+      previous
+        ? {
+            ...previous,
+            sections: previous.sections.filter((section) => section.id !== sectionId),
+          }
+        : previous,
+    );
+    setDirty(true);
+    setSaveState("idle");
+    setMessage(null);
+    // If we removed the active section, select the first one
+    if (activeSectionId === sectionId) {
+      setActiveSectionId(chapter.sections.find((s) => s.id !== sectionId)?.id ?? "");
+    }
   }
 
   function goToSection(offset: number) {
@@ -254,29 +353,54 @@ export function CorpusAdmin({
                   </button>
 
                   {isActive && chapter ? (
-                    <ul className="mt-1 space-y-0.5 border-l border-outline-variant/30 pl-2">
-                      {chapter.sections.map((section) => (
-                        <li key={section.id}>
-                          <button
-                            type="button"
-                            onClick={() => selectSection(section.id)}
-                            className={cn(
-                              "flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-[11px] transition-colors",
-                              section.id === activeSectionId
-                                ? "bg-surface-container-high text-on-surface"
-                                : "text-on-surface-variant hover:bg-surface-container-high/60 hover:text-on-surface",
-                            )}
-                          >
-                            <span className="min-w-0 truncate">
-                              {section.title}
-                            </span>
-                            <span className="shrink-0 font-mono text-[9px] text-on-surface-variant/50">
-                              {section.blocks.length}
-                            </span>
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
+                    <>
+                      <ul className="mt-1 space-y-0.5 border-l border-outline-variant/30 pl-2">
+                        {chapter.sections.map((section) => (
+                          <li key={section.id}>
+                            <div className="flex items-center gap-1">
+                              <button
+                                type="button"
+                                onClick={() => selectSection(section.id)}
+                                className={cn(
+                                  "flex-1 items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-[11px] transition-colors",
+                                  section.id === activeSectionId
+                                    ? "bg-surface-container-high text-on-surface"
+                                    : "text-on-surface-variant hover:bg-surface-container-high/60 hover:text-on-surface",
+                                )}
+                              >
+                                <span className="min-w-0 truncate">
+                                  {section.title}
+                                </span>
+                                <span className="shrink-0 font-mono text-[9px] text-on-surface-variant/50">
+                                  {section.blocks.length}
+                                </span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  removeSection(section.id);
+                                }}
+                                className="p-1 rounded hover:bg-error/10 text-on-surface-variant hover:text-error transition-colors"
+                                title="Hapus section"
+                                disabled={chapter.sections.length <= 1}
+                              >
+                                <Icon name="delete" className="text-[12px]" />
+                              </button>
+                            </div>
+                          </li>
+                        ))}
+                      </ul>
+                      <button
+                        type="button"
+                        onClick={addSection}
+                        className="mt-1 flex w-full items-center justify-center gap-1 rounded-md px-2 py-1.5 text-left text-[11px] text-primary hover:bg-primary/10 transition-colors"
+                        title="Tambah section baru"
+                      >
+                        <Icon name="add" className="text-[14px]" />
+                        <span>Tambah Section</span>
+                      </button>
+                    </>
                   ) : null}
                 </div>
               );
@@ -329,6 +453,28 @@ export function CorpusAdmin({
                 >
                   {statusText(dirty, saveState)}
                 </span>
+
+                {resyncState !== "idle" && (
+                  <span
+                    className={cn(
+                      "rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1",
+                      resyncState === "syncing"
+                        ? "bg-primary/15 text-primary"
+                        : resyncState === "synced"
+                        ? "bg-tertiary/15 text-tertiary"
+                        : "bg-error/15 text-error",
+                    )}
+                  >
+                    {resyncState === "syncing" && (
+                      <span className="h-3 w-3 animate-spin rounded-full border border-current/30 border-t-current" />
+                    )}
+                    {resyncState === "syncing"
+                      ? "Menyinkron..."
+                      : resyncState === "synced"
+                      ? "Tersinkron"
+                      : "Gagal Sinkron"}
+                  </span>
+                )}
 
                 <button
                   type="button"

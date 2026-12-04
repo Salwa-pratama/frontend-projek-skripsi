@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { apiClient } from "@/lib/api-client";
-import { env } from "@/env";
+import { backendErrorMessage, normalizeUser, backendBaseUrl } from "@/lib/backend-auth";
 
-/** GET /api/auth/me — proxy ke FastAPI backend */
+/** GET /api/auth/me — proxy ke backend Flask */
 export async function GET(request: NextRequest) {
   try {
     // Ambil access token dari cookie atau Authorization header
@@ -17,28 +17,28 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Forward ke FastAPI backend
-    const response = await apiClient.get(`${env.NEXT_PUBLIC_API_URL}/auth/me`, {
+    // Forward ke backend Flask
+    const response = await apiClient.get(`${backendBaseUrl()}/auth/me`, {
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
     });
 
-    return NextResponse.json(response.data, { status: response.status });
+    return NextResponse.json(normalizeUser(response.data), { status: response.status });
   } catch (error: unknown) {
     console.error("Auth me error:", error);
 
     // Handle axios error response
     if (error && typeof error === "object" && "response" in error) {
       const axiosError = error as {
-        response?: { status: number; data: { error?: string; message?: string } };
+        response?: { status: number; data: unknown };
       };
       if (axiosError.response) {
         // Hapus cookie kalau token invalid
         if (axiosError.response.status === 401) {
           const res = NextResponse.json(
             {
-              error: axiosError.response.data.message ?? axiosError.response.data.error ?? "Sesi berakhir",
+              error: backendErrorMessage(axiosError.response.data) ?? "Sesi berakhir",
               statusCode: 401,
             },
             { status: 401 },
@@ -49,7 +49,7 @@ export async function GET(request: NextRequest) {
         }
         return NextResponse.json(
           {
-            error: axiosError.response.data.message ?? axiosError.response.data.error ?? "Gagal mengambil profil",
+            error: backendErrorMessage(axiosError.response.data) ?? "Gagal mengambil profil",
             statusCode: axiosError.response.status,
           },
           { status: axiosError.response.status },

@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { apiClient } from "@/lib/api-client";
-import { env } from "@/env";
+import { backendErrorMessage, normalizeTokens, backendBaseUrl } from "@/lib/backend-auth";
 
-/** POST /api/auth/refresh — proxy ke FastAPI backend */
+/** POST /api/auth/refresh — proxy ke backend Flask */
 export async function POST(request: NextRequest) {
   try {
     // Ambil refresh token dari cookie atau Authorization header
@@ -17,9 +17,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Forward ke FastAPI backend
+    // Forward ke backend Flask
     const response = await apiClient.post(
-      `${env.NEXT_PUBLIC_API_URL}/auth/refresh`,
+      `${backendBaseUrl()}/auth/refresh`,
       {},
       {
         headers: {
@@ -28,21 +28,21 @@ export async function POST(request: NextRequest) {
       },
     );
 
-    // Set httpOnly cookies baru dari response backend
-    const res = NextResponse.json(response.data, { status: response.status });
+    const tokens = normalizeTokens(response.data);
+    const res = NextResponse.json(tokens, { status: response.status });
 
-    if (response.data.accessToken) {
-      res.cookies.set("access_token", response.data.accessToken, {
+    if (tokens.accessToken) {
+      res.cookies.set("access_token", tokens.accessToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
-        maxAge: response.data.expiresIn ?? 900, // 15 menit default
+        maxAge: tokens.expiresIn, // 15 menit default
         path: "/",
       });
     }
 
-    if (response.data.refreshToken) {
-      res.cookies.set("refresh_token", response.data.refreshToken, {
+    if (tokens.refreshToken) {
+      res.cookies.set("refresh_token", tokens.refreshToken, {
         httpOnly: true,
         secure: process.env.NODE_ENV === "production",
         sameSite: "lax",
@@ -58,13 +58,13 @@ export async function POST(request: NextRequest) {
     // Handle axios error response
     if (error && typeof error === "object" && "response" in error) {
       const axiosError = error as {
-        response?: { status: number; data: { error?: string; message?: string } };
+        response?: { status: number; data: unknown };
       };
       if (axiosError.response) {
         // Hapus cookie kalau refresh gagal
         const res = NextResponse.json(
           {
-            error: axiosError.response.data.message ?? axiosError.response.data.error ?? "Refresh token gagal",
+            error: backendErrorMessage(axiosError.response.data) ?? "Refresh token gagal",
             statusCode: axiosError.response.status,
           },
           { status: axiosError.response.status },

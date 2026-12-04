@@ -18,6 +18,7 @@ const TAB_MAP: Record<string, NavTabId> = {
   "/home/leaderboard": "skor",
   "/home/toko": "toko",
   "/home/profil": "profil",
+  "/home/chat": "chat",
 };
 
 /**

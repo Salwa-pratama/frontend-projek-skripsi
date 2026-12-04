@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 
-export type NavTabId = "belajar" | "misi" | "skor" | "toko" | "profil";
+export type NavTabId = "belajar" | "misi" | "skor" | "toko" | "profil" | "chat";
 
 export type NavItem = {
   id: NavTabId;
@@ -44,6 +44,12 @@ export const NAV_ITEMS: NavItem[] = [
     label: "PROFIL",
     href: "/home/profil",
     icon: "account_circle",
+  },
+  {
+    id: "chat",
+    label: "CHAT AI",
+    href: "/home/chat",
+    icon: "smart_toy",
   },
 ];
 
@@ -91,6 +97,7 @@ export function AppBottomNav({
     skor: null,
     toko: null,
     profil: null,
+    chat: null,
   });
 
   const updatePillPosition = useCallback(() => {
