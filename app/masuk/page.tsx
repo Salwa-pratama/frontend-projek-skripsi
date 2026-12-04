@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AuthFooterLinks } from "@/components/auth/auth-footer-links";
 import { AuthShell } from "@/components/auth/auth-shell";
-import { LoginPanel } from "@/components/auth/login-panel";
+import { LoginPanelSuspense } from "@/components/auth/login-panel-wrapper";
 import { StreakBanner } from "@/components/auth/streak-banner";
 import { curriculum } from "@/lib/curriculum";
 
@@ -18,7 +18,7 @@ export default function MasukPage() {
   return (
     <AuthShell>
       <StreakBanner />
-      <LoginPanel pythonLabel={pythonLabel} />
+      <LoginPanelSuspense pythonLabel={pythonLabel} />
 
       <div className="mt-space-lg flex flex-col items-center gap-space-sm text-center">
         <p className="text-body-md text-on-surface-variant">

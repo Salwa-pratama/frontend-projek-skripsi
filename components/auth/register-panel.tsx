@@ -1,128 +1,127 @@
 "use client";
 
-import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { cn } from "@/lib/utils";
 import { AuthBackLink } from "./auth-back-link";
 import { AuthDivider } from "./auth-divider";
 import { AuthField } from "./auth-field";
 import { AuthNotice } from "./auth-notice";
 import { PasswordField } from "./password-field";
-import { SsoButtons } from "./sso-buttons";
+import { useRegister } from "@/modules/auth/hooks";
+import { useInvalidateAuth } from "@/modules/auth/hooks";
+import { getAuthErrorMessage } from "@/modules/auth/services";
+import { NPM_PATTERN, PASSWORD_MIN_LENGTH } from "@/modules/auth/types";
 
-type SkillValue = "beginner" | "some" | "refresh";
-
-type SkillLevel = {
-  value: SkillValue;
-  title: string;
-  description: string;
-  icon: string;
-  tone: string;
+type RegisterPanelProps = {
+  callbackUrl: string;
+  router: ReturnType<typeof useRouter>;
 };
 
-const skillLevels: SkillLevel[] = [
-  {
-    value: "beginner",
-    title: "Baru Mulai",
-    description: "Pemula tanpa latar koding",
-    icon: "school",
-    tone: "text-primary",
-  },
-  {
-    value: "some",
-    title: "Pernah Coba",
-    description: "Tahu print & variabel dasar",
-    icon: "code_blocks",
-    tone: "text-tertiary",
-  },
-  {
-    value: "refresh",
-    title: "Menengah",
-    description: "Asah logika & syntax refresh",
-    icon: "bolt",
-    tone: "text-secondary",
-  },
-];
-
-const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,20}$/;
-
-/** Kartu pendaftaran: SSO demo, form manual, dan pemilihan level. */
-export function RegisterPanel() {
+/** Kartu pendaftaran mahasiswa: form NPM, email, nama lengkap, kelas, password. */
+export function RegisterPanel({ callbackUrl, router }: RegisterPanelProps) {
   const [notice, setNotice] = useState<string | null>(null);
-  const [username, setUsername] = useState("");
-  const [skill, setSkill] = useState<SkillValue>("beginner");
+  const [isLoading, setIsLoading] = useState(false);
+  const [npm, setNpm] = useState("");
   const [accepted, setAccepted] = useState(false);
 
-  const trimmedUsername = username.trim();
-  const usernameValid = USERNAME_PATTERN.test(trimmedUsername);
+  const trimmedNpm = npm.trim();
+  const npmValid = NPM_PATTERN.test(trimmedNpm);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const { mutateAsync: register } = useRegister();
+  const { invalidateMe } = useInvalidateAuth();
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice(
-      "Form demo — pendaftaran belum tersambung ke backend. Data tidak dikirim.",
-    );
+    setNotice(null);
+    setIsLoading(true);
+
+    const formData = new FormData(event.currentTarget);
+    const name = formData.get("name") as string;
+    const email = formData.get("email") as string;
+    const password = formData.get("password") as string;
+    const kelas = formData.get("kelas") as string;
+
+    // Validasi NPM
+    if (!npmValid) {
+      setNotice("NPM harus 8–12 digit angka");
+      setIsLoading(false);
+      return;
+    }
+
+    // Validasi password
+    if (password.length < PASSWORD_MIN_LENGTH) {
+      setNotice(`Kata sandi minimal ${PASSWORD_MIN_LENGTH} karakter`);
+      setIsLoading(false);
+      return;
+    }
+
+    // Validasi terms
+    if (!accepted) {
+      setNotice("Harus menyetujui Syarat & Ketentuan");
+      setIsLoading(false);
+      return;
+    }
+
+    try {
+      await register({ npm: trimmedNpm, email, name, kelas, password });
+      // Tokens handled by httpOnly cookies via backend
+      invalidateMe();
+      router.push(callbackUrl);
+      router.refresh();
+    } catch (error) {
+      setNotice(getAuthErrorMessage(error));
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
     <section className="flex w-full flex-col gap-space-md rounded-2xl bg-surface-container p-space-md shadow-tactile-lg sm:p-space-lg">
-      <SsoButtons
-        mode="register"
-        onUnavailable={(provider) =>
-          setNotice(`${provider} belum tersedia di demo ini.`)
-        }
-      />
-
-      <AuthDivider>atau daftar manual</AuthDivider>
+      <AuthDivider>Daftar Akun Mahasiswa</AuthDivider>
 
       <form className="flex flex-col gap-space-md" onSubmit={handleSubmit}>
-        <div className="grid grid-cols-1 gap-space-md sm:grid-cols-2">
-          <AuthField
-            label="Nama Lengkap"
-            icon="person"
-            id="register-name"
-            name="name"
-            type="text"
-            placeholder="Nama kamu"
-            autoComplete="name"
-            required
-          />
+        <AuthField
+          label="NPM (Nomor Pokok Mahasiswa)"
+          icon="badge"
+          id="register-npm"
+          name="npm"
+          type="text"
+          placeholder="Contoh: 12345678"
+          autoComplete="off"
+          spellCheck={false}
+          value={npm}
+          onChange={(event) => setNpm(event.target.value)}
+          hint={
+            trimmedNpm
+              ? npmValid
+                ? "Format NPM valid"
+                : "Harus 8–12 digit angka"
+              : "Masukkan NPM kamu"
+          }
+          hintTone={
+            trimmedNpm ? (npmValid ? "tertiary" : "error") : "muted"
+          }
+          trailing={
+            npmValid ? (
+              <Icon name="verified" className="text-[20px] text-tertiary" />
+            ) : undefined
+          }
+          required
+        />
 
-          <AuthField
-            label="Username Koder"
-            icon="alternate_email"
-            id="register-username"
-            name="username"
-            type="text"
-            placeholder="username_py"
-            autoComplete="username"
-            autoCapitalize="none"
-            spellCheck={false}
-            minLength={3}
-            maxLength={20}
-            pattern="[A-Za-z0-9_]{3,20}"
-            title="Gunakan 3–20 karakter: huruf, angka, atau garis bawah."
-            value={username}
-            onChange={(event) => setUsername(event.target.value)}
-            hint={
-              trimmedUsername
-                ? usernameValid
-                  ? "Format valid"
-                  : "3–20 huruf, angka, _"
-                : "Min. 3 karakter"
-            }
-            hintTone={
-              trimmedUsername ? (usernameValid ? "tertiary" : "error") : "muted"
-            }
-            trailing={
-              usernameValid ? (
-                <Icon name="verified" className="text-[20px] text-tertiary" />
-              ) : undefined
-            }
-            required
-          />
-        </div>
+        <AuthField
+          label="Nama Lengkap"
+          icon="person"
+          id="register-name"
+          name="name"
+          type="text"
+          placeholder="Nama lengkap sesuai KTM"
+          autoComplete="name"
+          required
+        />
 
         <AuthField
           label="Email Aktif"
@@ -130,8 +129,19 @@ export function RegisterPanel() {
           id="register-email"
           name="email"
           type="email"
-          placeholder="nama@email.com"
+          placeholder="[EMAIL_2]"
           autoComplete="email"
+          required
+        />
+
+        <AuthField
+          label="Kelas"
+          icon="groups"
+          id="register-kelas"
+          name="kelas"
+          type="text"
+          placeholder="Contoh: TI-2A / IF-3B"
+          autoComplete="off"
           required
         />
 
@@ -141,70 +151,9 @@ export function RegisterPanel() {
           label="Kata Sandi"
           placeholder="Kombinasi huruf, angka, simbol"
           autoComplete="new-password"
-          minLength={8}
+          minLength={PASSWORD_MIN_LENGTH}
           showStrength
         />
-
-        <fieldset className="mt-1 flex flex-col gap-space-xs">
-          <legend className="flex items-center gap-1.5 text-body-md font-bold text-on-surface">
-            <Icon
-              name="trending_up"
-              className="text-[16px] text-on-surface-variant"
-            />
-            Tingkat Kemampuan Python Saat Ini
-          </legend>
-
-          <div className="grid grid-cols-1 gap-space-sm pt-1 sm:grid-cols-3">
-            {skillLevels.map((level) => {
-              const selected = skill === level.value;
-
-              return (
-                <label
-                  key={level.value}
-                  className={cn(
-                    "relative flex cursor-pointer flex-col rounded-lg p-space-sm shadow-tactile-sm transition-colors",
-                    selected
-                      ? "bg-surface-container-highest ring-2 ring-primary"
-                      : "bg-surface-container-high hover:bg-surface-container-highest",
-                  )}
-                >
-                  <input
-                    type="radio"
-                    name="skill"
-                    value={level.value}
-                    checked={selected}
-                    onChange={() => setSkill(level.value)}
-                    className="sr-only"
-                  />
-                  <span className="mb-1 flex items-center justify-between">
-                    <Icon
-                      name={level.icon}
-                      className={cn("text-[20px]", level.tone)}
-                    />
-                    <span
-                      className={cn(
-                        "flex h-4 w-4 items-center justify-center rounded-full",
-                        selected
-                          ? "bg-primary text-on-primary"
-                          : "bg-surface-container",
-                      )}
-                    >
-                      {selected ? (
-                        <Icon name="check" className="text-[12px]" />
-                      ) : null}
-                    </span>
-                  </span>
-                  <span className="text-body-md font-bold text-on-surface">
-                    {level.title}
-                  </span>
-                  <span className="mt-0.5 text-body-sm text-on-surface-variant">
-                    {level.description}
-                  </span>
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
 
         <div className="mt-space-xs flex items-start gap-space-sm">
           <input
@@ -250,12 +199,40 @@ export function RegisterPanel() {
           </label>
         </div>
 
-        <Button type="submit" size="lg" className="w-full">
-          <Icon
-            name="rocket_launch"
-            className="text-[22px] transition-transform group-hover:-rotate-12"
-          />
-          <span>Daftar & Mulai Belajar Gratis</span>
+        <Button type="submit" size="lg" className="w-full" disabled={isLoading}>
+          {isLoading ? (
+            <>
+              <svg
+                className="mr-2 h-5 w-5 animate-spin"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                />
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                />
+              </svg>
+              Mendaftar...
+            </>
+          ) : (
+            <>
+              <Icon
+                name="rocket_launch"
+                className="text-[22px] transition-transform group-hover:-rotate-12"
+              />
+              <span>Daftar & Mulai Belajar Gratis</span>
+            </>
+          )}
         </Button>
 
         {notice ? <AuthNotice>{notice}</AuthNotice> : null}

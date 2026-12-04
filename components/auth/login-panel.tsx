@@ -1,27 +1,50 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
-import { AuthDivider } from "./auth-divider";
 import { AuthField } from "./auth-field";
 import { AuthNotice } from "./auth-notice";
 import { PasswordField } from "./password-field";
-import { SsoButtons } from "./sso-buttons";
+import { useLogin } from "@/modules/auth/hooks";
+import { useInvalidateAuth } from "@/modules/auth/hooks";
+import { getAuthErrorMessage } from "@/modules/auth/services";
 
 type LoginPanelProps = {
   pythonLabel: string;
+  callbackUrl: string;
+  router: ReturnType<typeof useRouter>;
 };
 
-/** Kartu login: brand crest, SSO demo, dan form email/username. */
-export function LoginPanel({ pythonLabel }: LoginPanelProps) {
+/** Kartu login: brand crest, form email/NPM & password. */
+export function LoginPanel({ pythonLabel, callbackUrl, router }: LoginPanelProps) {
   const [notice, setNotice] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  const { mutateAsync: login } = useLogin();
+  const { invalidateMe } = useInvalidateAuth();
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice(
-      "Form demo — autentikasi belum tersambung ke backend. UI siap dihubungkan ke API.",
-    );
+    setNotice(null);
+    setIsLoading(true);
+
+    const formData = new FormData(event.currentTarget);
+    const identifier = formData.get("identifier") as string;
+    const password = formData.get("password") as string;
+
+    try {
+      await login({ identifier, password });
+      // Tokens handled by httpOnly cookies via backend
+      invalidateMe();
+      router.push(callbackUrl);
+      router.refresh();
+    } catch (error) {
+      setNotice(getAuthErrorMessage(error));
+    } finally {
+      setIsLoading(false);
+    }
   }
 
   return (
@@ -56,22 +79,13 @@ export function LoginPanel({ pythonLabel }: LoginPanelProps) {
       </div>
 
       <form className="flex flex-col gap-space-md" onSubmit={handleSubmit}>
-        <SsoButtons
-          mode="login"
-          onUnavailable={(provider) =>
-            setNotice(`${provider} belum tersedia di demo ini.`)
-          }
-        />
-
-        <AuthDivider>atau masuk dengan email</AuthDivider>
-
         <AuthField
-          label="Email atau Username Koder"
+          label="Email atau NPM"
           icon="mail"
           id="login-identifier"
           name="identifier"
           type="text"
-          placeholder="nama@email.com atau username"
+          placeholder="[EMAIL_2] atau 12345678"
           autoComplete="username"
           hint="str"
           hintTone="primary"
@@ -109,12 +123,40 @@ export function LoginPanel({ pythonLabel }: LoginPanelProps) {
           </button>
         </div>
 
-        <Button type="submit" size="lg" className="mt-space-xs w-full">
-          <span>Masuk ke Arena Koding</span>
-          <Icon
-            name="arrow_forward"
-            className="text-[22px] transition-transform group-hover:translate-x-1"
-          />
+        <Button type="submit" size="lg" className="mt-space-xs w-full" disabled={isLoading}>
+          {isLoading ? (
+            <>
+              <svg
+                className="mr-2 h-5 w-5 animate-spin"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                />
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                />
+              </svg>
+              Masuk...
+            </>
+          ) : (
+            <>
+              <span>Masuk ke Arena Koding</span>
+              <Icon
+                name="arrow_forward"
+                className="text-[22px] transition-transform group-hover:translate-x-1"
+              />
+            </>
+          )}
         </Button>
 
         {notice ? <AuthNotice>{notice}</AuthNotice> : null}

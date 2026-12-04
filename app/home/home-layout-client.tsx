@@ -10,6 +10,7 @@ import {
 } from "@/components/dashboard/app-bottom-nav";
 import { WorkspaceSlider } from "@/components/dashboard/workspace-slider";
 import { DashboardLayoutContext } from "@/components/dashboard/dashboard-shell";
+import { AuthGuard } from "@/components/auth/auth-guard";
 
 const TAB_MAP: Record<string, NavTabId> = {
   "/home": "belajar",
@@ -26,6 +27,7 @@ const TAB_MAP: Record<string, NavTabId> = {
  * 2. Header HUD yang tetap stabil di atas.
  * 3. Kanvas WorkspaceSlider 5-Panel dengan interaksi drag 1:1 real-time ala macOS/Ubuntu.
  * 4. Pengecualian otomatis untuk halaman workspace fullscreen (`/home/masuk-materi` dan `/home/studi-kasus`).
+ * 5. AuthGuard untuk memvalidasi sesi user via /auth/me.
  */
 export function HomeLayoutClient({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -45,41 +47,47 @@ export function HomeLayoutClient({ children }: { children: ReactNode }) {
 
   // Jika berada di rute workspace fullscreen (masuk-materi, studi-kasus, dsb.)
   if (!isTabRoute || !routeTab) {
-    return <>{children}</>;
+    return (
+      <AuthGuard>
+        <>{children}</>
+      </AuthGuard>
+    );
   }
 
   return (
-    <DashboardLayoutContext.Provider value={true}>
-      <div className="relative flex min-h-screen flex-col bg-surface font-sans text-on-surface">
-        {/* Ambient background glows */}
-        <div className="pointer-events-none fixed -left-32 top-10 h-96 w-96 rounded-full bg-primary/5 blur-[120px]" />
-        <div className="pointer-events-none fixed -right-32 top-40 h-96 w-96 rounded-full bg-secondary/5 blur-[120px]" />
+    <AuthGuard>
+      <DashboardLayoutContext.Provider value={true}>
+        <div className="relative flex min-h-screen flex-col bg-surface font-sans text-on-surface">
+          {/* Ambient background glows */}
+          <div className="pointer-events-none fixed -left-32 top-10 h-96 w-96 rounded-full bg-primary/5 blur-[120px]" />
+          <div className="pointer-events-none fixed -right-32 top-40 h-96 w-96 rounded-full bg-secondary/5 blur-[120px]" />
 
-        {/* Persistent Top Header HUD */}
-        <AppHeader />
+          {/* Persistent Top Header HUD */}
+          <AppHeader />
 
-        {/* Main Workspace Slider Kanvas Horizontal 1:1 Drag Tracking - Full Screen Edge-to-Edge */}
-        <main className="relative z-10 flex w-full flex-1 flex-col overflow-x-hidden pt-20 pb-44">
-          <WorkspaceSlider
-            currentTab={activeTab}
-            onTabChange={(newTab) => {
-              setActiveTab(newTab);
+          {/* Main Workspace Slider Kanvas Horizontal 1:1 Drag Tracking - Full Screen Edge-to-Edge */}
+          <main className="relative z-10 flex w-full flex-1 flex-col overflow-x-hidden pt-20 pb-44">
+            <WorkspaceSlider
+              currentTab={activeTab}
+              onTabChange={(newTab) => {
+                setActiveTab(newTab);
+              }}
+            />
+            {/* Children diserap Next.js layout tanpa duplikasi visual */}
+            <div className="hidden" aria-hidden="true">
+              {children}
+            </div>
+          </main>
+
+          {/* Persistent Floating Bottom Dock dengan Kapsul Indikator Geser */}
+          <AppBottomNav
+            current={activeTab}
+            onTabChange={(clickedTab) => {
+              setActiveTab(clickedTab);
             }}
           />
-          {/* Children diserap Next.js layout tanpa duplikasi visual */}
-          <div className="hidden" aria-hidden="true">
-            {children}
-          </div>
-        </main>
-
-        {/* Persistent Floating Bottom Dock dengan Kapsul Indikator Geser */}
-        <AppBottomNav
-          current={activeTab}
-          onTabChange={(clickedTab) => {
-            setActiveTab(clickedTab);
-          }}
-        />
-      </div>
-    </DashboardLayoutContext.Provider>
+        </div>
+      </DashboardLayoutContext.Provider>
+    </AuthGuard>
   );
 }
