@@ -7,6 +7,8 @@ import { backendBaseUrl } from "@/lib/backend-auth";
  * Backend yang menjalankan AST analysis + sandbox subprocess.
  * Data penilaian (requiredNodes / expectedOutputSnippet) diambil dari
  * quest backend berdasarkan `chapterSlug`, bukan dari client.
+ *
+ * Menangani 403 no_hearts: backend mengembalikan { error: "no_hearts", ... }
  */
 export async function POST(request: NextRequest) {
   const accessToken =
@@ -93,6 +95,11 @@ export async function POST(request: NextRequest) {
       res.cookies.delete("access_token");
       res.cookies.delete("refresh_token");
       return res;
+    }
+
+    // Handle 403 no_hearts - forward the response so client can show dialog
+    if (upstream.status === 403) {
+      return NextResponse.json(data, { status: 403 });
     }
 
     return NextResponse.json(data, { status: upstream.status });

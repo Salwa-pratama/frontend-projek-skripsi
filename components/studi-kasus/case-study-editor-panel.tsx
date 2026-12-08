@@ -9,8 +9,9 @@ type CaseStudyEditorPanelProps = {
   onRun: () => void;
   isExecuting?: boolean;
   terminalOutput: string;
-  isSuccess?: boolean;
+  isSuccess?: true | false | null; // true = success, false = error, null = initial/neutral
   execTime?: number;
+  feedback?: string; // backend feedback message (replaces hardcoded "3/3 TEST CASES PASSED")
   onClearTerminal: () => void;
 };
 
@@ -31,8 +32,9 @@ export function CaseStudyEditorPanel({
   onRun,
   isExecuting = false,
   terminalOutput,
-  isSuccess = true,
-  execTime = 0.12,
+  isSuccess = null,
+  execTime = 0,
+  feedback = "",
   onClearTerminal,
 }: CaseStudyEditorPanelProps) {
   const [activeFile, setActiveFile] = useState("main.py");
@@ -195,12 +197,18 @@ export function CaseStudyEditorPanel({
 
             <span
               className={`rounded px-1.5 py-0.2 font-sans text-[10px] font-bold ${
-                isSuccess
+                isSuccess === true
                   ? "bg-tertiary-container/30 text-tertiary"
-                  : "bg-error/20 text-error"
+                  : isSuccess === false
+                    ? "bg-error/20 text-error"
+                    : "bg-outline/20 text-outline"
               }`}
             >
-              {isSuccess ? "● Ready / Sukses" : "● Error"}
+              {isSuccess === true
+                ? "● Sukses"
+                : isSuccess === false
+                  ? "● Error"
+                  : "● Siap"}
             </span>
           </button>
 
@@ -241,21 +249,17 @@ export function CaseStudyEditorPanel({
           <div className="flex max-h-[220px] flex-col justify-between overflow-y-auto bg-surface-container-lowest p-3 font-mono text-xs">
             <div className="space-y-1">
               <div className="text-outline">&gt;&gt;&gt; python main.py</div>
-              <div className="text-tertiary">
-                [INFO] Menginisialisasi modul transaksi Warung Bu Sri...
-              </div>
 
               {/* Output Struk */}
               <div className="whitespace-pre-wrap font-semibold text-on-surface">
                 {terminalOutput}
               </div>
 
-              {/* Status Test Cases Passed */}
-              {isSuccess && (
+              {/* Backend feedback - only show on explicit success */}
+              {isSuccess === true && feedback && (
                 <div className="pt-2">
-                  <span className="inline-block rounded bg-secondary-container/20 px-2 py-1 font-mono text-xs font-bold text-secondary">
-                    === 3/3 TEST CASES PASSED: Perhitungan Diskon &amp;
-                    Kembalian 100% Sesuai! ===
+                  <span className="inline-block rounded bg-secondary-container/20 px-2 py-1 font-mono text-xs font-bold text-secondary whitespace-pre-wrap">
+                    {feedback}
                   </span>
                 </div>
               )}

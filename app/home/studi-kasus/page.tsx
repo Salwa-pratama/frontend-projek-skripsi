@@ -1,11 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { useQueryClient } from "@tanstack/react-query";
 import { StudiKasusHeader } from "@/components/studi-kasus/studi-kasus-header";
 import { CaseStudyBriefPanel } from "@/components/studi-kasus/case-study-brief-panel";
 import { CaseStudyEditorPanel } from "@/components/studi-kasus/case-study-editor-panel";
 import { PybotAssistant } from "@/components/studi-kasus/pybot-assistant";
 import { SolutionModal } from "@/components/studi-kasus/solution-modal";
+import { NoHeartsDialog } from "@/components/studi-kasus/no-hearts-dialog";
+import { heartsKeys } from "@/modules/gamification/features/hearts/hooks/hearts.keys";
 
 const DEFAULT_CODE = `# PyQuest Latihan 03: Kasir Warung Bu Sri
 total_belanja = 75000
@@ -27,24 +31,22 @@ print(f"Total Bayar   : Rp {int(total_akhir):,}")
 print(f"Uang Diterima : Rp {int(uang_bayar):,}")
 print(f"Kembalian     : Rp {int(uang_kembalian):,}")`;
 
-const DEFAULT_STDOUT = `Total Belanja : Rp 75.000
-Diskon Didapat: Rp 7.500 (10%)
-Total Bayar   : Rp 67.500
-Uang Diterima : Rp 100.000
-Kembalian     : Rp 32.500`;
-
 /**
  * Halaman Mengerjakan Studi Kasus: "Kalkulator Kasir Warung Pintar"
  * Rute: /home/studi-kasus
  * Layout Full Screen Edge-to-Edge tanpa scroll vertikal desktop.
  */
 export default function StudiKasusPage() {
+  const router = useRouter();
+  const queryClient = useQueryClient();
   const [code, setCode] = useState(DEFAULT_CODE);
-  const [terminalOutput, setTerminalOutput] = useState(DEFAULT_STDOUT);
+  const [terminalOutput, setTerminalOutput] = useState("");
   const [isExecuting, setIsExecuting] = useState(false);
-  const [execTime, setExecTime] = useState(0.12);
-  const [isSuccess, setIsSuccess] = useState(true);
+  const [execTime, setExecTime] = useState(0);
+  const [isSuccess, setIsSuccess] = useState<true | false | null>(null);
+  const [feedback, setFeedback] = useState("");
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [noHeartsOpen, setNoHeartsOpen] = useState(false);
 
   async function handleRunCode() {
     setIsExecuting(true);
@@ -67,19 +69,34 @@ export default function StudiKasusPage() {
 
       if (res.ok) {
         const data = await res.json();
-        const output =
-          data.stdout?.trim() || data.stderr?.trim() || DEFAULT_STDOUT;
+        const output = data.stdout?.trim() || data.stderr?.trim() || "";
         setTerminalOutput(output);
-        setIsSuccess(!data.stderr && data.success !== false);
+        setIsSuccess(Boolean(data.passed));
+        setFeedback(data.feedback || "");
+        // Invalidate hearts query so HUD updates immediately after run
+        queryClient.invalidateQueries({ queryKey: heartsKeys.all });
+      } else if (res.status === 403) {
+        // Handle 403 no_hearts
+        const data = await res.json();
+        if (data?.error?.code === "no_hearts") {
+          setNoHeartsOpen(true);
+        } else {
+          setTerminalOutput(data?.error?.message || "Gagal menjalankan kode");
+          setIsSuccess(false);
+          setFeedback("");
+        }
       } else {
-        throw new Error("Runner API fallback");
+        const data = await res.json().catch(() => ({}));
+        setTerminalOutput(data?.error?.message || `HTTP ${res.status}: Gagal menjalankan kode`);
+        setIsSuccess(false);
+        setFeedback("");
       }
-    } catch {
-      // Fallback simulasi parsing lokal
-      const elapsed = Number((0.09 + Math.random() * 0.06).toFixed(2));
-      setExecTime(elapsed);
-      setTerminalOutput(DEFAULT_STDOUT);
-      setIsSuccess(true);
+    } catch (err: unknown) {
+      // Network error or unexpected error - NO fallback fake output
+      const errorMessage = err instanceof Error ? err.message : "Terjadi kesalahan jaringan";
+      setTerminalOutput(errorMessage);
+      setIsSuccess(false);
+      setFeedback("");
     } finally {
       setIsExecuting(false);
     }
@@ -87,13 +104,22 @@ export default function StudiKasusPage() {
 
   function handleResetCode() {
     setCode(DEFAULT_CODE);
-    setTerminalOutput(DEFAULT_STDOUT);
-    setIsSuccess(true);
+    setTerminalOutput("");
+    setIsSuccess(null);
+    setFeedback("");
   }
 
   function handleSubmitSolution() {
     handleRunCode();
     setIsModalOpen(true);
+  }
+
+  function handleNoHeartsClose() {
+    setNoHeartsOpen(false);
+  }
+
+  function handleNoHeartsGoToStore() {
+    router.push("/home/toko");
   }
 
   return (
@@ -129,6 +155,7 @@ export default function StudiKasusPage() {
             terminalOutput={terminalOutput}
             isSuccess={isSuccess}
             execTime={execTime}
+            feedback={feedback}
             onClearTerminal={() => setTerminalOutput("")}
           />
         </div>
@@ -144,6 +171,13 @@ export default function StudiKasusPage() {
         nextHref="/home/misi"
         earnedXp={50}
         badgeName="Pedagang Kode"
+      />
+
+      {/* No Hearts Dialog */}
+      <NoHeartsDialog
+        isOpen={noHeartsOpen}
+        onClose={handleNoHeartsClose}
+        onGoToStore={handleNoHeartsGoToStore}
       />
     </div>
   );

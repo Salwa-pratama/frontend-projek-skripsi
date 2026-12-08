@@ -4,52 +4,6 @@ import { Icon } from "@/components/ui/icon";
 import { useBadges } from "@/modules/gamification/features/achievements/hooks/queries/useBadges";
 import type { UIBadge } from "@/modules/gamification/features/achievements/types/achievement.types";
 
-/** Fallback mock data hanya untuk dev saat backend belum siap. */
-const fallbackBadges: UIBadge[] = [
-  {
-    id: "first_quest",
-    title: "Langkah Pertama",
-    description: "Selesaikan misi pertamamu dengan sempurna.",
-    icon: "flag",
-    tier: "bronze",
-    progress: 0,
-    total: 1,
-    progressPercent: 0,
-    unlocked: false,
-    unlockedAt: null,
-    badgeLabel: "0/1",
-    isLocked: true,
-  },
-  {
-    id: "streak_7",
-    title: "Streak 7 Hari",
-    description: "Jaga nyala api belajar selama seminggu penuh.",
-    icon: "local_fire_department",
-    tier: "silver",
-    progress: 0,
-    total: 7,
-    progressPercent: 0,
-    unlocked: false,
-    unlockedAt: null,
-    badgeLabel: "0/7",
-    isLocked: true,
-  },
-  {
-    id: "level_5",
-    title: "Level 5 Tercapai",
-    description: "Naik ke level 5 dan buktikan konsistensimu.",
-    icon: "emoji_events",
-    tier: "gold",
-    progress: 0,
-    total: 5,
-    progressPercent: 0,
-    unlocked: false,
-    unlockedAt: null,
-    badgeLabel: "0/5",
-    isLocked: true,
-  },
-];
-
 function getTierColor(tier: UIBadge["tier"]): { bg: string; icon: string; bar: string; badge: string } {
   switch (tier) {
     case "bronze":
@@ -87,16 +41,12 @@ function getLockedStyles() {
 }
 
 export function AchievementsCard() {
-  const { data: badges, isLoading, error } = useBadges();
+  const { data: badges, isLoading, error, refetch } = useBadges();
 
-  // Gunakan data API jika ada, fallback ke mock jika error/loading dan backend belum siap
-  const displayBadges = badges ?? fallbackBadges;
-  const isUsingFallback = !badges;
+  const completedCount = badges?.filter((b) => !b.isLocked).length ?? 0;
+  const totalCount = badges?.length ?? 0;
 
-  const completedCount = displayBadges.filter((b) => !b.isLocked).length;
-  const totalCount = displayBadges.length;
-
-  if (isLoading && !badges) {
+  if (isLoading) {
     return (
       <div className="bg-surface-container p-6 rounded-3xl shadow-[0_6px_0_0_#041015]">
         <div className="flex items-center justify-between mb-5">
@@ -111,10 +61,10 @@ export function AchievementsCard() {
           </span>
         </div>
         <div className="space-y-4">
-          {fallbackBadges.map((item) => (
-            <div key={item.id} className="p-3.5 rounded-2xl flex items-start gap-3.5 animate-pulse bg-surface-container-low">
+          {Array.from({ length: 3 }).map((_, i) => (
+            <div key={i} className="p-3.5 rounded-2xl flex items-start gap-3.5 animate-pulse bg-surface-container-low">
               <div className="w-12 h-12 rounded-2xl flex items-center justify-center flex-shrink-0 bg-surface-container-high">
-                <Icon name={item.icon} className="text-outline text-[26px]" />
+                <Icon name="military_tech" className="text-outline text-[26px]" />
               </div>
               <div className="flex-1 min-w-0">
                 <div className="h-5 w-3/4 bg-surface-container-high rounded animate-pulse" />
@@ -147,7 +97,39 @@ export function AchievementsCard() {
         <div className="text-center py-4 text-error">
           <p className="font-body-md">Gagal memuat lencana</p>
           <p className="font-body-sm text-on-surface-variant mt-1">
-            Silakan refresh halaman atau coba lagi nanti.
+            Silakan coba lagi.
+          </p>
+          <button
+            onClick={() => refetch()}
+            className="mt-4 rounded-xl border border-secondary bg-secondary px-4 py-2 font-sans text-label-badge font-bold uppercase tracking-wider text-on-secondary hover:bg-secondary/90"
+          >
+            Coba Lagi
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // No badges data from API (empty array)
+  if (!badges || badges.length === 0) {
+    return (
+      <div className="bg-surface-container p-6 rounded-3xl shadow-[0_6px_0_0_#041015]">
+        <div className="flex items-center justify-between mb-5">
+          <div className="flex items-center gap-2">
+            <Icon name="military_tech" className="text-secondary text-[22px]" />
+            <h2 className="font-headline-sm text-headline-sm text-on-surface">
+              Pencapaian &amp; Lencana
+            </h2>
+          </div>
+          <span className="font-label-counter text-xs text-tertiary">
+            0 / 0 Selesai
+          </span>
+        </div>
+        <div className="text-center py-8 text-on-surface-variant">
+          <Icon name="military_tech" className="text-[40px] mx-auto mb-3 opacity-50" />
+          <p className="font-sans text-body-md">Belum ada lencana tersedia</p>
+          <p className="mt-1 font-sans text-body-sm">
+            Lencana akan muncul saat kamu menyelesaikan misi dan naik level.
           </p>
         </div>
       </div>
@@ -169,7 +151,7 @@ export function AchievementsCard() {
       </div>
 
       <div className="space-y-4">
-        {displayBadges.map((item) => {
+        {badges.map((item) => {
           const tierColor = getTierColor(item.tier);
           const lockedStyles = getLockedStyles();
 
@@ -221,11 +203,6 @@ export function AchievementsCard() {
           );
         })}
       </div>
-      {isUsingFallback && (
-        <p className="mt-4 text-center font-body-xs text-outline">
-          Menampilkan data contoh (backend belum siap)
-        </p>
-      )}
     </div>
   );
 }

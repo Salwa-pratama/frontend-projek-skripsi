@@ -68,58 +68,42 @@ export function SectionLessonView({
 
       if (res.ok) {
         const data = await res.json();
-        const hasStdout = Boolean(data.stdout?.trim());
         setResult({
           stdout: data.stdout || "",
           stderr: data.stderr || "",
           isError: !data.success || Boolean(data.stderr),
           duration: elapsed,
-          isChallengePassed: Boolean(data.passed) || hasStdout,
+          isChallengePassed: Boolean(data.passed),
         });
-      } else {
-        throw new Error("Gagal mengeksekusi di runner API");
-      }
-    } catch {
-      // Evaluator sisi klien sederhana jika backend runner tidak tersedia.
-      const elapsed = Math.max(0.02, (performance.now() - startTime) / 1000);
-      const printRegex = /print\s*\((.*?)\)/g;
-      const outputs: string[] = [];
-      const variables: Record<string, string> = {};
-
-      for (const line of code.split("\n")) {
-        const varMatch = line.match(/^\s*([a-zA-Z_]\w*)\s*=\s*(.*)$/);
-        if (varMatch) {
-          let value = varMatch[2].trim();
-          if (
-            (value.startsWith('"') && value.endsWith('"')) ||
-            (value.startsWith("'") && value.endsWith("'"))
-          ) {
-            value = value.slice(1, -1);
-          }
-          variables[varMatch[1]] = value;
-        }
-      }
-
-      let match: RegExpExecArray | null;
-      while ((match = printRegex.exec(code)) !== null) {
-        const inside = match[1].trim();
-        if (variables[inside] !== undefined) {
-          outputs.push(variables[inside]);
-        } else if (
-          (inside.startsWith('"') && inside.endsWith('"')) ||
-          (inside.startsWith("'") && inside.endsWith("'"))
-        ) {
-          outputs.push(inside.slice(1, -1));
+      } else if (res.status === 403) {
+        const data = await res.json();
+        if (data?.error?.code === "no_hearts") {
+          setResult({
+            stdout: "",
+            stderr: "Nyawa habis! Beli isi ulang nyawa di Toko untuk melanjutkan.",
+            isError: true,
+            duration: elapsed,
+            isChallengePassed: false,
+          });
         } else {
-          outputs.push(inside);
+          setResult({
+            stdout: "",
+            stderr: data?.message || "Gagal mengeksekusi (403)",
+            isError: true,
+            duration: elapsed,
+            isChallengePassed: false,
+          });
         }
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setResult({
+          stdout: "",
+          stderr: data?.message || `Gagal mengeksekusi (HTTP ${res.status})`,
+          isError: true,
+          duration: elapsed,
+          isChallengePassed: false,
+        });
       }
-
-      setResult({
-        stdout: outputs.join("\n"),
-        duration: elapsed,
-        isChallengePassed: outputs.length > 0,
-      });
     } finally {
       setIsExecuting(false);
     }

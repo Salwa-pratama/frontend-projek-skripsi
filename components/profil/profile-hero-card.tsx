@@ -124,7 +124,7 @@ export function ProfileHeroCard({
               </span>
               <span className="flex items-center gap-1.5 rounded-full bg-tertiary/20 px-3 py-1 font-bold text-tertiary">
                 <Icon name="diamond" className="text-[16px]" />
-                <span>{profile.coins.toLocaleString("id-ID")} Koins</span>
+                <span>{profile.coins.toLocaleString("id-ID")} Koin</span>
               </span>
               <span className="flex items-center gap-1.5 rounded-full bg-primary/20 px-3 py-1 font-bold text-primary">
                 <Icon name="local_fire_department" filled className="text-[16px]" />

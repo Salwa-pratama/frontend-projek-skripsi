@@ -1,16 +1,16 @@
 import Link from "next/link";
 import { Icon } from "@/components/ui/icon";
 
-type FreeGemsTipCardProps = {
+type FreeKoinTipCardProps = {
   misiHref?: string;
 };
 
 /**
- * Kartu Tips Panduan Mendapatkan Permata (Gems) Gratis dengan tautan ke halaman Misi.
+ * Kartu Tips Panduan Mendapatkan Koin Gratis dengan tautan ke halaman Misi.
  */
-export function FreeGemsTipCard({
+export function FreeKoinTipCard({
   misiHref = "/home/misi",
-}: FreeGemsTipCardProps) {
+}: FreeKoinTipCardProps) {
   return (
     <section className="flex flex-col items-start justify-between gap-space-md rounded-2xl border border-surface-container-high/80 bg-surface-container p-space-md shadow-tactile sm:flex-row sm:items-center sm:p-space-lg">
       <div className="flex items-center gap-space-md">
@@ -24,7 +24,7 @@ export function FreeGemsTipCard({
 
         <div className="flex flex-col">
           <h3 className="font-sans text-headline-sm font-bold text-on-surface">
-            Cara Cepat Menambah Gems Gratis?
+            Cara Cepat Menambah Koin Gratis?
           </h3>
           <p className="max-w-2xl font-sans text-body-sm leading-relaxed text-on-surface-variant">
             Selesaikan misi harian di tab &quot;Misi&quot;, pertahankan streak 7
