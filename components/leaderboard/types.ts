@@ -23,4 +23,5 @@ export type PodiumWinner = {
   xp: number;
   streak?: number;
   avatarUrl?: string;
+  avatarInitials?: string;
 };

@@ -1,35 +1,31 @@
 import { Icon } from "@/components/ui/icon";
-import type { UserProfile } from "./types";
+import type { UIProfile } from "@/modules/gamification/features/profile/types/profile.types";
 
 type ProfileHeroCardProps = {
-  profile?: UserProfile;
+  profile?: UIProfile | null;
   onEditProfile?: () => void;
   onSettings?: () => void;
-};
-
-const defaultProfile: UserProfile = {
-  name: "Budi_Dev",
-  handle: "@budidev_py",
-  role: "Junior Pythoneer",
-  bio: "Sedang menaklukkan Python dasar menuju Data Science & AI. 🐍 while(!success) { code(); debug(); } Never stop debugging!",
-  level: 12,
-  vipBadge: "CYBER VIP",
-  joinedDate: "Bergabung Jan 2024",
-  location: "Bandung, Indonesia 🇮🇩",
-  followingCount: 42,
-  followersCount: 128,
-  verified: true,
 };
 
 /**
  * Kartu Identitas Profil Pengguna dengan Avatar Ber-Aura Holografis,
  * Level Badge, Bio Interaktif, dan Aksi Sunting Profil.
+ * Data datang dari backend via useProfile hook.
  */
 export function ProfileHeroCard({
-  profile = defaultProfile,
+  profile,
   onEditProfile,
   onSettings,
 }: ProfileHeroCardProps) {
+  // Fallback ke mock data hanya untuk fields yang tidak ada di backend
+  const displayName = profile?.name ?? "Budi_Dev";
+  const displayNpm = profile?.npm ?? "87654321";
+  const displayLevel = profile?.level ?? 1;
+  const displayAvatar = profile?.avatar;
+  const avatarIsUrl = Boolean(
+    displayAvatar && /^(https?:\/\/|data:image\/|\/)/.test(displayAvatar),
+  );
+
   return (
     <div className="relative overflow-hidden rounded-3xl border border-surface-container-high/80 bg-surface-container p-6 shadow-tactile sm:p-8">
       {/* Ambient Backdrop Glows */}
@@ -41,28 +37,34 @@ export function ProfileHeroCard({
         <div className="relative shrink-0">
           <div className="group relative flex h-28 w-28 items-center justify-center rounded-3xl border border-surface-container-high bg-surface-container-high p-1.5 shadow-tactile-md sm:h-32 sm:w-32">
             <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-tr from-surface-container-lowest to-surface-container-highest">
-              <Icon
-                name="smart_toy"
-                className="select-none text-[64px] text-tertiary sm:text-[76px]"
-              />
+              {avatarIsUrl ? (
+                <img
+                  src={displayAvatar}
+                  alt={displayName}
+                  className="h-full w-full object-cover rounded-2xl"
+                />
+              ) : displayAvatar ? (
+                <span className="font-sans text-[40px] font-black text-tertiary sm:text-[48px]">
+                  {displayAvatar}
+                </span>
+              ) : (
+                <Icon
+                  name="smart_toy"
+                  className="select-none text-[64px] text-tertiary sm:text-[76px]"
+                />
+              )}
 
               {/* Holographic Scanline Overlay */}
               <div className="pointer-events-none absolute inset-0 animate-pulse bg-gradient-to-b from-transparent via-tertiary/10 to-transparent" />
             </div>
 
-            {/* Equipped Avatar Accessory Tag */}
-            <div className="absolute -right-2 -top-3 flex items-center gap-1 rounded-full border border-[#504000] bg-secondary px-2.5 py-0.5 font-sans text-[11px] font-black text-on-secondary shadow-tactile-xs">
-              <Icon name="psychology" className="text-[14px]" />
-              <span>{profile.vipBadge}</span>
+            {/* Level Pill Badge */}
+            <div className="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-surface-container-high bg-surface-container-lowest px-3 py-1 shadow-tactile-xs">
+              <span className="h-2 w-2 animate-ping rounded-full bg-tertiary" />
+              <span className="font-mono text-xs font-bold text-tertiary">
+                LVL {displayLevel}
+              </span>
             </div>
-          </div>
-
-          {/* Level Pill Badge */}
-          <div className="absolute -bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-surface-container-high bg-surface-container-lowest px-3 py-1 shadow-tactile-xs">
-            <span className="h-2 w-2 animate-ping rounded-full bg-tertiary" />
-            <span className="font-mono text-xs font-bold text-tertiary">
-              LVL {profile.level}
-            </span>
           </div>
         </div>
 
@@ -72,20 +74,13 @@ export function ProfileHeroCard({
             <div>
               <div className="flex items-center justify-center gap-2 md:justify-start">
                 <h1 className="font-sans text-headline-lg font-black tracking-tight text-on-surface">
-                  {profile.name}
+                  {displayName}
                 </h1>
-                {profile.verified && (
-                  <Icon
-                    name="verified"
-                    filled
-                    className="text-[22px] text-tertiary"
-                  />
-                )}
               </div>
               <p className="font-mono text-code-md font-medium text-tertiary">
-                {profile.handle} •{" "}
+                {displayNpm} •{" "}
                 <span className="font-sans text-body-sm text-on-surface-variant">
-                  {profile.role}
+                  Mahasiswa
                 </span>
               </p>
             </div>
@@ -120,30 +115,29 @@ export function ProfileHeroCard({
             Never stop debugging!
           </p>
 
+          {/* XP & Coins Display */}
+          {profile && (
+            <div className="flex flex-wrap items-center justify-center gap-4 pt-2 font-sans text-body-sm text-on-surface-variant md:justify-start">
+              <span className="flex items-center gap-1.5 rounded-full bg-secondary/20 px-3 py-1 font-bold text-secondary">
+                <Icon name="bolt" className="text-[16px]" />
+                <span>{profile.xp.toLocaleString("id-ID")} XP</span>
+              </span>
+              <span className="flex items-center gap-1.5 rounded-full bg-tertiary/20 px-3 py-1 font-bold text-tertiary">
+                <Icon name="diamond" className="text-[16px]" />
+                <span>{profile.coins.toLocaleString("id-ID")} Koins</span>
+              </span>
+              <span className="flex items-center gap-1.5 rounded-full bg-primary/20 px-3 py-1 font-bold text-primary">
+                <Icon name="local_fire_department" filled className="text-[16px]" />
+                <span>{profile.streak} Hari Streak</span>
+              </span>
+            </div>
+          )}
+
           {/* Social Metas & Origins */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-2 font-sans text-body-sm text-on-surface-variant md:justify-start">
             <span className="flex items-center gap-1 text-on-surface">
-              <Icon
-                name="calendar_month"
-                className="text-[16px] text-secondary"
-              />
-              <span>{profile.joinedDate}</span>
-            </span>
-
-            <span className="flex items-center gap-1 text-on-surface">
-              <Icon name="pin_drop" className="text-[16px] text-error" />
-              <span>{profile.location}</span>
-            </span>
-
-            <span className="font-mono text-xs text-on-surface">
-              <strong className="font-bold text-primary">
-                {profile.followingCount}
-              </strong>{" "}
-              Mengikuti •{" "}
-              <strong className="font-bold text-primary">
-                {profile.followersCount}
-              </strong>{" "}
-              Pengikut
+              <Icon name="badge" className="text-[16px] text-secondary" />
+              <span>NPM: {displayNpm}</span>
             </span>
           </div>
         </div>

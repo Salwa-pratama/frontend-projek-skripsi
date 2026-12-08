@@ -1,59 +1,101 @@
 import { Icon } from "@/components/ui/icon";
-import type { UserStat } from "./types";
+import type { UIProfile } from "@/modules/gamification/features/profile/types/profile.types";
 
 type ProfileStatsGridProps = {
-  stats?: UserStat[];
+  profile?: UIProfile | null;
 };
-
-const defaultStats: UserStat[] = [
-  {
-    id: "streak",
-    label: "Streak Aktif",
-    value: "5 Hari",
-    subtext: "Pertahankan ritme harian!",
-    icon: "local_fire_department",
-    tone: "secondary",
-  },
-  {
-    id: "total-xp",
-    label: "Total XP",
-    value: "2.450",
-    subtext: "Top 5% PyJourney learner",
-    icon: "bolt",
-    tone: "tertiary",
-  },
-  {
-    id: "league",
-    label: "Liga Saat Ini",
-    value: "Divisi Emas",
-    subtext: "Peringkat #4 (Zona Aman)",
-    icon: "emoji_events",
-    tone: "secondary",
-  },
-  {
-    id: "scripts",
-    label: "Script Selesai",
-    value: "64 Script",
-    subtext: "Code Sandbox checked",
-    icon: "terminal",
-    tone: "primary",
-  },
-  {
-    id: "accuracy",
-    label: "Debugging Acc.",
-    value: "94.2%",
-    subtext: "Rasio error runtime rendah",
-    icon: "ads_click",
-    tone: "tertiary",
-  },
-];
 
 /**
  * Grid 5 Kartu Bento Statistik & Metrik Pembelajaran Pengguna.
+ * Data dihitung dari profil real (backend).
  */
-export function ProfileStatsGrid({
-  stats = defaultStats,
-}: ProfileStatsGridProps) {
+export function ProfileStatsGrid({ profile }: ProfileStatsGridProps) {
+  const stats = profile
+    ? [
+        {
+          id: "streak",
+          label: "Streak Aktif",
+          value: `${profile.streak} Hari`,
+          subtext: profile.streak >= 7 ? "Luar biasa! 🔥" : "Pertahankan ritme harian!",
+          icon: "local_fire_department",
+          tone: "secondary" as const,
+        },
+        {
+          id: "total-xp",
+          label: "Total XP",
+          value: profile.xp.toLocaleString("id-ID"),
+          subtext: `Level ${profile.level}: ${profile.levelTitle}`,
+          icon: "bolt",
+          tone: "tertiary" as const,
+        },
+        {
+          id: "coins",
+          label: "Python Coins",
+          value: profile.coins.toLocaleString("id-ID"),
+          subtext: "Tukar di Toko",
+          icon: "diamond",
+          tone: "primary" as const,
+        },
+        {
+          id: "level",
+          label: "Level Saat Ini",
+          value: `${profile.level}`,
+          subtext: profile.levelTitle,
+          icon: "emoji_events",
+          tone: "secondary" as const,
+        },
+        {
+          id: "badges",
+          label: "Lencana",
+          value: `${profile.badges.length}`,
+          subtext: profile.badges.length > 0 ? "Koleksi terbuka" : "Belum ada lencana",
+          icon: "badge",
+          tone: "tertiary" as const,
+        },
+      ]
+    : [
+        {
+          id: "streak",
+          label: "Streak Aktif",
+          value: "0 Hari",
+          subtext: "Mulai koding hari ini!",
+          icon: "local_fire_department",
+          tone: "secondary" as const,
+        },
+        {
+          id: "total-xp",
+          label: "Total XP",
+          value: "0",
+          subtext: "Level 1: Pemula",
+          icon: "bolt",
+          tone: "tertiary" as const,
+        },
+        {
+          id: "coins",
+          label: "Python Coins",
+          value: "0",
+          subtext: "Tukar di Toko",
+          icon: "diamond",
+          tone: "primary" as const,
+        },
+        {
+          id: "level",
+          label: "Level Saat Ini",
+          value: "1",
+          subtext: "Pemula",
+          icon: "emoji_events",
+          tone: "secondary" as const,
+        },
+        {
+          id: "badges",
+          label: "Lencana",
+          value: "0",
+          subtext: "Belum ada lencana",
+          icon: "badge",
+          tone: "tertiary" as const,
+        },
+      ];
+
   return (
     <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-5">
       {stats.map((stat, idx) => {

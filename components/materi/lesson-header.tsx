@@ -118,7 +118,7 @@ export function LessonHeader({
 
         {/* User Profile Avatar */}
         <Link
-          href="/profil"
+          href="/home/profil"
           aria-label="Profil Koder"
           className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-on-primary shadow-rim-primary transition-transform hover:-translate-y-0.5 active:translate-y-1 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:h-9 sm:w-9"
         >

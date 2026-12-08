@@ -80,7 +80,7 @@ export function PodiumSection({
                     unoptimized
                   />
                 ) : (
-                  <span className="font-bold text-on-surface">#2</span>
+                  <span className="font-bold text-on-surface">{second.avatarInitials ?? "#2"}</span>
                 )}
               </div>
               <div className="absolute -bottom-2 rounded-full border border-surface-container-high bg-outline px-2 py-0.5 font-sans text-body-sm font-black text-surface-container-lowest shadow-tactile-xs">
@@ -134,7 +134,7 @@ export function PodiumSection({
                     unoptimized
                   />
                 ) : (
-                  <span className="font-bold text-on-secondary">#1</span>
+                  <span className="font-bold text-on-secondary">{first.avatarInitials ?? "#1"}</span>
                 )}
               </div>
               <div className="absolute -bottom-2.5 rounded-full border border-secondary bg-secondary px-3 py-0.5 font-sans text-headline-sm font-black text-on-secondary shadow-tactile-xs">
@@ -191,7 +191,7 @@ export function PodiumSection({
                     unoptimized
                   />
                 ) : (
-                  <span className="font-bold text-on-surface">#3</span>
+                  <span className="font-bold text-on-surface">{third.avatarInitials ?? "#3"}</span>
                 )}
               </div>
               <div className="absolute -bottom-2 rounded-full border border-surface-container-high bg-on-secondary-fixed-variant px-2 py-0.5 font-sans text-body-sm font-black text-secondary-fixed shadow-tactile-xs">

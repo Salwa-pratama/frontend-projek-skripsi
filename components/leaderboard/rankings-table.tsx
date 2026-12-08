@@ -1,132 +1,20 @@
 import { Icon } from "@/components/ui/icon";
-import type { LeaderboardEntry } from "./types";
+import type { UILeaderboardEntry } from "@/modules/gamification/features/leaderboard/types/leaderboard.types";
 
 type RankingsTableProps = {
-  promotionEntries: LeaderboardEntry[];
-  safeEntries: LeaderboardEntry[];
-  demotionEntries: LeaderboardEntry[];
+  promotionEntries: UILeaderboardEntry[];
+  safeEntries: UILeaderboardEntry[];
+  demotionEntries: UILeaderboardEntry[];
 };
 
 export const defaultLeaderboardData: {
-  promotionEntries: LeaderboardEntry[];
-  safeEntries: LeaderboardEntry[];
-  demotionEntries: LeaderboardEntry[];
+  promotionEntries: UILeaderboardEntry[];
+  safeEntries: UILeaderboardEntry[];
+  demotionEntries: UILeaderboardEntry[];
 } = {
-  promotionEntries: [
-    {
-      rank: 4,
-      name: "Kamu (Penjelajah)",
-      subtitle: "Unit 1: Sintaks Dasar & Variabel",
-      xp: 640,
-      streak: 5,
-      isUser: true,
-      trend: "up",
-      zone: "promotion",
-    },
-    {
-      rank: 5,
-      name: "Dimas_Array",
-      subtitle: "Selesai 18 Pelajaran",
-      tag: "Pandas Dev",
-      xp: 590,
-      avatarInitials: "DA",
-      trend: "up",
-      zone: "promotion",
-    },
-    {
-      rank: 6,
-      name: "Kartika_Loop",
-      subtitle: "Unit 2: Struktur Data",
-      streak: 9,
-      xp: 545,
-      avatarInitials: "KL",
-      avatarBg: "bg-secondary-container/40 text-secondary",
-      trend: "same",
-      zone: "promotion",
-    },
-    {
-      rank: 7,
-      name: "Fajar_Async",
-      subtitle: "Selesai 15 Pelajaran",
-      tag: "FastAPI Novice",
-      xp: 510,
-      avatarInitials: "FA",
-      trend: "up",
-      zone: "promotion",
-    },
-    {
-      rank: 8,
-      name: "Nadia_OOP",
-      subtitle: "Unit 1: Sintaks Dasar",
-      tag: "Py3.12",
-      xp: 480,
-      avatarInitials: "NO",
-      avatarBg: "bg-surface-container-highest text-primary",
-      trend: "down",
-      zone: "promotion",
-    },
-    {
-      rank: 9,
-      name: "Hendro_Pythonista",
-      subtitle: "Selesai 12 Pelajaran",
-      xp: 450,
-      avatarInitials: "HP",
-      trend: "same",
-      zone: "promotion",
-    },
-    {
-      rank: 10,
-      name: "Gilang_Script",
-      subtitle: "Unit 1: Sintaks Dasar",
-      tag: "Batas Lolos",
-      xp: 430,
-      avatarInitials: "GS",
-      avatarBg: "bg-surface-container-highest text-secondary",
-      trend: "up",
-      zone: "promotion",
-    },
-  ],
-  safeEntries: [
-    {
-      rank: 11,
-      name: "Taufiq_Byte",
-      subtitle: "-10 XP menuju zona promosi",
-      xp: 420,
-      avatarInitials: "TB",
-      trend: "down",
-      zone: "safe",
-    },
-    {
-      rank: 12,
-      name: "Mega_Lambda",
-      subtitle: "Selesai 10 Pelajaran",
-      xp: 395,
-      avatarInitials: "ML",
-      trend: "same",
-      zone: "safe",
-    },
-    {
-      rank: 13,
-      name: "Rafi_Kernel",
-      subtitle: "Streak 3",
-      xp: 360,
-      avatarInitials: "RK",
-      trend: "up",
-      zone: "safe",
-    },
-  ],
-  demotionEntries: [
-    {
-      rank: 28,
-      name: "Zulfi_Zero",
-      subtitle: "Tidak aktif 3 hari",
-      xp: 85,
-      avatarInitials: "ZZ",
-      avatarBg: "bg-surface-container-high text-error",
-      trend: "down",
-      zone: "demotion",
-    },
-  ],
+  promotionEntries: [],
+  safeEntries: [],
+  demotionEntries: [],
 };
 
 /**
@@ -149,6 +37,13 @@ export function RankingsTable({
     return <Icon name="remove" className="text-[14px] text-outline" />;
   }
 
+  function getAvatarBg(entry: UILeaderboardEntry): string {
+    if (entry.avatarBg) return entry.avatarBg;
+    if (entry.zone === "promotion") return "bg-tertiary/20 text-tertiary";
+    if (entry.zone === "demotion") return "bg-error/20 text-error";
+    return "bg-surface-container-highest text-tertiary";
+  }
+
   return (
     <section className="flex flex-col space-y-3">
       {/* 1. Header Zona Promosi */}
@@ -156,7 +51,7 @@ export function RankingsTable({
         <div className="flex items-center gap-2">
           <Icon name="arrow_upward" className="text-[20px] text-tertiary" />
           <span className="font-sans text-body-sm font-black uppercase tracking-wider text-tertiary">
-            ZONA PROMOSI (TOP 10 • MENUJU OBSIDIAN)
+            ZONA PROMOSI (TOP 33% • MENUJU DIVISI ATAS)
           </span>
         </div>
         <span className="font-sans text-[12px] text-on-surface-variant">
@@ -166,46 +61,73 @@ export function RankingsTable({
 
       {/* Baris Peringkat Zona Promosi */}
       <div className="flex flex-col gap-2.5">
-        {promotionEntries.map((entry) => {
-          if (entry.isUser) {
+        {promotionEntries.length > 0 ? (
+          promotionEntries.map((entry) => {
+            const isUser = entry.isUser ?? false;
             return (
               <div
                 key={entry.rank}
-                className="relative flex w-full items-center justify-between gap-space-sm overflow-hidden rounded-2xl border-2 border-primary/60 bg-surface-container-high p-space-md shadow-tactile-md"
+                className={`flex w-full items-center justify-between gap-space-sm rounded-2xl p-space-md shadow-tactile-xs transition-all hover:bg-surface-container-high/60 ${
+                  isUser
+                    ? "border-2 border-primary/60 bg-surface-container-high"
+                    : "border border-surface-container-high/60 bg-surface-container"
+                }`}
               >
-                {/* Highlight Glow Accent */}
-                <div className="absolute inset-y-0 left-0 w-2 bg-primary" />
+                {isUser && (
+                  <div className="absolute inset-y-0 left-0 w-2 bg-primary rounded-l-2xl" />
+                )}
 
-                <div className="flex min-w-0 items-center gap-space-sm pl-1 sm:gap-space-md">
+                <div className="flex min-w-0 items-center gap-space-sm sm:gap-space-md relative z-10">
                   {/* Nomor Rank */}
                   <div className="flex w-8 shrink-0 flex-col items-center justify-center text-center">
-                    <span className="font-sans text-headline-md font-black text-primary">
+                    <span
+                      className={`font-sans text-headline-md font-black ${
+                        isUser ? "text-primary" : entry.rank === 10 ? "text-tertiary" : "text-on-surface"
+                      }`}
+                    >
                       {entry.rank}
                     </span>
                     {renderTrendIcon(entry.trend)}
                   </div>
 
                   {/* Avatar User */}
-                  <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary shadow-tactile-xs">
-                    <Icon
-                      name="person"
-                      filled
-                      className="text-[24px] text-on-primary"
-                    />
-                    <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-tertiary font-bold text-[10px] text-on-tertiary">
-                      ✓
-                    </span>
+                  <div
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-bold shadow-tactile-xs ${
+                      isUser ? "bg-primary text-on-primary" : getAvatarBg(entry)
+                    }`}
+                  >
+                    {entry.avatarUrl ? (
+                      <img
+                        src={entry.avatarUrl}
+                        alt={entry.name}
+                        className="h-full w-full rounded-full object-cover"
+                      />
+                    ) : (
+                      entry.avatarInitials
+                    )}
+                    {isUser && (
+                      <span className="absolute -bottom-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-tertiary font-bold text-[10px] text-on-tertiary">
+                        ✓
+                      </span>
+                    )}
                   </div>
 
                   {/* Info User */}
                   <div className="flex min-w-0 flex-col">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="truncate font-sans text-body-lg font-black text-on-surface">
+                      <span className="truncate font-sans text-body-lg font-bold text-on-surface">
                         {entry.name}
                       </span>
-                      <span className="rounded bg-primary px-2 py-0.5 font-sans text-[10px] font-black uppercase text-on-primary">
-                        KAMU
-                      </span>
+                      {isUser && (
+                        <span className="rounded bg-primary px-2 py-0.5 font-sans text-[10px] font-black uppercase text-on-primary">
+                          KAMU
+                        </span>
+                      )}
+                      {entry.tag && (
+                        <span className="rounded bg-surface-container-high px-1.5 py-0.5 font-mono text-[10px] text-outline">
+                          {entry.tag}
+                        </span>
+                      )}
                       {entry.streak && (
                         <span className="flex items-center gap-1 rounded bg-surface-container-lowest px-1.5 py-0.2 font-mono text-[11px] text-secondary">
                           <Icon
@@ -218,7 +140,7 @@ export function RankingsTable({
                       )}
                     </div>
                     <span className="truncate font-sans text-[12px] text-tertiary">
-                      {entry.subtitle}
+                      {entry.subtitle ?? `Level ${entry.level}: ${entry.level_title}`}
                     </span>
                   </div>
                 </div>
@@ -226,8 +148,8 @@ export function RankingsTable({
                 {/* Counter XP */}
                 <div className="flex shrink-0 items-center gap-space-sm">
                   <div className="flex flex-col items-end">
-                    <span className="font-mono text-headline-md font-black text-secondary">
-                      {entry.xp}
+                    <span className="font-mono text-headline-md font-bold text-on-surface">
+                      {entry.focus_xp.toLocaleString("id-ID")}
                     </span>
                     <span className="font-mono text-[11px] font-bold uppercase text-on-surface-variant">
                       XP
@@ -240,67 +162,12 @@ export function RankingsTable({
                 </div>
               </div>
             );
-          }
-
-          return (
-            <div
-              key={entry.rank}
-              className="flex w-full items-center justify-between gap-space-sm rounded-2xl border border-surface-container-high/60 bg-surface-container p-space-md shadow-tactile-xs transition-all hover:bg-surface-container-high/60"
-            >
-              <div className="flex min-w-0 items-center gap-space-sm sm:gap-space-md">
-                <div className="flex w-8 shrink-0 flex-col items-center justify-center text-center">
-                  <span
-                    className={`font-sans text-body-lg font-bold ${
-                      entry.rank === 10 ? "text-tertiary" : "text-on-surface"
-                    }`}
-                  >
-                    {entry.rank}
-                  </span>
-                  {renderTrendIcon(entry.trend)}
-                </div>
-
-                <div
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold shadow-tactile-xs ${
-                    entry.avatarBg ??
-                    "bg-surface-container-highest text-tertiary"
-                  }`}
-                >
-                  {entry.avatarInitials}
-                </div>
-
-                <div className="flex min-w-0 flex-col">
-                  <div className="flex items-center gap-2">
-                    <span className="truncate font-sans text-body-md font-bold text-on-surface">
-                      {entry.name}
-                    </span>
-                    {entry.tag && (
-                      <span className="rounded bg-surface-container-high px-1.5 py-0.5 font-mono text-[10px] text-outline">
-                        {entry.tag}
-                      </span>
-                    )}
-                    {entry.streak && (
-                      <span className="rounded bg-surface-container-high px-1 font-mono text-[10px] text-secondary">
-                        Streak {entry.streak}
-                      </span>
-                    )}
-                  </div>
-                  <span className="font-sans text-[11px] text-on-surface-variant">
-                    {entry.subtitle}
-                  </span>
-                </div>
-              </div>
-
-              <div className="flex shrink-0 flex-col items-end">
-                <span className="font-mono text-body-lg font-bold text-on-surface">
-                  {entry.xp}
-                </span>
-                <span className="font-mono text-[10px] font-bold text-outline">
-                  XP
-                </span>
-              </div>
-            </div>
-          );
-        })}
+          })
+        ) : (
+          <div className="text-center py-8 text-on-surface-variant">
+            Tidak ada data untuk zona ini
+          </div>
+        )}
       </div>
 
       {/* 2. Garis Batas Promosi Cutoff Line */}
@@ -308,59 +175,75 @@ export function RankingsTable({
         <div className="h-1 w-full rounded-full bg-surface-container-highest" />
         <div className="absolute flex items-center gap-2 rounded-full border border-surface-container-high bg-surface-container-highest px-4 py-1.5 font-sans text-body-sm font-bold text-on-surface shadow-tactile-xs">
           <Icon name="lock_open" className="text-[16px] text-tertiary" />
-          <span>GARIS BATAS PROMOSI (Top 10 Lanjut ke Obsidian)</span>
+          <span>GARIS BATAS PROMOSI (Top 33% Lanjut ke Divisi Atas)</span>
         </div>
       </div>
 
       {/* 3. Header Zona Bertahan */}
       <div className="flex items-center justify-between px-space-sm">
         <span className="font-sans text-body-sm uppercase tracking-wider text-on-surface-variant">
-          ZONA BERTAHAN (PERINGKAT 11 – 25)
+          ZONA BERTAHAN (TENGAH)
         </span>
         <span className="font-sans text-[12px] text-outline">
-          Tetap di Divisi Emas
+          Tetap di Divisi Saat Ini
         </span>
       </div>
 
       {/* Baris Peringkat Zona Bertahan */}
       <div className="flex flex-col gap-2.5">
-        {safeEntries.map((entry) => (
-          <div
-            key={entry.rank}
-            className="flex w-full items-center justify-between gap-space-sm rounded-2xl border border-surface-container-high/40 bg-surface-container-low/80 p-space-md opacity-90 shadow-tactile-xs transition-all hover:opacity-100"
-          >
-            <div className="flex min-w-0 items-center gap-space-sm sm:gap-space-md">
-              <div className="flex w-8 shrink-0 flex-col items-center justify-center text-center">
-                <span className="font-sans text-body-md font-bold text-outline">
-                  {entry.rank}
-                </span>
-                {renderTrendIcon(entry.trend)}
+        {safeEntries.length > 0 ? (
+          safeEntries.map((entry) => (
+            <div
+              key={entry.rank}
+              className="flex w-full items-center justify-between gap-space-sm rounded-2xl border border-surface-container-high/40 bg-surface-container-low/80 p-space-md opacity-90 shadow-tactile-xs transition-all hover:opacity-100"
+            >
+              <div className="flex min-w-0 items-center gap-space-sm sm:gap-space-md">
+                <div className="flex w-8 shrink-0 flex-col items-center justify-center text-center">
+                  <span className="font-sans text-body-md font-bold text-outline">
+                    {entry.rank}
+                  </span>
+                  {renderTrendIcon(entry.trend)}
+                </div>
+
+                <div
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold shadow-tactile-xs ${getAvatarBg(entry)}`}
+                >
+                  {entry.avatarUrl ? (
+                    <img
+                      src={entry.avatarUrl}
+                      alt={entry.name}
+                      className="h-full w-full rounded-full object-cover"
+                    />
+                  ) : (
+                    entry.avatarInitials
+                  )}
+                </div>
+
+                <div className="flex min-w-0 flex-col">
+                  <span className="truncate font-sans text-body-md font-bold text-on-surface">
+                    {entry.name}
+                  </span>
+                  <span className="font-sans text-[11px] text-outline">
+                    {entry.subtitle ?? `Level ${entry.level}: ${entry.level_title}`}
+                  </span>
+                </div>
               </div>
 
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-container-high font-bold text-on-surface-variant shadow-tactile-xs">
-                {entry.avatarInitials}
-              </div>
-
-              <div className="flex min-w-0 flex-col">
-                <span className="truncate font-sans text-body-md font-bold text-on-surface">
-                  {entry.name}
+              <div className="flex shrink-0 flex-col items-end">
+                <span className="font-mono text-body-md font-bold text-on-surface-variant">
+                  {entry.focus_xp.toLocaleString("id-ID")}
                 </span>
-                <span className="font-sans text-[11px] text-outline">
-                  {entry.subtitle}
+                <span className="font-mono text-[10px] font-bold text-outline">
+                  XP
                 </span>
               </div>
             </div>
-
-            <div className="flex shrink-0 flex-col items-end">
-              <span className="font-mono text-body-md font-bold text-on-surface-variant">
-                {entry.xp}
-              </span>
-              <span className="font-mono text-[10px] font-bold text-outline">
-                XP
-              </span>
-            </div>
+          ))
+        ) : (
+          <div className="text-center py-8 text-on-surface-variant">
+            Tidak ada data untuk zona ini
           </div>
-        ))}
+        )}
       </div>
 
       {/* 4. Zona Degradasi */}
@@ -369,7 +252,7 @@ export function RankingsTable({
           <div className="flex items-center gap-1.5 text-error">
             <Icon name="warning" className="text-[18px]" />
             <span className="font-sans text-body-sm font-bold uppercase tracking-wider">
-              ZONA DEGRADASI (3 TERBAWAH • TURUN KE PERAK)
+              ZONA DEGRADASI (BOTTOM 25% • TURUN KE DIVISI BAWAH)
             </span>
           </div>
           <span className="font-sans text-[11px] text-error">
@@ -377,43 +260,59 @@ export function RankingsTable({
           </span>
         </div>
 
-        {demotionEntries.map((entry) => (
-          <div
-            key={entry.rank}
-            className="flex w-full items-center justify-between gap-space-sm rounded-2xl border border-error/30 bg-surface-container-lowest p-space-md shadow-[0_2px_0_0_#690005]"
-          >
-            <div className="flex min-w-0 items-center gap-space-sm sm:gap-space-md">
-              <div className="flex w-8 shrink-0 flex-col items-center justify-center text-center">
-                <span className="font-sans text-body-md font-bold text-error">
-                  {entry.rank}
-                </span>
-                <Icon name="south" className="text-[14px] text-error" />
+        {demotionEntries.length > 0 ? (
+          demotionEntries.map((entry) => (
+            <div
+              key={entry.rank}
+              className="flex w-full items-center justify-between gap-space-sm rounded-2xl border border-error/30 bg-surface-container-lowest p-space-md shadow-[0_2px_0_0_#690005]"
+            >
+              <div className="flex min-w-0 items-center gap-space-sm sm:gap-space-md">
+                <div className="flex w-8 shrink-0 flex-col items-center justify-center text-center">
+                  <span className="font-sans text-body-md font-bold text-error">
+                    {entry.rank}
+                  </span>
+                  <Icon name="south" className="text-[14px] text-error" />
+                </div>
+
+                <div
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-bold shadow-tactile-xs ${getAvatarBg(entry)}`}
+                >
+                  {entry.avatarUrl ? (
+                    <img
+                      src={entry.avatarUrl}
+                      alt={entry.name}
+                      className="h-full w-full rounded-full object-cover"
+                    />
+                  ) : (
+                    entry.avatarInitials
+                  )}
+                </div>
+
+                <div className="flex min-w-0 flex-col">
+                  <span className="truncate font-sans text-body-md font-bold text-on-surface">
+                    {entry.name}
+                  </span>
+                  <span className="font-sans text-[11px] font-semibold text-error">
+                    {entry.subtitle ?? `Level ${entry.level}: ${entry.level_title}`}
+                  </span>
+                </div>
               </div>
 
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-container-high font-bold text-error shadow-tactile-xs">
-                {entry.avatarInitials}
-              </div>
-
-              <div className="flex min-w-0 flex-col">
-                <span className="truncate font-sans text-body-md font-bold text-on-surface">
-                  {entry.name}
+              <div className="flex shrink-0 flex-col items-end">
+                <span className="font-mono text-body-md font-bold text-error">
+                  {entry.focus_xp.toLocaleString("id-ID")}
                 </span>
-                <span className="font-sans text-[11px] font-semibold text-error">
-                  {entry.subtitle}
+                <span className="font-mono text-[10px] font-bold text-outline">
+                  XP
                 </span>
               </div>
             </div>
-
-            <div className="flex shrink-0 flex-col items-end">
-              <span className="font-mono text-body-md font-bold text-error">
-                {entry.xp}
-              </span>
-              <span className="font-mono text-[10px] font-bold text-outline">
-                XP
-              </span>
-            </div>
+          ))
+        ) : (
+          <div className="text-center py-8 text-error">
+            Tidak ada data untuk zona ini
           </div>
-        ))}
+        )}
       </div>
     </section>
   );

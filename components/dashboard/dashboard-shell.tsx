@@ -10,9 +10,8 @@ export const DashboardLayoutContext = createContext<boolean>(false);
 type DashboardShellProps = {
   current?: NavTabId;
   streak?: number;
-  gems?: number;
-  hearts?: number;
-  maxHearts?: number;
+  coins?: number;
+  level?: number;
   subtitle?: string;
   className?: string;
   children: ReactNode;
@@ -28,9 +27,8 @@ type DashboardShellProps = {
 export function DashboardShell({
   current = "belajar",
   streak,
-  gems,
-  hearts,
-  maxHearts,
+  coins,
+  level,
   subtitle,
   className,
   children,
@@ -50,9 +48,8 @@ export function DashboardShell({
       {/* Persistent Top Header */}
       <AppHeader
         streak={streak}
-        gems={gems}
-        hearts={hearts}
-        maxHearts={maxHearts}
+        coins={coins}
+        level={level}
         subtitle={subtitle}
       />
 

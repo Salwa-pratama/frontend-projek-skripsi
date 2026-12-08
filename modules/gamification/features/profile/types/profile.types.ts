@@ -14,3 +14,18 @@ export interface UserProfileResponse {
   avatar: string;
   gamification: GamificationData;
 }
+
+/** UI-friendly profile derived from backend response. */
+export interface UIProfile {
+  id: number;
+  npm: string;
+  name: string;
+  avatar: string;
+  initials: string;
+  level: number;
+  levelTitle: string;
+  xp: number;
+  coins: number;
+  streak: number;
+  badges: string[];
+}

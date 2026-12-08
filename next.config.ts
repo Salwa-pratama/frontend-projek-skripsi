@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   experimental: {
     agentFeedback: true,
+    // Turbopack's persistent dev cache keeps stale task ids and panics
+    // ("task is missing in memory or persistent storage") inside containers.
+    turbopackFileSystemCacheForDev: false,
   },
   cacheComponents: true,
   partialPrefetching: true,

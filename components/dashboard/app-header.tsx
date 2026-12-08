@@ -1,12 +1,16 @@
+"use client";
+
 import Link from "next/link";
+import { useQuery } from "@tanstack/react-query";
 import { Icon } from "@/components/ui/icon";
 import { curriculum } from "@/lib/curriculum";
+import { profileKeys } from "@/modules/gamification/features/profile/hooks/profile.keys";
+import { profileService } from "@/modules/gamification/features/profile/services/profile.service";
 
 type AppHeaderProps = {
   streak?: number;
-  gems?: number;
-  hearts?: number;
-  maxHearts?: number;
+  coins?: number;
+  level?: number;
   subtitle?: string;
 };
 
@@ -14,15 +18,25 @@ const pythonVersion = curriculum.pythonVersion.split(".").slice(0, 2).join(".");
 
 /**
  * Header persisten untuk seluruh halaman pembelajaran & dashboard gamifikasi.
- * Menampilkan identitas platform serta HUD status (Streak, Gems, Nyawa, dan Profil).
+ * HUD di kanan membaca data gamifikasi asli user (streak, koin, level); prop
+ * hanya dipakai sebagai override, misalnya untuk pratinjau di halaman statis.
  */
 export function AppHeader({
-  streak = 5,
-  gems = 750,
-  hearts = 5,
-  maxHearts = 5,
+  streak,
+  coins,
+  level,
   subtitle = `Python ${pythonVersion}`,
 }: AppHeaderProps) {
+  const { data: profile } = useQuery({
+    queryKey: profileKeys.all,
+    queryFn: profileService.getProfile,
+    staleTime: 30_000,
+    retry: 0,
+  });
+
+  const shownStreak = streak ?? profile?.streak;
+  const shownCoins = coins ?? profile?.coins;
+  const shownLevel = level ?? profile?.level;
   return (
     <header className="fixed top-0 left-0 right-0 z-40 flex h-16 items-center justify-between border-b border-surface-container-high/60 bg-surface/90 px-space-md shadow-[0_1px_8px_rgba(0,0,0,0.2)] backdrop-blur-xl lg:px-space-xl">
       {/* Brand logo & chapter/level subtitle */}
@@ -49,7 +63,7 @@ export function AppHeader({
         {/* Streak HUD */}
         <div
           className="flex items-center gap-1 rounded-xl bg-surface-container-low px-2 py-1 text-secondary shadow-tactile-sm sm:gap-1.5 sm:px-2.5 sm:py-1.5"
-          title={`Streak belajar: ${streak} hari aktif berturut-turut`}
+          title={`Streak belajar: ${shownStreak ?? 0} hari aktif berturut-turut`}
         >
           <Icon
             name="local_fire_department"
@@ -57,33 +71,35 @@ export function AppHeader({
             className="text-[18px] sm:text-[22px]"
           />
           <span className="font-mono text-label-counter font-bold">
-            {streak}
+            {shownStreak ?? "—"}
           </span>
         </div>
 
-        {/* Gems / Permata HUD */}
+        {/* Koin / Permata HUD */}
         <div
           className="flex items-center gap-1 rounded-xl bg-surface-container-low px-2 py-1 text-tertiary shadow-tactile-sm sm:gap-1.5 sm:px-2.5 sm:py-1.5"
-          title={`Permata koder: ${gems}`}
+          title={`Python coins: ${shownCoins ?? 0}`}
         >
           <Icon name="diamond" filled className="text-[18px] sm:text-[22px]" />
-          <span className="font-mono text-label-counter font-bold">{gems}</span>
+          <span className="font-mono text-label-counter font-bold">
+            {shownCoins ?? "—"}
+          </span>
         </div>
 
-        {/* Nyawa / Hearts HUD */}
+        {/* Level HUD */}
         <div
-          className="flex items-center gap-1 rounded-xl bg-surface-container-low px-2 py-1 text-error shadow-tactile-sm sm:gap-1.5 sm:px-2.5 sm:py-1.5"
-          title={`Nyawa tantangan: ${hearts}/${maxHearts}`}
+          className="flex items-center gap-1 rounded-xl bg-surface-container-low px-2 py-1 text-primary shadow-tactile-sm sm:gap-1.5 sm:px-2.5 sm:py-1.5"
+          title={`Level ${shownLevel ?? 1} — ${profile?.levelTitle ?? "Pemula"}`}
         >
-          <Icon name="favorite" filled className="text-[18px] sm:text-[22px]" />
+          <Icon name="trophy" filled className="text-[18px] sm:text-[22px]" />
           <span className="font-mono text-label-counter font-bold">
-            {hearts}/{maxHearts}
+            {shownLevel ?? "—"}
           </span>
         </div>
 
         {/* Profile Avatar Trigger */}
         <Link
-          href="/profil"
+          href="/home/profil"
           aria-label="Profil Pengguna"
           className="flex h-8 w-8 items-center justify-center rounded-full bg-primary text-on-primary shadow-rim-primary transition-transform hover:-translate-y-0.5 active:translate-y-1 active:shadow-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary sm:h-9 sm:w-9"
         >

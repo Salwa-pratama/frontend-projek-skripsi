@@ -14,3 +14,26 @@ export interface LeaderboardEntry {
 export interface LeaderboardResponse {
   leaderboard: LeaderboardEntry[];
 }
+
+/** Extended entry for UI components (RankingsTable, PodiumSection). */
+export interface UILeaderboardEntry extends LeaderboardEntry {
+  zone: "promotion" | "safe" | "demotion";
+  trend: "up" | "down" | "same";
+  avatarInitials: string;
+  subtitle?: string;
+  tag?: string;
+  streak?: number;
+  isUser?: boolean;
+  avatarBg?: string;
+  avatarUrl?: string;
+}
+
+/** Podium winner for PodiumSection. */
+export interface PodiumWinner {
+  rank: 1 | 2 | 3;
+  name: string;
+  subtitle: string;
+  xp: number;
+  streak?: number;
+  avatarUrl?: string;
+}
