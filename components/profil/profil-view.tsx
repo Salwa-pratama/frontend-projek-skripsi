@@ -7,6 +7,7 @@ import { CodingActivityHeatmap } from "./coding-activity-heatmap";
 import { EquippedInventoryCard } from "./equipped-inventory-card";
 import { PeersCard } from "./peers-card";
 import { AchievementsCard } from "./achievements-card";
+import { DailyRewardCard } from "./daily-reward-card";
 
 /**
  * Tampilan konten modular untuk Tab Profil Pengguna.
@@ -60,6 +61,9 @@ export function ProfilView() {
 
       {/* Bento Stats Matrix */}
       <ProfileStatsGrid profile={profile ?? null} />
+
+      {/* Daily Reward Card */}
+      <DailyRewardCard />
 
       {/* Main Split Columns: Heatmap & Active Inventory vs Achievements */}
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">

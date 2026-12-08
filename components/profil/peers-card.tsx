@@ -1,41 +1,79 @@
 "use client";
 
-import { useState } from "react";
 import { Icon } from "@/components/ui/icon";
-import type { StudyBuddy } from "./types";
+import { usePeers } from "@/modules/gamification/features/peers/hooks/queries/usePeers";
 
-const defaultPeers: StudyBuddy[] = [
-  {
-    id: "peer-1",
-    name: "Anisa_AI",
-    level: 14,
-    xp: 2890,
-    initials: "A",
-    isOnline: true,
-  },
-  {
-    id: "peer-2",
-    name: "RianCodeLab",
-    level: 11,
-    xp: 2110,
-    initials: "R",
-    isOnline: true,
-  },
-];
+/**
+ * Kartu Teman Sekelas — menampilkan user lain dengan kelas yang sama.
+ * Data dari backend via usePeers hook.
+ * Sembunyikan jika peers kosong atau user tidak punya kelas.
+ */
+export function PeersCard() {
+  const { data: peersData, isLoading, error } = usePeers();
 
-type PeersCardProps = {
-  peers?: StudyBuddy[];
-};
+  const peers = peersData?.peers ?? [];
+  const kelas = peersData?.kelas;
 
-export function PeersCard({ peers = defaultPeers }: PeersCardProps) {
-  const [cheeredMap, setCheeredMap] = useState<Record<string, boolean>>({});
+  // Sembunyikan kartu jika tidak ada kelas atau peers kosong
+  if (!kelas || peers.length === 0) {
+    return null;
+  }
 
-  const handleCheer = (id: string) => {
-    setCheeredMap((prev) => ({
-      ...prev,
-      [id]: !prev[id],
-    }));
-  };
+  if (isLoading) {
+    return (
+      <div className="bg-surface-container p-6 rounded-3xl shadow-[0_6px_0_0_#041015]">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <Icon name="group" className="text-primary text-[22px]" />
+            <h2 className="font-headline-sm text-headline-sm text-on-surface">
+              Teman Sekelas
+            </h2>
+          </div>
+          <span className="font-label-counter text-xs text-tertiary animate-pulse">
+            Kelas {kelas}
+          </span>
+        </div>
+        <div className="space-y-3">
+          {Array.from({ length: 2 }).map((_, i) => (
+            <div key={i} className="flex items-center justify-between p-3 bg-surface-container-low rounded-2xl animate-pulse">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-xl bg-surface-container-high" />
+                <div className="space-y-1">
+                  <div className="h-5 w-24 bg-surface-container-high rounded" />
+                  <div className="h-3 w-16 bg-surface-container-high rounded" />
+                </div>
+              </div>
+              <div className="w-24 h-8 bg-surface-container-high rounded-xl" />
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="bg-surface-container p-6 rounded-3xl shadow-[0_6px_0_0_#041015] border border-error/30">
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <Icon name="group" className="text-primary text-[22px]" />
+            <h2 className="font-headline-sm text-headline-sm text-on-surface">
+              Teman Sekelas
+            </h2>
+          </div>
+          <span className="font-label-counter text-xs text-error">
+            Gagal memuat
+          </span>
+        </div>
+        <div className="text-center py-4 text-error">
+          <p className="font-body-md">Gagal memuat teman sekelas</p>
+          <p className="font-body-sm text-on-surface-variant mt-1">
+            Silakan refresh halaman atau coba lagi nanti.
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="bg-surface-container p-6 rounded-3xl shadow-[0_6px_0_0_#041015]">
@@ -43,17 +81,16 @@ export function PeersCard({ peers = defaultPeers }: PeersCardProps) {
         <div className="flex items-center gap-2">
           <Icon name="group" className="text-primary text-[22px]" />
           <h2 className="font-headline-sm text-headline-sm text-on-surface">
-            Rekan Belajar di Liga
+            Teman Sekelas
           </h2>
         </div>
         <span className="font-label-counter text-xs text-on-surface-variant">
-          3 Teman Online
+          Kelas {kelas} • {peers.length} Teman
         </span>
       </div>
 
       <div className="space-y-3">
         {peers.map((peer, idx) => {
-          const isCheered = cheeredMap[peer.id];
           const initialColor =
             idx % 2 === 0 ? "text-secondary" : "text-primary";
 
@@ -69,36 +106,23 @@ export function PeersCard({ peers = defaultPeers }: PeersCardProps) {
                   >
                     {peer.initials}
                   </div>
-                  {peer.isOnline && (
-                    <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-tertiary rounded-full ring-2 ring-surface-container-low" />
-                  )}
                 </div>
                 <div>
                   <h4 className="font-body-md text-on-surface font-bold leading-tight">
                     {peer.name}
                   </h4>
                   <p className="font-code-md text-xs text-on-surface-variant">
-                    Level {peer.level} • {peer.xp.toLocaleString("id-ID")} XP
+                    Level {peer.level} • {peer.focusXp.toLocaleString("id-ID")} XP • {peer.badgesCount} Badge
                   </p>
                 </div>
               </div>
 
               <button
                 type="button"
-                onClick={() => handleCheer(peer.id)}
-                className={`px-3 py-1.5 rounded-xl font-label-badge text-xs active:translate-y-0.5 transition-all flex items-center gap-1.5 ${
-                  isCheered
-                    ? "bg-secondary text-on-secondary shadow-[0_2px_0_0_#504000]"
-                    : "bg-surface-container-high hover:bg-surface-bright text-on-surface shadow-[0_2px_0_0_#041015]"
-                }`}
+                className="px-3 py-1.5 rounded-xl font-label-badge text-xs active:translate-y-0.5 transition-all flex items-center gap-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface shadow-[0_2px_0_0_#041015]"
               >
-                <Icon
-                  name={isCheered ? "check" : "front_hand"}
-                  className={`text-[16px] ${
-                    isCheered ? "text-on-secondary" : "text-secondary"
-                  }`}
-                />
-                <span>{isCheered ? "Disoraki" : "Sorak"}</span>
+                <Icon name="front_hand" className="text-[16px] text-secondary" />
+                <span>Sorak</span>
               </button>
             </div>
           );
