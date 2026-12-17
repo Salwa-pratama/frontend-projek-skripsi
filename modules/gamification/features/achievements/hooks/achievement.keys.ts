@@ -1,3 +1,3 @@
 export const achievementKeys = {
-  all: ['gamification', 'achievements'] as const,
+  all: ["gamification", "achievements"] as const,
 };

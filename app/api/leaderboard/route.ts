@@ -21,14 +21,17 @@ export async function GET(request: NextRequest) {
     const scope = searchParams.get("scope");
     const query = scope ? `?scope=${encodeURIComponent(scope)}` : "";
 
-    const upstream = await fetch(`${backendBaseUrl()}/gamification/leaderboard${query}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`,
+    const upstream = await fetch(
+      `${backendBaseUrl()}/gamification/leaderboard${query}`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cache: "no-store",
       },
-      cache: "no-store",
-    });
+    );
 
     const text = await upstream.text();
     let data: unknown;

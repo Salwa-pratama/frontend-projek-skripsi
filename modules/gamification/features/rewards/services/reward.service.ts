@@ -1,6 +1,11 @@
-import { internalClient } from '@/lib/api-client';
-import { getServerTimestamp } from '@/lib/server-date';
-import type { DailyRewardResponse, DailyRewardClaimResponse, UIDailyReward, UIDailyRewardClaimResult } from '../types/reward.types';
+import { internalClient } from "@/lib/api-client";
+import { getServerTimestamp } from "@/lib/server-date";
+import type {
+  DailyRewardResponse,
+  DailyRewardClaimResponse,
+  UIDailyReward,
+  UIDailyRewardClaimResult,
+} from "../types/reward.types";
 
 function transformDailyReward(data: DailyRewardResponse): UIDailyReward {
   return {
@@ -14,7 +19,9 @@ function transformDailyReward(data: DailyRewardResponse): UIDailyReward {
   };
 }
 
-function transformClaimResult(data: DailyRewardClaimResponse): UIDailyRewardClaimResult {
+function transformClaimResult(
+  data: DailyRewardClaimResponse,
+): UIDailyRewardClaimResult {
   return {
     ok: data.ok,
     claimed: data.claimed,
@@ -29,12 +36,16 @@ function transformClaimResult(data: DailyRewardClaimResponse): UIDailyRewardClai
 
 export const rewardService = {
   async getDailyReward(): Promise<UIDailyReward> {
-    const { data } = await internalClient.get<DailyRewardResponse>('/daily-reward');
+    const { data } =
+      await internalClient.get<DailyRewardResponse>("/daily-reward");
     return transformDailyReward(data);
   },
 
   async claimDailyReward(): Promise<UIDailyRewardClaimResult> {
-    const { data } = await internalClient.post<DailyRewardClaimResponse>('/daily-reward', {});
+    const { data } = await internalClient.post<DailyRewardClaimResponse>(
+      "/daily-reward",
+      {},
+    );
     return transformClaimResult(data);
   },
 };

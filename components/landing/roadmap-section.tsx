@@ -9,7 +9,7 @@ import { SectionHeading } from "@/components/ui/section-heading";
 import { roadmapChapters } from "@/lib/landing-content";
 import { cn } from "@/lib/utils";
 
-/** Preview kurikulum dengan tab per bab, menggantikan script inline desain. */
+/** Preview kurikulum dengan tab per bab — v2 Lofi Pixel. */
 export function RoadmapSection() {
   const [activeSlug, setActiveSlug] = useState(roadmapChapters[0]?.slug ?? "");
   const activeChapter =
@@ -38,7 +38,7 @@ export function RoadmapSection() {
   return (
     <section
       id="roadmap"
-      className="w-full bg-surface-container-low py-space-2xl"
+      className="w-full bg-surface-container-low py-space-2xl border-y-2 border-outline-variant"
     >
       <Container className="flex flex-col gap-space-xl">
         <SectionHeading
@@ -68,7 +68,7 @@ export function RoadmapSection() {
                 onClick={() => setActiveSlug(chapter.slug)}
                 onKeyDown={(event) => handleKeyDown(event, index)}
                 className={cn(
-                  "rounded-xl px-space-md py-space-sm text-body-sm font-bold transition-all",
+                  "rounded-lg px-space-md py-space-sm text-body-sm font-bold transition-all",
                   isActive
                     ? "bg-primary-container text-on-primary-container shadow-rim-primary"
                     : "bg-surface-container-high text-on-surface-variant shadow-tactile hover:text-on-surface",
@@ -84,7 +84,7 @@ export function RoadmapSection() {
           id="roadmap-panel"
           role="tabpanel"
           aria-labelledby={`roadmap-tab-${activeChapter.slug}`}
-          className="mx-auto w-full max-w-5xl rounded-2xl bg-surface-container p-space-lg shadow-tactile-lg md:p-space-xl"
+          className="mx-auto w-full max-w-5xl rounded-xl bg-surface-container p-space-lg shadow-tactile-lg md:p-space-xl"
         >
           <div className="grid grid-cols-1 items-center gap-space-xl md:grid-cols-2">
             <div className="flex flex-col gap-space-md">
@@ -122,7 +122,7 @@ export function RoadmapSection() {
               </div>
 
               <div className="pt-space-sm">
-                <ButtonLink href="/daftar" size="sm">
+                <ButtonLink href="/daftar" size="sm" variant="primary">
                   Mulai bab ini
                   <Icon name="arrow_forward" className="text-[18px]" />
                 </ButtonLink>

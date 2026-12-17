@@ -7,6 +7,7 @@ type StoreHeaderBannerProps = {
 
 /**
  * Banner Header Toko Pengembang (Bazaar Developer) dengan tampilan saldo Koin taktil.
+ * Desain sesuai referensi lofi pixel v2.
  */
 export function StoreHeaderBanner({
   koinBalance = 0,
@@ -33,14 +34,14 @@ export function StoreHeaderBanner({
             </h1>
           </div>
           <p className="font-sans text-body-md text-on-surface-variant max-w-xs">
-            Beli tema editor, skin maskot, booster nyawa, dan item eksklusif dengan
-            Koin yang kamu dapatkan dari misi.
+            Beli tema editor, skin maskot, booster nyawa, dan item eksklusif
+            dengan Koin yang kamu dapatkan dari misi.
           </p>
         </div>
 
         {/* Right: Koin Balance Card */}
         <div className="flex w-full items-center justify-center gap-space-md lg:w-auto lg:justify-end">
-          <div className="flex items-center gap-3 rounded-2xl border border-tertiary/30 bg-tertiary-container/20 px-5 py-3 shadow-tactile-sm">
+          <div className="flex items-center gap-3 rounded-2xl border-2 border-tertiary/30 bg-tertiary-container/20 px-5 py-3 shadow-tactile-sm">
             <Icon name="diamond" filled className="text-[28px] text-tertiary" />
             <div className="flex flex-col items-end min-w-[120px]">
               <span className="font-sans text-[11px] font-bold uppercase tracking-wider text-on-surface-variant">

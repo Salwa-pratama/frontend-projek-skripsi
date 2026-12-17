@@ -11,12 +11,12 @@ const toneStyles = {
   tertiary: "text-tertiary",
 } as const;
 
-/** Banner CTA penutup dengan tombol tactile. */
+/** Banner CTA penutup dengan tombol tactile — v2 Lofi Pixel. */
 export function CtaSection() {
   return (
     <section className="w-full py-space-2xl">
       <Container>
-        <div className="relative flex flex-col items-center gap-space-md overflow-hidden rounded-3xl bg-linear-to-r from-surface-container-high via-surface-container to-surface-container-high p-space-xl text-center shadow-tactile-xl md:p-space-2xl">
+        <div className="relative flex flex-col items-center gap-space-md overflow-hidden rounded-2xl bg-linear-to-r from-surface-container-high via-surface-container to-surface-container-high p-space-xl text-center shadow-tactile-xl md:p-space-2xl">
           <div className="pointer-events-none absolute -top-24 left-1/2 h-48 w-96 -translate-x-1/2 bg-primary/20 blur-3xl" />
 
           <Badge

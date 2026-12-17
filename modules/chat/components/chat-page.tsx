@@ -23,11 +23,23 @@ export function ChatPage() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const initializedRef = useRef(false);
 
-  const { data: sessions = [], isLoading: sessionsLoading, refetch: refetchSessions } = useSessions(true);
-  const { mutateAsync: createSession, isPending: creatingSession } = useCreateSession();
-  const { data: session, isLoading: sessionLoading } = useSession(activeSessionId ?? 0, !!activeSessionId);
-  const { data: messages = [], isLoading: messagesLoading } = useMessages(activeSessionId ?? 0, !!activeSessionId);
-  const { mutateAsync: sendMessage, isPending: sendingMessage } = useSendMessage();
+  const {
+    data: sessions = [],
+    isLoading: sessionsLoading,
+    refetch: refetchSessions,
+  } = useSessions(true);
+  const { mutateAsync: createSession, isPending: creatingSession } =
+    useCreateSession();
+  const { data: session, isLoading: sessionLoading } = useSession(
+    activeSessionId ?? 0,
+    !!activeSessionId,
+  );
+  const { data: messages = [], isLoading: messagesLoading } = useMessages(
+    activeSessionId ?? 0,
+    !!activeSessionId,
+  );
+  const { mutateAsync: sendMessage, isPending: sendingMessage } =
+    useSendMessage();
   const { addUserMessage, removeOptimisticMessage } = useOptimisticMessage();
 
   // Scroll to bottom saat pesan berubah
@@ -37,7 +49,12 @@ export function ChatPage() {
 
   // Auto-select first session jika belum ada yg dipilih (handle via ref to avoid setState in effect)
   const handleAutoSelect = useCallback(() => {
-    if (!initializedRef.current && !activeSessionId && sessions.length > 0 && !sessionsLoading) {
+    if (
+      !initializedRef.current &&
+      !activeSessionId &&
+      sessions.length > 0 &&
+      !sessionsLoading
+    ) {
       initializedRef.current = true;
       setActiveSessionId(sessions[0].id);
     }
@@ -74,7 +91,10 @@ export function ChatPage() {
       addUserMessage(activeSessionId, tempUserMsg);
 
       try {
-        const _reply = await sendMessage({ sessionId: activeSessionId, input: { message: content } });
+        const _reply = await sendMessage({
+          sessionId: activeSessionId,
+          input: { message: content },
+        });
 
         // Remove optimistic, will be replaced by refetch
         removeOptimisticMessage(activeSessionId, TEMP_USER_MSG_ID);
@@ -106,11 +126,18 @@ export function ChatPage() {
       <div className="flex h-full items-center justify-center bg-surface">
         <div className="flex flex-col items-center gap-4 text-center p-8">
           <Icon name="smart_toy" className="h-16 w-16 text-primary/50" />
-          <h2 className="text-headline-medium font-bold text-on-surface">Asisten AI PyJourney</h2>
+          <h2 className="text-headline-medium font-bold text-on-surface">
+            Asisten AI PyJourney
+          </h2>
           <p className="max-w-sm text-body-md text-on-surface-variant">
-            Mulai sesi chat baru untuk bertanya tentang materi Python, debugging kode, atau konsep pemrograman.
+            Mulai sesi chat baru untuk bertanya tentang materi Python, debugging
+            kode, atau konsep pemrograman.
           </p>
-          <Button size="lg" onClick={handleCreateSession} disabled={creatingSession}>
+          <Button
+            size="lg"
+            onClick={handleCreateSession}
+            disabled={creatingSession}
+          >
             <Icon name="add" className="mr-2 text-[20px]" />
             Mulai Chat Baru
           </Button>
@@ -122,7 +149,12 @@ export function ChatPage() {
   return (
     <div className="flex h-full bg-surface lg:grid lg:grid-cols-[320px_1fr]">
       {/* Sidebar - Desktop */}
-      <div className={cn("hidden lg:flex flex-col", showSidebar ? "block" : "hidden")}>
+      <div
+        className={cn(
+          "hidden lg:flex flex-col",
+          showSidebar ? "block" : "hidden",
+        )}
+      >
         <SessionSidebar
           sessions={sessions}
           activeSessionId={activeSessionId}
@@ -134,7 +166,10 @@ export function ChatPage() {
       </div>
 
       {/* Mobile sidebar toggle */}
-      <div className="lg:hidden fixed inset-0 z-40 bg-black/50" onClick={() => setShowSidebar(false)} />
+      <div
+        className="lg:hidden fixed inset-0 z-40 bg-black/50"
+        onClick={() => setShowSidebar(false)}
+      />
 
       {/* Mobile sidebar */}
       <aside
@@ -186,7 +221,12 @@ export function ChatPage() {
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="sm" onClick={handleCreateSession} disabled={creatingSession}>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleCreateSession}
+              disabled={creatingSession}
+            >
               <Icon name="add" className="mr-1.5 text-[16px]" />
               <span className="hidden sm:inline">Sesi Baru</span>
             </Button>
@@ -195,22 +235,32 @@ export function ChatPage() {
 
         {/* Messages */}
         <main className="flex-1 overflow-y-auto p-4 space-y-4">
-          {(messagesLoading && messages.length === 0) || (sessionLoading && !session) ? (
+          {(messagesLoading && messages.length === 0) ||
+          (sessionLoading && !session) ? (
             <div className="flex h-[300px] items-center justify-center">
               <div className="h-8 w-8 animate-spin rounded-full border-2 border-primary/30 border-t-primary" />
             </div>
           ) : messages.length === 0 ? (
             <div className="flex h-[300px] items-center justify-center">
               <div className="flex flex-col items-center gap-3 text-center text-on-surface-variant">
-                <Icon name="chat_bubble_outline" className="h-12 w-12 opacity-30" />
+                <Icon
+                  name="chat_bubble_outline"
+                  className="h-12 w-12 opacity-30"
+                />
                 <p className="text-body-md">Belum ada pesan</p>
-                <p className="text-sm max-w-xs">Mulai tanyakan apapun tentang Python!</p>
+                <p className="text-sm max-w-xs">
+                  Mulai tanyakan apapun tentang Python!
+                </p>
               </div>
             </div>
           ) : (
             <>
               {messages.map((msg) => (
-                <MessageBubble key={msg.id} message={msg} isOptimistic={msg.id < 0} />
+                <MessageBubble
+                  key={msg.id}
+                  message={msg}
+                  isOptimistic={msg.id < 0}
+                />
               ))}
               <div ref={messagesEndRef} />
             </>

@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { apiClient } from "@/lib/api-client";
-import { backendErrorMessage, normalizeUser, backendBaseUrl } from "@/lib/backend-auth";
+import {
+  serverApiClient,
+  backendErrorMessage,
+  normalizeUser,
+} from "@/lib/backend-auth";
 
 /** GET /api/auth/me — proxy ke backend Flask */
 export async function GET(request: NextRequest) {
@@ -17,14 +20,16 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Forward ke backend Flask
-    const response = await apiClient.get(`${backendBaseUrl()}/auth/me`, {
+    // Forward ke backend Flask (serverApiClient sudah pakai INTERNAL_API_URL)
+    const response = await serverApiClient.get("/auth/me", {
       headers: {
         Authorization: `Bearer ${accessToken}`,
       },
     });
 
-    return NextResponse.json(normalizeUser(response.data), { status: response.status });
+    return NextResponse.json(normalizeUser(response.data), {
+      status: response.status,
+    });
   } catch (error: unknown) {
     console.error("Auth me error:", error);
 
@@ -38,7 +43,9 @@ export async function GET(request: NextRequest) {
         if (axiosError.response.status === 401) {
           const res = NextResponse.json(
             {
-              error: backendErrorMessage(axiosError.response.data) ?? "Sesi berakhir",
+              error:
+                backendErrorMessage(axiosError.response.data) ??
+                "Sesi berakhir",
               statusCode: 401,
             },
             { status: 401 },
@@ -49,7 +56,9 @@ export async function GET(request: NextRequest) {
         }
         return NextResponse.json(
           {
-            error: backendErrorMessage(axiosError.response.data) ?? "Gagal mengambil profil",
+            error:
+              backendErrorMessage(axiosError.response.data) ??
+              "Gagal mengambil profil",
             statusCode: axiosError.response.status,
           },
           { status: axiosError.response.status },

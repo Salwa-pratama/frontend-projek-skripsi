@@ -14,6 +14,7 @@ type LeagueIntroCardsProps = {
 
 /**
  * Kartu Ringkasan Divisi Liga & Telemetri Pengguna di Bagian Atas Leaderboard.
+ * Desain sesuai referensi lofi pixel v2.
  */
 export function LeagueIntroCards({
   divisionName = "Divisi Emas",
@@ -27,7 +28,7 @@ export function LeagueIntroCards({
   safeBufferXp = 60,
 }: LeagueIntroCardsProps) {
   return (
-    <section className="grid grid-cols-1 items-stretch gap-space-lg lg:grid-cols-12">
+    <section className="grid grid-cols-1 gap-space-lg lg:grid-cols-12">
       {/* Sisi Kiri: Header Deskripsi Liga & Hitung Mundur */}
       <div className="relative flex flex-col justify-between overflow-hidden rounded-2xl border border-surface-container-high/80 bg-surface-container-low p-space-lg shadow-tactile lg:col-span-7">
         {/* Glow ambient accent */}

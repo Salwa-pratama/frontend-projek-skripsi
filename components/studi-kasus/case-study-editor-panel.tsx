@@ -9,15 +9,15 @@ type CaseStudyEditorPanelProps = {
   onRun: () => void;
   isExecuting?: boolean;
   terminalOutput: string;
-  isSuccess?: true | false | null; // true = success, false = error, null = initial/neutral
+  isSuccess?: true | false | null;
   execTime?: number;
-  feedback?: string; // backend feedback message (replaces hardcoded "3/3 TEST CASES PASSED")
+  feedback?: string;
   onClearTerminal: () => void;
 };
 
 const FILES = [
   { name: "main.py", icon: "data_object", isMain: true },
-  { name: "data_belanja.py", icon: "description", isMain: false },
+  { name: "data.py", icon: "description", isMain: false },
   { name: "settings.json", icon: "settings", isMain: false },
 ];
 
@@ -266,7 +266,7 @@ export function CaseStudyEditorPanel({
 
               {/* Prompt Cursor */}
               <div className="flex items-center gap-1 pt-1 text-primary">
-                <span>pyquest@sandbox:~$</span>
+                <span>pyjourney@sandbox:~$</span>
                 <span className="inline-block h-3.5 w-2 animate-pulse bg-primary" />
               </div>
             </div>

@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { apiClient } from "@/lib/api-client";
-import { backendBaseUrl } from "@/lib/backend-auth";
+import { serverApiClient } from "@/lib/backend-auth";
 
 /** POST /api/auth/logout — proxy ke backend Flask */
 export async function POST(request: NextRequest) {
@@ -11,8 +10,8 @@ export async function POST(request: NextRequest) {
     // Forward ke backend (opsional, untuk invalidasi server-side)
     if (refreshToken) {
       try {
-        await apiClient.post(
-          `${backendBaseUrl()}/auth/logout`,
+        await serverApiClient.post(
+          "/auth/logout",
           {},
           {
             headers: {

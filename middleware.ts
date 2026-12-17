@@ -14,7 +14,9 @@ function isPublicPath(pathname: string): boolean {
 
 /** Cek apakah path adalah path yang dilindungi */
 function isProtectedPath(pathname: string): boolean {
-  return protectedPaths.some((protectedPath) => pathname.startsWith(protectedPath));
+  return protectedPaths.some((protectedPath) =>
+    pathname.startsWith(protectedPath),
+  );
 }
 
 /** Nama cookie access token (sesuai backend) */
@@ -29,7 +31,7 @@ export function middleware(request: NextRequest) {
     pathname.startsWith("/static") ||
     pathname.startsWith("/public") ||
     pathname.startsWith("/favicon") ||
-    pathname.startsWith("/api") && !pathname.startsWith("/api/auth") ||
+    (pathname.startsWith("/api") && !pathname.startsWith("/api/auth")) ||
     isPublicPath(pathname)
   ) {
     return NextResponse.next();

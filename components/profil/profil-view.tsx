@@ -44,7 +44,9 @@ export function ProfilView() {
       <div className="mx-auto w-full max-w-[1500px] space-y-8 pb-16">
         <div className="flex h-64 items-center justify-center rounded-3xl border border-error/30 bg-surface-container-low/40">
           <div className="text-center text-error">
-            <p className="font-sans text-body-lg font-bold">Gagal memuat profil</p>
+            <p className="font-sans text-body-lg font-bold">
+              Gagal memuat profil
+            </p>
             <p className="mt-1 font-sans text-body-sm text-on-surface-variant">
               Silakan refresh halaman atau coba lagi nanti.
             </p>

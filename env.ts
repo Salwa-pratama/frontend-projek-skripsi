@@ -1,5 +1,5 @@
-import { createEnv } from '@t3-oss/env-nextjs';
-import { z } from 'zod';
+import { createEnv } from "@t3-oss/env-nextjs";
+import { z } from "zod";
 
 /**
  * Validasi environment variable terpusat.
@@ -7,9 +7,9 @@ import { z } from 'zod';
  */
 export const env = createEnv({
   client: {
-    NEXT_PUBLIC_APP_NAME: z.string().default('PyJourney'),
-    NEXT_PUBLIC_APP_URL: z.string().url().default('http://localhost:3000'),
-    NEXT_PUBLIC_API_URL: z.string().url().default('http://localhost:5000'),
+    NEXT_PUBLIC_APP_NAME: z.string().default("PyJourney"),
+    NEXT_PUBLIC_APP_URL: z.string().url().default("http://localhost:3000"),
+    NEXT_PUBLIC_API_URL: z.string().url().default("http://localhost:5000"),
   },
   runtimeEnv: {
     NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME,

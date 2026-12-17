@@ -19,6 +19,7 @@ export const defaultLeaderboardData: {
 
 /**
  * Tabel Peringkat Lengkap dengan Zona Promosi, Batas Cutoff, Zona Bertahan, dan Zona Degradasi.
+ * Desain sesuai referensi lofi pixel v2.
  */
 export function RankingsTable({
   promotionEntries = defaultLeaderboardData.promotionEntries,
@@ -82,7 +83,11 @@ export function RankingsTable({
                   <div className="flex w-8 shrink-0 flex-col items-center justify-center text-center">
                     <span
                       className={`font-sans text-headline-md font-black ${
-                        isUser ? "text-primary" : entry.rank === 10 ? "text-tertiary" : "text-on-surface"
+                        isUser
+                          ? "text-primary"
+                          : entry.rank === 10
+                            ? "text-tertiary"
+                            : "text-on-surface"
                       }`}
                     >
                       {entry.rank}
@@ -140,7 +145,8 @@ export function RankingsTable({
                       )}
                     </div>
                     <span className="truncate font-sans text-[12px] text-tertiary">
-                      {entry.subtitle ?? `Level ${entry.level}: ${entry.level_title}`}
+                      {entry.subtitle ??
+                        `Level ${entry.level}: ${entry.level_title}`}
                     </span>
                   </div>
                 </div>
@@ -224,7 +230,8 @@ export function RankingsTable({
                     {entry.name}
                   </span>
                   <span className="font-sans text-[11px] text-outline">
-                    {entry.subtitle ?? `Level ${entry.level}: ${entry.level_title}`}
+                    {entry.subtitle ??
+                      `Level ${entry.level}: ${entry.level_title}`}
                   </span>
                 </div>
               </div>
@@ -293,7 +300,8 @@ export function RankingsTable({
                     {entry.name}
                   </span>
                   <span className="font-sans text-[11px] font-semibold text-error">
-                    {entry.subtitle ?? `Level ${entry.level}: ${entry.level_title}`}
+                    {entry.subtitle ??
+                      `Level ${entry.level}: ${entry.level_title}`}
                   </span>
                 </div>
               </div>

@@ -10,9 +10,7 @@ export function RegisterPanelWrapper() {
   const searchParams = useSearchParams();
   const callbackUrl = searchParams.get("callbackUrl") ?? "/home";
 
-  return (
-    <RegisterPanel callbackUrl={callbackUrl} router={router} />
-  );
+  return <RegisterPanel callbackUrl={callbackUrl} router={router} />;
 }
 
 /** Suspense boundary untuk register panel */

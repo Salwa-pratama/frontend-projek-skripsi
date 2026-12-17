@@ -520,27 +520,11 @@
         },
         {
           "type": "table",
-          "head": [
-            "Operation",
-            "Result",
-            "Notes"
-          ],
+          "head": ["Operation", "Result", "Notes"],
           "rows": [
-            [
-              "x or y",
-              "if x is true, then x, else\ny",
-              "(1)"
-            ],
-            [
-              "x and y",
-              "if x is false, then x, else\ny",
-              "(2)"
-            ],
-            [
-              "not x",
-              "if x is false, then True,\nelse False",
-              "(3)"
-            ]
+            ["x or y", "if x is true, then x, else\ny", "(1)"],
+            ["x and y", "if x is false, then x, else\ny", "(2)"],
+            ["not x", "if x is false, then True,\nelse False", "(3)"]
           ],
           "id": "boolean-operations-and-or-not.1"
         },
@@ -600,43 +584,16 @@
         },
         {
           "type": "table",
-          "head": [
-            "Operation",
-            "Meaning"
-          ],
+          "head": ["Operation", "Meaning"],
           "rows": [
-            [
-              "<",
-              "strictly less than"
-            ],
-            [
-              "<=",
-              "less than or equal"
-            ],
-            [
-              ">",
-              "strictly greater than"
-            ],
-            [
-              ">=",
-              "greater than or equal"
-            ],
-            [
-              "==",
-              "equal"
-            ],
-            [
-              "!=",
-              "not equal"
-            ],
-            [
-              "is",
-              "object identity"
-            ],
-            [
-              "is not",
-              "negated object identity"
-            ]
+            ["<", "strictly less than"],
+            ["<=", "less than or equal"],
+            [">", "strictly greater than"],
+            [">=", "greater than or equal"],
+            ["==", "equal"],
+            ["!=", "not equal"],
+            ["is", "object identity"],
+            ["is not", "negated object identity"]
           ],
           "id": "comparisons.2"
         },
@@ -703,109 +660,29 @@
         },
         {
           "type": "table",
-          "head": [
-            "Operation",
-            "Result",
-            "Notes",
-            "Full documentation"
-          ],
+          "head": ["Operation", "Result", "Notes", "Full documentation"],
           "rows": [
-            [
-              "x + y",
-              "sum of x and y",
-              "",
-              ""
-            ],
-            [
-              "x - y",
-              "difference of x and y",
-              "",
-              ""
-            ],
-            [
-              "x * y",
-              "product of x and y",
-              "",
-              ""
-            ],
-            [
-              "x / y",
-              "quotient of x and y",
-              "",
-              ""
-            ],
-            [
-              "x // y",
-              "floored quotient of x and\ny",
-              "(1)(2)",
-              ""
-            ],
-            [
-              "x % y",
-              "remainder of x / y",
-              "(2)",
-              ""
-            ],
-            [
-              "-x",
-              "x negated",
-              "",
-              ""
-            ],
-            [
-              "+x",
-              "x unchanged",
-              "",
-              ""
-            ],
-            [
-              "abs(x)",
-              "absolute value or magnitude of\nx",
-              "",
-              "abs()"
-            ],
-            [
-              "int(x)",
-              "x converted to integer",
-              "(3)(6)",
-              "int()"
-            ],
-            [
-              "float(x)",
-              "x converted to floating point",
-              "(4)(6)",
-              "float()"
-            ],
+            ["x + y", "sum of x and y", "", ""],
+            ["x - y", "difference of x and y", "", ""],
+            ["x * y", "product of x and y", "", ""],
+            ["x / y", "quotient of x and y", "", ""],
+            ["x // y", "floored quotient of x and\ny", "(1)(2)", ""],
+            ["x % y", "remainder of x / y", "(2)", ""],
+            ["-x", "x negated", "", ""],
+            ["+x", "x unchanged", "", ""],
+            ["abs(x)", "absolute value or magnitude of\nx", "", "abs()"],
+            ["int(x)", "x converted to integer", "(3)(6)", "int()"],
+            ["float(x)", "x converted to floating point", "(4)(6)", "float()"],
             [
               "complex(re, im)",
               "a complex number with real part\nre, imaginary part im.\nim defaults to zero.",
               "(6)",
               "complex()"
             ],
-            [
-              "c.conjugate()",
-              "conjugate of the complex number\nc",
-              "",
-              ""
-            ],
-            [
-              "divmod(x, y)",
-              "the pair (x // y, x % y)",
-              "(2)",
-              "divmod()"
-            ],
-            [
-              "pow(x, y)",
-              "x to the power y",
-              "(5)",
-              "pow()"
-            ],
-            [
-              "x ** y",
-              "x to the power y",
-              "(5)",
-              ""
-            ]
+            ["c.conjugate()", "conjugate of the complex number\nc", "", ""],
+            ["divmod(x, y)", "the pair (x // y, x % y)", "(2)", "divmod()"],
+            ["pow(x, y)", "x to the power y", "(5)", "pow()"],
+            ["x ** y", "x to the power y", "(5)", ""]
           ],
           "id": "numeric-types-int-float-complex.5"
         },
@@ -875,27 +752,15 @@
         },
         {
           "type": "table",
-          "head": [
-            "Operation",
-            "Result"
-          ],
+          "head": ["Operation", "Result"],
           "rows": [
-            [
-              "math.trunc(x)",
-              "x truncated to Integral"
-            ],
+            ["math.trunc(x)", "x truncated to Integral"],
             [
               "round(x[,\nn])",
               "x rounded to n digits,\nrounding half to even. If n is\nomitted, it defaults to 0."
             ],
-            [
-              "math.floor(x)",
-              "the greatest Integral\n<= x"
-            ],
-            [
-              "math.ceil(x)",
-              "the least Integral >= x"
-            ]
+            ["math.floor(x)", "the greatest Integral\n<= x"],
+            ["math.ceil(x)", "the least Integral >= x"]
           ],
           "id": "numeric-types-int-float-complex.9"
         },

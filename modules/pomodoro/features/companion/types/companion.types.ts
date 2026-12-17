@@ -1,6 +1,7 @@
-export type PomodoroStatusState = 'stopped' | 'running' | 'paused' | 'completed';
-export type PomodoroMode = 'work' | 'short_break' | 'long_break';
-export type PomodoroAction = 'start' | 'pause' | 'reset';
+export type PomodoroStatusState =
+  "stopped" | "running" | "paused" | "completed";
+export type PomodoroMode = "work" | "short_break" | "long_break";
+export type PomodoroAction = "start" | "pause" | "reset";
 
 export interface PomodoroStatus {
   status: PomodoroStatusState;

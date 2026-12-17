@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { rewardService } from '../../services/reward.service';
-import { rewardKeys } from '../reward.keys';
-import { profileKeys } from '@/modules/gamification/features/profile/hooks/profile.keys';
-import { leaderboardKeys } from '@/modules/gamification/features/leaderboard/hooks/leaderboard.keys';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { rewardService } from "../../services/reward.service";
+import { rewardKeys } from "../reward.keys";
+import { profileKeys } from "@/modules/gamification/features/profile/hooks/profile.keys";
+import { leaderboardKeys } from "@/modules/gamification/features/leaderboard/hooks/leaderboard.keys";
 
 /**
  * Mutation klaim hadiah harian.

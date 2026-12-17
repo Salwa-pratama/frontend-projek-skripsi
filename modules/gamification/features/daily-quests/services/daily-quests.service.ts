@@ -1,5 +1,9 @@
-import { internalClient } from '@/lib/api-client';
-import type { DailyQuestsResponse, UIDailyQuest, UIDailyQuests } from '../types/daily-quests.types';
+import { internalClient } from "@/lib/api-client";
+import type {
+  DailyQuestsResponse,
+  UIDailyQuest,
+  UIDailyQuests,
+} from "../types/daily-quests.types";
 
 function transformDailyQuests(data: DailyQuestsResponse): UIDailyQuests {
   const quests: UIDailyQuest[] = data.quests.map((quest) => ({
@@ -13,7 +17,8 @@ function transformDailyQuests(data: DailyQuestsResponse): UIDailyQuests {
 
 export const dailyQuestsService = {
   async getDailyQuests(): Promise<UIDailyQuests> {
-    const { data } = await internalClient.get<DailyQuestsResponse>('/daily-quests');
+    const { data } =
+      await internalClient.get<DailyQuestsResponse>("/daily-quests");
     return transformDailyQuests(data);
   },
 };

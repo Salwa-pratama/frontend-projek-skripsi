@@ -33,14 +33,14 @@ export function FeatureCard({
   return (
     <article
       className={cn(
-        "group flex flex-col justify-between gap-space-lg rounded-2xl bg-surface-container p-space-xl shadow-tactile-md transition-transform hover:-translate-y-1",
+        "group flex flex-col justify-between gap-space-lg rounded-xl bg-surface-container p-space-xl shadow-tactile-md transition-transform hover:-translate-y-1",
         className,
       )}
     >
       <div className="flex flex-col gap-space-sm">
         <div
           className={cn(
-            "flex h-12 w-12 items-center justify-center rounded-xl",
+            "flex h-12 w-12 items-center justify-center rounded-lg",
             toneStyles[tone],
           )}
         >

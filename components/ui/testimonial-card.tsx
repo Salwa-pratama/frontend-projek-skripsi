@@ -5,7 +5,7 @@ import type { Testimonial } from "@/lib/landing-content";
 /** Kartu testimoni dengan foto lokal dan label profil contoh. */
 export function TestimonialCard({ quote, role, avatar, alt }: Testimonial) {
   return (
-    <article className="flex flex-col justify-between gap-space-md rounded-2xl bg-surface-container p-space-lg shadow-tactile-md">
+    <article className="flex flex-col justify-between gap-space-md rounded-xl bg-surface-container p-space-lg shadow-tactile-md">
       <div className="flex flex-col gap-space-sm">
         <Icon
           name="format_quote"
@@ -22,7 +22,7 @@ export function TestimonialCard({ quote, role, avatar, alt }: Testimonial) {
           alt={alt}
           width={48}
           height={48}
-          className="h-12 w-12 rounded-xl bg-surface-container-highest object-cover shadow-tactile-sm"
+          className="h-12 w-12 rounded-lg bg-surface-container-highest object-cover shadow-tactile-sm"
         />
         <div>
           <h4 className="text-body-md font-bold text-on-surface">{role}</h4>

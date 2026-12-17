@@ -9,7 +9,10 @@ type MessageBubbleProps = {
   isOptimistic?: boolean;
 };
 
-export function MessageBubble({ message, isOptimistic = false }: MessageBubbleProps) {
+export function MessageBubble({
+  message,
+  isOptimistic = false,
+}: MessageBubbleProps) {
   const isUser = message.role === "user";
 
   return (
@@ -33,20 +36,24 @@ export function MessageBubble({ message, isOptimistic = false }: MessageBubblePr
             : "bg-surface-container-high text-on-surface rounded-bl-md",
         )}
       >
-        <div className="prose prose-sm max-w-none">
-          {message.content}
-        </div>
+        <div className="prose prose-sm max-w-none">{message.content}</div>
 
         {message.sources && message.sources.length > 0 && (
           <details className="group">
             <summary className="flex items-center gap-1.5 text-xs font-medium cursor-pointer opacity-70 hover:opacity-100">
               <Icon name="menu_book" className="text-[14px]" />
               <span>Sumber ({message.sources.length})</span>
-              <Icon name="expand_more" className="text-[16px] transition-transform group-open:rotate-180" />
+              <Icon
+                name="expand_more"
+                className="text-[16px] transition-transform group-open:rotate-180"
+              />
             </summary>
             <div className="mt-2 space-y-2 text-xs">
               {message.sources.map((source, index) => (
-                <div key={index} className="rounded-lg bg-surface-container p-2">
+                <div
+                  key={index}
+                  className="rounded-lg bg-surface-container p-2"
+                >
                   <a
                     href={source.url}
                     target="_blank"

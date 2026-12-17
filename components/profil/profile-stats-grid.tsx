@@ -8,6 +8,7 @@ type ProfileStatsGridProps = {
 /**
  * Grid 5 Kartu Bento Statistik & Metrik Pembelajaran Pengguna.
  * Data dihitung dari profil real (backend).
+ * Desain sesuai referensi lofi pixel v2.
  */
 export function ProfileStatsGrid({ profile }: ProfileStatsGridProps) {
   const stats = profile
@@ -16,7 +17,10 @@ export function ProfileStatsGrid({ profile }: ProfileStatsGridProps) {
           id: "streak",
           label: "Streak Aktif",
           value: `${profile.streak} Hari`,
-          subtext: profile.streak >= 7 ? "Luar biasa! 🔥" : "Pertahankan ritme harian!",
+          subtext:
+            profile.streak >= 7
+              ? "Luar biasa! 🔥"
+              : "Pertahankan ritme harian!",
           icon: "local_fire_department",
           tone: "secondary" as const,
         },
@@ -48,7 +52,8 @@ export function ProfileStatsGrid({ profile }: ProfileStatsGridProps) {
           id: "badges",
           label: "Lencana",
           value: `${profile.badges.length}`,
-          subtext: profile.badges.length > 0 ? "Koleksi terbuka" : "Belum ada lencana",
+          subtext:
+            profile.badges.length > 0 ? "Koleksi terbuka" : "Belum ada lencana",
           icon: "badge",
           tone: "tertiary" as const,
         },

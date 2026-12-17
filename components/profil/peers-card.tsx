@@ -7,6 +7,7 @@ import { usePeers } from "@/modules/gamification/features/peers/hooks/queries/us
  * Kartu Teman Sekelas — menampilkan user lain dengan kelas yang sama.
  * Data dari backend via usePeers hook.
  * Sembunyikan jika peers kosong atau user tidak punya kelas.
+ * Desain sesuai referensi lofi pixel v2.
  */
 export function PeersCard() {
   const { data: peersData, isLoading, error } = usePeers();
@@ -35,7 +36,10 @@ export function PeersCard() {
         </div>
         <div className="space-y-3">
           {Array.from({ length: 2 }).map((_, i) => (
-            <div key={i} className="flex items-center justify-between p-3 bg-surface-container-low rounded-2xl animate-pulse">
+            <div
+              key={i}
+              className="flex items-center justify-between p-3 bg-surface-container-low rounded-2xl animate-pulse"
+            >
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-surface-container-high" />
                 <div className="space-y-1">
@@ -112,7 +116,8 @@ export function PeersCard() {
                     {peer.name}
                   </h4>
                   <p className="font-code-md text-xs text-on-surface-variant">
-                    Level {peer.level} • {peer.focusXp.toLocaleString("id-ID")} XP • {peer.badgesCount} Badge
+                    Level {peer.level} • {peer.focusXp.toLocaleString("id-ID")}{" "}
+                    XP • {peer.badgesCount} Badge
                   </p>
                 </div>
               </div>
@@ -121,7 +126,10 @@ export function PeersCard() {
                 type="button"
                 className="px-3 py-1.5 rounded-xl font-label-badge text-xs active:translate-y-0.5 transition-all flex items-center gap-1.5 bg-surface-container-high hover:bg-surface-bright text-on-surface shadow-[0_2px_0_0_#041015]"
               >
-                <Icon name="front_hand" className="text-[16px] text-secondary" />
+                <Icon
+                  name="front_hand"
+                  className="text-[16px] text-secondary"
+                />
                 <span>Sorak</span>
               </button>
             </div>

@@ -15,8 +15,14 @@ type BoosterCardProps = {
 /**
  * Kartu Item Booster & Daya Tahan Belajar (Nyawa, Streak Freeze, 2x XP, dsb).
  * Data dari backend via UICatalogItem.
+ * Desain sesuai referensi lofi pixel v2.
  */
-export function BoosterCard({ item, onBuy, onUse, isLoading }: BoosterCardProps) {
+export function BoosterCard({
+  item,
+  onBuy,
+  onUse,
+  isLoading,
+}: BoosterCardProps) {
   const isHeart = item.icon === "favorite";
   const isHeartsRefill = item.effect === "hearts_refill";
   const isHeartsUnlimited = item.effect === "hearts_unlimited";
@@ -58,13 +64,22 @@ export function BoosterCard({ item, onBuy, onUse, isLoading }: BoosterCardProps)
   };
 
   const getStatusBadge = () => {
-    if (isActive) return { label: `AKTIF ${formatTime(remainingMs)}`, tone: "primary" as const };
+    if (isActive)
+      return {
+        label: `AKTIF ${formatTime(remainingMs)}`,
+        tone: "primary" as const,
+      };
     if (isOwned) {
-      if (canUse) return { label: `${item.quantity}x`, tone: "secondary" as const };
-      if (isHeartsRefill) return { label: "Nyawa Penuh", tone: "error" as const };
+      if (canUse)
+        return { label: `${item.quantity}x`, tone: "secondary" as const };
+      if (isHeartsRefill)
+        return { label: "Nyawa Penuh", tone: "error" as const };
       return { label: "DIMILIKI", tone: "surface" as const };
     }
-    return { label: item.price.toLocaleString("id-ID") + " Koin", tone: "tertiary" as const };
+    return {
+      label: item.price.toLocaleString("id-ID") + " Koin",
+      tone: "tertiary" as const,
+    };
   };
 
   const status = getStatusBadge();
@@ -76,7 +91,11 @@ export function BoosterCard({ item, onBuy, onUse, isLoading }: BoosterCardProps)
         <div className="relative flex h-32 w-full items-center justify-center overflow-hidden rounded-xl border border-surface-container-high/60 bg-surface-container-low">
           <div
             className={`absolute inset-0 bg-radial ${
-              isHeart ? "from-error/15" : isHeartsUnlimited ? "from-primary/15" : "from-tertiary/15"
+              isHeart
+                ? "from-error/15"
+                : isHeartsUnlimited
+                  ? "from-primary/15"
+                  : "from-tertiary/15"
             } to-transparent`}
           />
 

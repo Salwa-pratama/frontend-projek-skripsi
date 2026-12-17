@@ -16,7 +16,7 @@ export interface ActivityResponse {
 export interface UIActivityCell {
   date: string;
   count: number;
-  intensity: 'none' | 'low' | 'medium' | 'high' | 'mastery';
+  intensity: "none" | "low" | "medium" | "high" | "mastery";
 }
 
 /** UI-friendly activity week. */
@@ -28,19 +28,19 @@ export interface UIActivity {
 }
 
 /** Map count to intensity level. */
-export function getIntensity(count: number): UIActivityCell['intensity'] {
-  if (count === 0) return 'none';
-  if (count <= 2) return 'low';
-  if (count <= 5) return 'medium';
-  if (count <= 9) return 'high';
-  return 'mastery';
+export function getIntensity(count: number): UIActivityCell["intensity"] {
+  if (count === 0) return "none";
+  if (count <= 2) return "low";
+  if (count <= 5) return "medium";
+  if (count <= 9) return "high";
+  return "mastery";
 }
 
 /** Intensity styles for heatmap cells. */
-export const intensityStyles: Record<UIActivityCell['intensity'], string> = {
-  none: 'bg-surface-container-high/60',
-  low: 'bg-tertiary/40',
-  medium: 'bg-tertiary/70',
-  high: 'bg-tertiary',
-  mastery: 'bg-secondary shadow-[0_0_10px_rgba(239,197,43,0.5)]',
+export const intensityStyles: Record<UIActivityCell["intensity"], string> = {
+  none: "bg-surface-container-high/60",
+  low: "bg-tertiary/40",
+  medium: "bg-tertiary/70",
+  high: "bg-tertiary",
+  mastery: "bg-secondary shadow-[0_0_10px_rgba(239,197,43,0.5)]",
 };

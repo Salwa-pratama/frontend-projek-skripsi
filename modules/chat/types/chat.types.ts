@@ -61,5 +61,6 @@ export const chatKeys = {
   all: ["chat"] as const,
   sessions: () => [...chatKeys.all, "sessions"] as const,
   session: (id: number) => [...chatKeys.all, "session", id] as const,
-  messages: (sessionId: number) => [...chatKeys.all, "messages", sessionId] as const,
+  messages: (sessionId: number) =>
+    [...chatKeys.all, "messages", sessionId] as const,
 } as const;

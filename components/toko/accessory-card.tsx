@@ -14,8 +14,14 @@ type AccessoryCardProps = {
  * Kartu Item Badge Gelar, Skin Avatar Maskot, dan Aksesoris.
  * Data dari backend via UICatalogItem (kind === "accessory").
  * Bundle disembunyikan di TokoView, jadi tidak perlu handle bundle di sini.
+ * Desain sesuai referensi lofi pixel v2.
  */
-export function AccessoryCard({ item, onBuy, onEquip, isLoading }: AccessoryCardProps) {
+export function AccessoryCard({
+  item,
+  onBuy,
+  onEquip,
+  isLoading,
+}: AccessoryCardProps) {
   const isOwned = item.isOwned;
   const isEquipped = item.isEquipped;
   const canEquip = item.canEquip;

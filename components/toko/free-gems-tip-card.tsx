@@ -7,6 +7,7 @@ type FreeKoinTipCardProps = {
 
 /**
  * Kartu Tips Panduan Mendapatkan Koin Gratis dengan tautan ke halaman Misi.
+ * Desain sesuai referensi lofi pixel v2.
  */
 export function FreeKoinTipCard({
   misiHref = "/home/misi",

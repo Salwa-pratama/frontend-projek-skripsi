@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { apiClient } from "@/lib/api-client";
-import { backendErrorMessage, normalizeTokens, backendBaseUrl } from "@/lib/backend-auth";
+import {
+  serverApiClient,
+  backendErrorMessage,
+  normalizeTokens,
+} from "@/lib/backend-auth";
 
 /** POST /api/auth/login — proxy ke backend Flask */
 export async function POST(request: NextRequest) {
@@ -17,8 +20,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Forward ke backend Flask
-    const response = await apiClient.post(`${backendBaseUrl()}/auth/login`, {
+    // Forward ke backend Flask (serverApiClient sudah pakai INTERNAL_API_URL)
+    const response = await serverApiClient.post("/auth/login", {
       identifier,
       password,
     });
@@ -58,7 +61,8 @@ export async function POST(request: NextRequest) {
       if (axiosError.response) {
         return NextResponse.json(
           {
-            error: backendErrorMessage(axiosError.response.data) ?? "Login gagal",
+            error:
+              backendErrorMessage(axiosError.response.data) ?? "Login gagal",
             statusCode: axiosError.response.status,
           },
           { status: axiosError.response.status },

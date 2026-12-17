@@ -1,10 +1,10 @@
-'use client';
+"use client";
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { storeService } from '../../services/store.service';
-import { storeKeys } from '../store.keys';
-import { profileKeys } from '@/modules/gamification/features/profile/hooks/profile.keys';
-import { leaderboardKeys } from '@/modules/gamification/features/leaderboard/hooks/leaderboard.keys';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { storeService } from "../../services/store.service";
+import { storeKeys } from "../store.keys";
+import { profileKeys } from "@/modules/gamification/features/profile/hooks/profile.keys";
+import { leaderboardKeys } from "@/modules/gamification/features/leaderboard/hooks/leaderboard.keys";
 
 /**
  * Mutation beli item dengan idempotency_key.
@@ -21,7 +21,7 @@ export function usePurchase() {
       queryClient.invalidateQueries({ queryKey: storeKeys.inventory() });
       queryClient.invalidateQueries({ queryKey: profileKeys.all });
       queryClient.invalidateQueries({ queryKey: leaderboardKeys.all });
-      queryClient.invalidateQueries({ queryKey: ['gamification', 'hearts'] });
+      queryClient.invalidateQueries({ queryKey: ["gamification", "hearts"] });
     },
   });
 }

@@ -20,7 +20,10 @@ export const authService = {
 
   /** Login dengan email atau NPM */
   async login(input: LoginInput): Promise<AuthTokens> {
-    const { data } = await internalClient.post<AuthTokens>("/auth/login", input);
+    const { data } = await internalClient.post<AuthTokens>(
+      "/auth/login",
+      input,
+    );
     return data;
   },
 

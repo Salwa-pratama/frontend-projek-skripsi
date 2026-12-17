@@ -21,29 +21,30 @@ const defaultWinners: {
     subtitle: "14 Hari Streak",
     xp: 1250,
     streak: 14,
-    avatarUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuC8jU5jxEy0cgzKxlz4lL4Psql6C7eiWDucyqRvnREQZKIfv-jKTk38pZ9l_8Gr1AVHh_OKe4rg2CqbJvPcXLp5bLnSENoO3J5Vav8GMDBLBCUTUR2n7-Yq-w1gmL5CpwnTPytt0Susy7dhsAhB2leSL5kSzJRa9uHmkOAA0K5FJlr80YRG9mqpngHep9h8bMxcUeyr6eBxFISOq51vvHGwRhV0geDIxY9gheXVmi03",
+    avatarUrl: undefined,
+    avatarInitials: "BD",
   },
   second: {
     rank: 2,
     name: "SitiPy_Pro",
     subtitle: "Recursion Master",
     xp: 980,
-    avatarUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuAw-f2iVzMV5tfrgFx6oAoICqMIiAnqIZ7j3-Cn9_ro_ZGK9wsblFvGA_bA39wjXrXSVKX3Qc5rpJzATAc4Y3ptD3srZ5YurDG63S_3nEN2e66FadKjPAAxgFhGukyNEnL4bCeIpAZcthX4pAEIxuuOVPwGOiuFgsNGbplJAo-dR4sTS3205wm41rhadJZpofMNH0gKvaKEZo5XGotQh-NqX84Kypq3JvbUUUiheAQL",
+    avatarUrl: undefined,
+    avatarInitials: "SP",
   },
   third: {
     rank: 3,
     name: "RianAlgorithms",
     subtitle: "Bug Hunter",
     xp: 890,
-    avatarUrl:
-      "https://lh3.googleusercontent.com/aida-public/AB6AXuC3i8KQX7cjXtlPeVCjuX2Pxr2FFT5_638wZEl6wQcb9XqE6XEqTNIIM9KVpGATKwG5sEkOkU6KZ-ge2FIEwveyk4483Ee1plklEjqZQ327kE_goIb6kJGNJEAQrutUB09gtziLsPsByV4NbuK9uEws637w83fbCMVoCCyRCNRAsWwlmsRuIS0WdTuK-i2Xd3xilctZ8Nwgr3pByGTDBdze-EEpY1Foo_uxk99oQUNw",
+    avatarUrl: undefined,
+    avatarInitials: "RA",
   },
 };
 
 /**
  * Komponen Podium 3 Besar Juara Mingguan (Pilar Berjenjang Taktil 3D).
+ * Desain sesuai referensi lofi pixel v2.
  */
 export function PodiumSection({
   topWinners = defaultWinners,
@@ -80,7 +81,9 @@ export function PodiumSection({
                     unoptimized
                   />
                 ) : (
-                  <span className="font-bold text-on-surface">{second.avatarInitials ?? "#2"}</span>
+                  <span className="font-bold text-on-surface">
+                    {second.avatarInitials ?? "#2"}
+                  </span>
                 )}
               </div>
               <div className="absolute -bottom-2 rounded-full border border-surface-container-high bg-outline px-2 py-0.5 font-sans text-body-sm font-black text-surface-container-lowest shadow-tactile-xs">
@@ -134,7 +137,9 @@ export function PodiumSection({
                     unoptimized
                   />
                 ) : (
-                  <span className="font-bold text-on-secondary">{first.avatarInitials ?? "#1"}</span>
+                  <span className="font-bold text-on-secondary">
+                    {first.avatarInitials ?? "#1"}
+                  </span>
                 )}
               </div>
               <div className="absolute -bottom-2.5 rounded-full border border-secondary bg-secondary px-3 py-0.5 font-sans text-headline-sm font-black text-on-secondary shadow-tactile-xs">
@@ -191,7 +196,9 @@ export function PodiumSection({
                     unoptimized
                   />
                 ) : (
-                  <span className="font-bold text-on-surface">{third.avatarInitials ?? "#3"}</span>
+                  <span className="font-bold text-on-surface">
+                    {third.avatarInitials ?? "#3"}
+                  </span>
                 )}
               </div>
               <div className="absolute -bottom-2 rounded-full border border-surface-container-high bg-on-secondary-fixed-variant px-2 py-0.5 font-sans text-body-sm font-black text-secondary-fixed shadow-tactile-xs">

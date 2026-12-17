@@ -4,13 +4,14 @@ import { Icon } from "@/components/ui/icon";
 import { HeroCodePreview } from "@/components/landing/hero-code-preview";
 import { landingStats } from "@/lib/landing-content";
 
-/** Hero utama landing page. */
+/** Hero utama landing page — v2 Lofi Pixel. */
 export function HeroSection() {
   return (
-    <section className="relative w-full overflow-hidden py-space-xl lg:py-space-2xl">
-      <div className="pointer-events-none absolute -left-20 -top-32 h-96 w-96 rounded-full bg-primary-container/15 blur-3xl" />
-      <div className="pointer-events-none absolute -right-32 top-1/2 h-[30rem] w-[30rem] rounded-full bg-secondary/10 blur-3xl" />
-      <div className="pointer-events-none absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-tertiary-container/15 blur-3xl" />
+    <section className="relative w-full overflow-hidden px-gutter md:px-margin-desktop py-space-xl lg:py-space-2xl lofi-pixel-grid border-b-2 border-outline-variant">
+      {/* Ambient Soft Dusk Blobs */}
+      <div className="pointer-events-none absolute -top-32 -left-20 w-96 h-96 rounded-full bg-primary/10 blur-3xl" />
+      <div className="pointer-events-none absolute -right-32 top-1/2 h-[30rem] w-[30rem] rounded-full bg-secondary/5 blur-3xl" />
+      <div className="pointer-events-none absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-tertiary/5 blur-3xl" />
 
       <Container className="relative z-10 grid grid-cols-1 items-center gap-space-xl lg:grid-cols-12">
         <div className="flex flex-col gap-space-md text-left lg:col-span-7">
@@ -37,7 +38,7 @@ export function HeroSection() {
           </p>
 
           <div className="flex flex-wrap items-center gap-space-md pt-space-xs">
-            <ButtonLink href="/daftar" size="lg">
+            <ButtonLink href="/daftar" size="lg" variant="primary">
               <Icon
                 name="swords"
                 className="text-[22px] transition-transform group-hover:rotate-12"

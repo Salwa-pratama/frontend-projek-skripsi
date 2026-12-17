@@ -1,6 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { apiClient } from "@/lib/api-client";
-import { backendBaseUrl } from "@/lib/backend-auth";
+import { serverApiClient } from "@/lib/backend-auth";
 
 interface BackendData {
   ok?: boolean;
@@ -30,7 +29,10 @@ export async function POST(request: NextRequest) {
   } catch {
     // body tidak wajib
   }
-  const slug = typeof body.slug === "string" && body.slug.trim() ? body.slug.trim() : undefined;
+  const slug =
+    typeof body.slug === "string" && body.slug.trim()
+      ? body.slug.trim()
+      : undefined;
 
   try {
     let accessToken = request.headers
@@ -43,7 +45,7 @@ export async function POST(request: NextRequest) {
       process.env.INTERNAL_ADMIN_EMAIL &&
       process.env.INTERNAL_ADMIN_PASSWORD
     ) {
-      const adminLogin = await apiClient.post(`${backendBaseUrl()}/auth/login`, {
+      const adminLogin = await serverApiClient.post("/auth/login", {
         identifier: process.env.INTERNAL_ADMIN_EMAIL,
         password: process.env.INTERNAL_ADMIN_PASSWORD,
       });
@@ -64,8 +66,8 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const response = await apiClient.post(
-      `${backendBaseUrl()}/admin/corpus/resync`,
+    const response = await serverApiClient.post(
+      "/admin/corpus/resync",
       slug ? { slug } : {},
       {
         headers: { Authorization: `Bearer ${accessToken}` },
@@ -91,19 +93,23 @@ export async function POST(request: NextRequest) {
         response?: { status: number; data: unknown };
       };
       const axiosData = axiosError.response?.data as
-        | { error?: { message?: string } | string }
-        | undefined;
+        { error?: { message?: string } | string } | undefined;
       const message =
         typeof axiosData?.error === "string"
           ? axiosData.error
-          : axiosData?.error?.message ?? "Sinkronisasi gagal";
+          : (axiosData?.error?.message ?? "Sinkronisasi gagal");
       return NextResponse.json(
         { ok: false, regenerated: 0, chapters: 0, error: message },
         { status: 200 },
       );
     }
     return NextResponse.json(
-      { ok: false, regenerated: 0, chapters: 0, error: "Terjadi kesalahan server" },
+      {
+        ok: false,
+        regenerated: 0,
+        chapters: 0,
+        error: "Terjadi kesalahan server",
+      },
       { status: 200 },
     );
   }

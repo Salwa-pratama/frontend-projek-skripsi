@@ -80,32 +80,34 @@ export function AuthGuard({ children, fallback = null }: AuthGuardProps) {
 
   // User tidak terautentikasi
   if (!user && !isLoading) {
-    return fallback ?? (
-      <div className="flex h-full items-center justify-center">
-        <div className="flex flex-col items-center gap-4 text-center p-6">
-          <Icon
-            name="lock"
-            className="h-12 w-12 text-on-surface-variant/50"
-          />
-          <h2 className="text-headline-sm font-bold text-on-surface">
-            Sesi Berakhir
-          </h2>
-          <p className="max-w-sm text-body-md text-on-surface-variant">
-            Silakan masuk kembali untuk melanjutkan.
-          </p>
-          <Button
-            onClick={() => {
-              const loginUrl = new URL("/masuk", window.location.origin);
-              loginUrl.searchParams.set("callbackUrl", pathname);
-              router.push(loginUrl.toString());
-            }}
-            size="lg"
-          >
-            <Icon name="login" className="text-[20px]" />
-            <span>Masuk Kembali</span>
-          </Button>
+    return (
+      fallback ?? (
+        <div className="flex h-full items-center justify-center">
+          <div className="flex flex-col items-center gap-4 text-center p-6">
+            <Icon
+              name="lock"
+              className="h-12 w-12 text-on-surface-variant/50"
+            />
+            <h2 className="text-headline-sm font-bold text-on-surface">
+              Sesi Berakhir
+            </h2>
+            <p className="max-w-sm text-body-md text-on-surface-variant">
+              Silakan masuk kembali untuk melanjutkan.
+            </p>
+            <Button
+              onClick={() => {
+                const loginUrl = new URL("/masuk", window.location.origin);
+                loginUrl.searchParams.set("callbackUrl", pathname);
+                router.push(loginUrl.toString());
+              }}
+              size="lg"
+            >
+              <Icon name="login" className="text-[20px]" />
+              <span>Masuk Kembali</span>
+            </Button>
+          </div>
         </div>
-      </div>
+      )
     );
   }
 

@@ -34,6 +34,7 @@ interface ToastMessage {
 /**
  * Tampilan konten modular untuk Tab Toko / Bazaar.
  * Data dari backend via useCatalog, mutations via usePurchase/useEquip/useUseItem.
+ * Desain sesuai referensi lofi pixel v2.
  */
 export function TokoView() {
   const [activeCategory, setActiveCategory] = useState<CategoryFilter>("all");
@@ -55,9 +56,18 @@ export function TokoView() {
   }, [items, activeCategory]);
 
   // Group by kind
-  const boosters = useMemo(() => filteredItems.filter((item) => item.kind === "booster"), [filteredItems]);
-  const themes = useMemo(() => filteredItems.filter((item) => item.kind === "theme"), [filteredItems]);
-  const accessories = useMemo(() => filteredItems.filter((item) => item.kind === "accessory"), [filteredItems]);
+  const boosters = useMemo(
+    () => filteredItems.filter((item) => item.kind === "booster"),
+    [filteredItems],
+  );
+  const themes = useMemo(
+    () => filteredItems.filter((item) => item.kind === "theme"),
+    [filteredItems],
+  );
+  const accessories = useMemo(
+    () => filteredItems.filter((item) => item.kind === "accessory"),
+    [filteredItems],
+  );
 
   const showToast = useCallback((type: ToastType, message: string) => {
     const id = crypto.randomUUID();
@@ -74,24 +84,43 @@ export function TokoView() {
         return;
       }
       if (coins < item.price) {
-        showToast("error", `Koin tidak cukup untuk membeli ${item.title}! Butuh ${item.price} Koin, kamu punya ${coins}.`);
+        showToast(
+          "error",
+          `Koin tidak cukup untuk membeli ${item.title}! Butuh ${item.price} Koin, kamu punya ${coins}.`,
+        );
         return;
       }
 
       const idempotencyKey = crypto.randomUUID();
       try {
-        const result = await purchaseMutation.mutateAsync({ item_slug: item.slug, idempotency_key: idempotencyKey });
+        const result = await purchaseMutation.mutateAsync({
+          item_slug: item.slug,
+          idempotency_key: idempotencyKey,
+        });
         const applied = result?.applied;
         if (applied === "hearts_unlimited") {
-          showToast("success", `Berhasil membeli ${item.title}! Nyawa tak terbatas aktif 60 menit.`);
+          showToast(
+            "success",
+            `Berhasil membeli ${item.title}! Nyawa tak terbatas aktif 60 menit.`,
+          );
         } else {
-          showToast("success", `Berhasil membeli ${item.title}! Saldo: ${coins - item.price} Koin.`);
+          showToast(
+            "success",
+            `Berhasil membeli ${item.title}! Saldo: ${coins - item.price} Koin.`,
+          );
         }
       } catch (err: unknown) {
-        const axiosError = err as { response?: { status?: number; data?: { error?: { code?: string; message?: string } } } };
+        const axiosError = err as {
+          response?: {
+            status?: number;
+            data?: { error?: { code?: string; message?: string } };
+          };
+        };
         const status = axiosError.response?.status;
         const errorCode = axiosError.response?.data?.error?.code;
-        const errorMessage = axiosError.response?.data?.error?.message ?? "Gagal membeli item. Coba lagi.";
+        const errorMessage =
+          axiosError.response?.data?.error?.message ??
+          "Gagal membeli item. Coba lagi.";
         if (status === 409 && errorCode === "hearts_full") {
           showToast("error", errorMessage); // "Nyawa kamu masih penuh."
         } else {
@@ -99,7 +128,7 @@ export function TokoView() {
         }
       }
     },
-    [coins, purchaseMutation, showToast]
+    [coins, purchaseMutation, showToast],
   );
 
   const handleEquip = useCallback(
@@ -109,12 +138,18 @@ export function TokoView() {
         await equipMutation.mutateAsync(item.slug);
         showToast("success", `${item.title} dipakai!`);
       } catch (err: unknown) {
-        const axiosError = err as { response?: { status?: number; data?: { error?: { code?: string; message?: string } } } };
-        const errorMessage = axiosError.response?.data?.error?.message ?? "Gagal memakai item.";
+        const axiosError = err as {
+          response?: {
+            status?: number;
+            data?: { error?: { code?: string; message?: string } };
+          };
+        };
+        const errorMessage =
+          axiosError.response?.data?.error?.message ?? "Gagal memakai item.";
         showToast("error", errorMessage);
       }
     },
-    [equipMutation, showToast]
+    [equipMutation, showToast],
   );
 
   const handleUse = useCallback(
@@ -124,12 +159,19 @@ export function TokoView() {
         await useMutation.mutateAsync(item.slug);
         showToast("success", `${item.title} digunakan!`);
       } catch (err: unknown) {
-        const axiosError = err as { response?: { status?: number; data?: { error?: { code?: string; message?: string } } } };
-        const errorMessage = axiosError.response?.data?.error?.message ?? "Gagal menggunakan item.";
+        const axiosError = err as {
+          response?: {
+            status?: number;
+            data?: { error?: { code?: string; message?: string } };
+          };
+        };
+        const errorMessage =
+          axiosError.response?.data?.error?.message ??
+          "Gagal menggunakan item.";
         showToast("error", errorMessage);
       }
     },
-    [useMutation, showToast]
+    [useMutation, showToast],
   );
 
   // Loading skeleton
@@ -164,9 +206,13 @@ export function TokoView() {
         <div className="flex items-center justify-center h-64 rounded-3xl border border-error/30 bg-surface-container-low/40">
           <div className="text-center text-error">
             <Icon name="error" className="text-[48px] mx-auto mb-4" />
-            <p className="font-sans text-body-lg font-bold">Gagal memuat toko</p>
+            <p className="font-sans text-body-lg font-bold">
+              Gagal memuat toko
+            </p>
             <p className="mt-1 font-sans text-body-sm text-on-surface-variant">
-              {error instanceof Error ? error.message : "Silakan refresh halaman atau coba lagi nanti."}
+              {error instanceof Error
+                ? error.message
+                : "Silakan refresh halaman atau coba lagi nanti."}
             </p>
             <button
               onClick={() => refetch()}
@@ -203,7 +249,9 @@ export function TokoView() {
       {/* Banner Header Toko */}
       <StoreHeaderBanner
         koinBalance={coins}
-        onEarnKoin={() => showToast("info", "Selesaikan misi dan naik level untuk dapat Koin!")}
+        onEarnKoin={() =>
+          showToast("info", "Selesaikan misi dan naik level untuk dapat Koin!")
+        }
       />
 
       {/* Kategori Tab Filter */}
@@ -221,14 +269,14 @@ export function TokoView() {
               onClick={() => setActiveCategory(tab.id)}
               className={`flex shrink-0 items-center gap-1.5 rounded-xl px-space-md py-2 font-sans text-body-sm font-bold uppercase tracking-wider transition-all active:translate-y-0.5 ${
                 isActive
-                  ? "border-b-[3px] border-[#00285c] bg-primary text-on-primary shadow-tactile-sm"
+                  ? "border-b-[3px] border-primary bg-primary-container text-on-primary-container shadow-tactile-sm"
                   : "border border-surface-container-high bg-surface-container text-on-surface-variant hover:bg-surface-bright hover:text-on-surface shadow-tactile-xs"
               }`}
             >
               <Icon
                 name={tab.icon}
                 className={`text-[18px] ${
-                  isActive ? "text-on-primary" : "text-outline"
+                  isActive ? "text-on-primary-container" : "text-outline"
                 }`}
               />
               <span>{tab.label}</span>
@@ -292,7 +340,9 @@ export function TokoView() {
                 item={item}
                 onBuy={handlePurchase}
                 onEquip={handleEquip}
-                isLoading={purchaseMutation.isPending || equipMutation.isPending}
+                isLoading={
+                  purchaseMutation.isPending || equipMutation.isPending
+                }
               />
             ))}
           </div>
@@ -323,7 +373,9 @@ export function TokoView() {
                 item={item}
                 onBuy={handlePurchase}
                 onEquip={handleEquip}
-                isLoading={purchaseMutation.isPending || equipMutation.isPending}
+                isLoading={
+                  purchaseMutation.isPending || equipMutation.isPending
+                }
               />
             ))}
           </div>
@@ -333,9 +385,16 @@ export function TokoView() {
       {/* Empty state */}
       {filteredItems.length === 0 && !isLoading && (
         <div className="text-center py-12 text-on-surface-variant">
-          <Icon name="storefront" className="text-[48px] mx-auto mb-4 opacity-50" />
-          <p className="font-sans text-body-lg">Tidak ada item di kategori ini</p>
-          <p className="mt-1 font-sans text-body-sm">Coba pilih kategori lain atau cek lagi nanti.</p>
+          <Icon
+            name="storefront"
+            className="text-[48px] mx-auto mb-4 opacity-50"
+          />
+          <p className="font-sans text-body-lg">
+            Tidak ada item di kategori ini
+          </p>
+          <p className="mt-1 font-sans text-body-sm">
+            Coba pilih kategori lain atau cek lagi nanti.
+          </p>
         </div>
       )}
 

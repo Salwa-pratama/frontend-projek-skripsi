@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useQuery } from '@tanstack/react-query';
-import { rewardService } from '../../services/reward.service';
-import { rewardKeys } from '../reward.keys';
+import { useQuery } from "@tanstack/react-query";
+import { rewardService } from "../../services/reward.service";
+import { rewardKeys } from "../reward.keys";
 
 /** Hadiah harian user; polling 30s agar status available/next_claim_at update. */
 export function useDailyReward() {

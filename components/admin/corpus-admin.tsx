@@ -264,14 +264,18 @@ export function CorpusAdmin({
       alert("Minimal harus ada 1 section per bab.");
       return;
     }
-    if (!window.confirm("Hapus section ini? Tindakan ini tidak bisa dibatalkan.")) {
+    if (
+      !window.confirm("Hapus section ini? Tindakan ini tidak bisa dibatalkan.")
+    ) {
       return;
     }
     setChapter((previous) =>
       previous
         ? {
             ...previous,
-            sections: previous.sections.filter((section) => section.id !== sectionId),
+            sections: previous.sections.filter(
+              (section) => section.id !== sectionId,
+            ),
           }
         : previous,
     );
@@ -280,7 +284,9 @@ export function CorpusAdmin({
     setMessage(null);
     // If we removed the active section, select the first one
     if (activeSectionId === sectionId) {
-      setActiveSectionId(chapter.sections.find((s) => s.id !== sectionId)?.id ?? "");
+      setActiveSectionId(
+        chapter.sections.find((s) => s.id !== sectionId)?.id ?? "",
+      );
     }
   }
 
@@ -461,8 +467,8 @@ export function CorpusAdmin({
                       resyncState === "syncing"
                         ? "bg-primary/15 text-primary"
                         : resyncState === "synced"
-                        ? "bg-tertiary/15 text-tertiary"
-                        : "bg-error/15 text-error",
+                          ? "bg-tertiary/15 text-tertiary"
+                          : "bg-error/15 text-error",
                     )}
                   >
                     {resyncState === "syncing" && (
@@ -471,8 +477,8 @@ export function CorpusAdmin({
                     {resyncState === "syncing"
                       ? "Menyinkron..."
                       : resyncState === "synced"
-                      ? "Tersinkron"
-                      : "Gagal Sinkron"}
+                        ? "Tersinkron"
+                        : "Gagal Sinkron"}
                   </span>
                 )}
 

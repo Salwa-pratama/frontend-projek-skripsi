@@ -1,3 +1,3 @@
 export const heartsKeys = {
-  all: ['gamification', 'hearts'] as const,
+  all: ["gamification", "hearts"] as const,
 };

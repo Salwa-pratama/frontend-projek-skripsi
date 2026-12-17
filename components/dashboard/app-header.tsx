@@ -49,7 +49,7 @@ export function AppHeader({
   };
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 flex h-16 items-center justify-between border-b border-surface-container-high/60 bg-surface/90 px-space-md shadow-[0_1px_8px_rgba(0,0,0,0.2)] backdrop-blur-xl lg:px-space-xl">
+    <header className="fixed top-0 left-0 right-0 z-40 flex h-16 items-center justify-between border-b border-surface-container-high/60 bg-surface/90 px-space-md shadow-tactile-sm backdrop-blur-xl lg:px-space-xl">
       {/* Brand logo & chapter/level subtitle */}
       <Link
         href="/home"
@@ -140,11 +140,13 @@ export function AppHeader({
               <span className="font-mono text-label-counter font-bold">
                 {hearts?.hearts ?? "—"}/{hearts?.max_hearts ?? 5}
               </span>
-              {!hearts?.is_full && !hearts?.is_unlimited && hearts?.time_until_refill && (
-                <span className="font-mono text-[10px] text-on-surface-variant">
-                  {formatHeartsTime(hearts.time_until_refill)}
-                </span>
-              )}
+              {!hearts?.is_full &&
+                !hearts?.is_unlimited &&
+                hearts?.time_until_refill && (
+                  <span className="font-mono text-[10px] text-on-surface-variant">
+                    {formatHeartsTime(hearts.time_until_refill)}
+                  </span>
+                )}
             </>
           )}
         </div>

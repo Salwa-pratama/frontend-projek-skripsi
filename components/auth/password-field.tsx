@@ -16,6 +16,8 @@ type PasswordFieldProps = {
   minLength?: number;
   required?: boolean;
   showStrength?: boolean;
+  onChange?: (value: string) => void;
+  value?: string;
 };
 
 type PasswordScore = {
@@ -79,10 +81,21 @@ export function PasswordField({
   minLength,
   required = true,
   showStrength = false,
+  onChange,
+  value: controlledValue,
 }: PasswordFieldProps) {
   const [visible, setVisible] = useState(false);
-  const [value, setValue] = useState("");
+  const [internalValue, setInternalValue] = useState(controlledValue ?? "");
+  const value = controlledValue ?? internalValue;
   const strength = scorePassword(value);
+
+  const handleChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const newValue = event.target.value;
+    if (controlledValue === undefined) {
+      setInternalValue(newValue);
+    }
+    onChange?.(newValue);
+  };
 
   return (
     <AuthField
@@ -92,7 +105,7 @@ export function PasswordField({
       icon="lock"
       type={visible ? "text" : "password"}
       value={value}
-      onChange={(event) => setValue(event.target.value)}
+      onChange={handleChange}
       placeholder={placeholder}
       autoComplete={autoComplete}
       minLength={minLength}

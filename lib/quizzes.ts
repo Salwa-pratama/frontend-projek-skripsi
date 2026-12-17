@@ -21,7 +21,7 @@ export const quizzes: Record<string, QuizQuestion[]> = {
       options: ['"0"', "[]", "[0]", '"False"'],
       answer: 1,
       explanation:
-        "List kosong [] dianggap falsy. String non-kosong seperti \"0\" dan \"False\" tetap truthy.",
+        'List kosong [] dianggap falsy. String non-kosong seperti "0" dan "False" tetap truthy.',
     },
   ],
   percabangan: [
@@ -50,7 +50,8 @@ export const quizzes: Record<string, QuizQuestion[]> = {
   ],
   perulangan: [
     {
-      question: "Fungsi apa yang biasanya dipakai untuk menghasilkan urutan angka pada for?",
+      question:
+        "Fungsi apa yang biasanya dipakai untuk menghasilkan urutan angka pada for?",
       options: ["range()", "len()", "print()", "int()"],
       answer: 0,
       explanation:
@@ -113,7 +114,8 @@ export const quizzes: Record<string, QuizQuestion[]> = {
         "list.append(x) menambahkan x ke akhir list. add() dipakai oleh set, sedangkan insert() butuh indeks.",
     },
     {
-      question: "Bagaimana cara mengakses nilai dengan key 'nama' pada dict data?",
+      question:
+        "Bagaimana cara mengakses nilai dengan key 'nama' pada dict data?",
       options: ["data.nama", "data['nama']", "data(0)", "data->nama"],
       answer: 1,
       explanation:

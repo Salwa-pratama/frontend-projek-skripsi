@@ -17,14 +17,17 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    const upstream = await fetch(`${backendBaseUrl()}/gamification/daily-quests`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${accessToken}`,
+    const upstream = await fetch(
+      `${backendBaseUrl()}/gamification/daily-quests`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${accessToken}`,
+        },
+        cache: "no-store",
       },
-      cache: "no-store",
-    });
+    );
 
     const text = await upstream.text();
     let data: unknown;

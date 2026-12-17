@@ -28,7 +28,9 @@ export function SessionSidebar({
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     const now = new Date();
-    const diffDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
+    const diffDays = Math.floor(
+      (now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24),
+    );
 
     if (diffDays === 0) return "Hari ini";
     if (diffDays === 1) return "Kemarin";
@@ -39,8 +41,15 @@ export function SessionSidebar({
   return (
     <aside className="flex flex-col h-full border-r border-outline-variant/30 bg-surface-container-low/50">
       <div className="flex items-center justify-between p-3 border-b border-outline-variant/30">
-        <h2 className="text-label-large font-bold text-on-surface">Sesi Chat</h2>
-        <Button size="sm" onClick={onCreate} aria-label="Buat sesi baru" className="h-8 w-8 p-0">
+        <h2 className="text-label-large font-bold text-on-surface">
+          Sesi Chat
+        </h2>
+        <Button
+          size="sm"
+          onClick={onCreate}
+          aria-label="Buat sesi baru"
+          className="h-8 w-8 p-0"
+        >
           <Icon name="add" className="text-[20px]" />
         </Button>
       </div>
@@ -52,7 +61,9 @@ export function SessionSidebar({
       ) : sessions.length === 0 ? (
         <div className="flex-1 flex flex-col items-center justify-center gap-3 px-4 text-center">
           <Icon name="chat" className="h-12 w-12 text-on-surface-variant/30" />
-          <p className="text-body-md text-on-surface-variant">Belum ada sesi chat</p>
+          <p className="text-body-md text-on-surface-variant">
+            Belum ada sesi chat
+          </p>
           <Button variant="ghost" size="sm" onClick={onCreate}>
             Mulai Chat Baru
           </Button>
@@ -81,7 +92,8 @@ export function SessionSidebar({
                     {session.title || `Chat ${session.id}`}
                   </p>
                   <p className="truncate text-[11px] text-on-surface-variant/70">
-                    {session.messageCount} pesan · {formatDate(session.updatedAt)}
+                    {session.messageCount} pesan ·{" "}
+                    {formatDate(session.updatedAt)}
                   </p>
                 </div>
                 {onDelete && (
@@ -91,7 +103,8 @@ export function SessionSidebar({
                     variant="ghost"
                     onClick={(e) => {
                       e.stopPropagation();
-                      if (window.confirm("Hapus sesi ini?")) onDelete(session.id);
+                      if (window.confirm("Hapus sesi ini?"))
+                        onDelete(session.id);
                     }}
                     className={cn(
                       "h-7 w-7 p-0 opacity-0 transition-opacity",

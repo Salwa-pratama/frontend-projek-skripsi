@@ -13,6 +13,7 @@ type ThemeCardProps = {
 /**
  * Kartu Tema Visual Code Sandbox & Editor dengan jendela preview kode mini.
  * Data dari backend via UICatalogItem (kind === "theme").
+ * Desain sesuai referensi lofi pixel v2.
  */
 export function ThemeCard({ item, onBuy, onEquip, isLoading }: ThemeCardProps) {
   const isOwned = item.isOwned;
@@ -43,9 +44,7 @@ export function ThemeCard({ item, onBuy, onEquip, isLoading }: ThemeCardProps) {
           >
             <div className="flex items-center gap-1.5">
               <span className="h-2 w-2 rounded-full bg-tertiary" />
-              <span className="font-bold text-on-surface">
-                {item.title}
-              </span>
+              <span className="font-bold text-on-surface">{item.title}</span>
             </div>
             <span className="text-[10px] text-outline">
               {item.kind === "theme" ? "Tema" : "Item"}
@@ -63,11 +62,13 @@ export function ThemeCard({ item, onBuy, onEquip, isLoading }: ThemeCardProps) {
           <div className="flex items-center justify-between border-t border-surface-container-high/40 px-2 py-0.5 text-[9px] uppercase tracking-wider text-outline">
             <span>Tema Sandbox</span>
             {isOwned && (
-              <span className={`rounded px-1 text-[8px] font-bold ${
-                isEquipped
-                  ? "bg-primary-container text-on-primary-container"
-                  : "bg-secondary-container text-on-secondary-container"
-              }`}>
+              <span
+                className={`rounded px-1 text-[8px] font-bold ${
+                  isEquipped
+                    ? "bg-primary-container text-on-primary-container"
+                    : "bg-secondary-container text-on-secondary-container"
+                }`}
+              >
                 {isEquipped ? "TERPASANG" : "DIMILIKI"}
               </span>
             )}
@@ -138,7 +139,7 @@ export function ThemeCard({ item, onBuy, onEquip, isLoading }: ThemeCardProps) {
             type="button"
             onClick={() => onBuy(item)}
             disabled={isLoading}
-            className="flex w-full items-center justify-center gap-1.5 rounded-xl border-b-[3px] border-[#00285c] bg-primary-container py-2.5 font-sans text-label-badge font-bold uppercase tracking-wider text-on-primary-container shadow-tactile transition-all hover:bg-primary active:translate-y-[2px] active:border-b-[1px] active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed"
+            className="flex w-full items-center justify-center gap-1.5 rounded-xl border-b-[3px] border-[#004979] bg-primary-container py-2.5 font-sans text-label-badge font-bold uppercase tracking-wider text-on-primary-container shadow-tactile transition-all hover:bg-primary active:translate-y-[2px] active:border-b-[1px] active:shadow-none disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? (
               <>

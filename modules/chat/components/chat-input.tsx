@@ -1,6 +1,11 @@
 "use client";
 
-import { useState, type FormEvent, type ChangeEvent, type CompositionEvent } from "react";
+import {
+  useState,
+  type FormEvent,
+  type ChangeEvent,
+  type CompositionEvent,
+} from "react";
 import { Button } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 
@@ -10,7 +15,11 @@ type ChatInputProps = {
   placeholder?: string;
 };
 
-export function ChatInput({ onSend, disabled = false, placeholder = "Tanyakan apa saja tentang Python..." }: ChatInputProps) {
+export function ChatInput({
+  onSend,
+  disabled = false,
+  placeholder = "Tanyakan apa saja tentang Python...",
+}: ChatInputProps) {
   const [message, setMessage] = useState("");
   const [isComposing, setIsComposing] = useState(false);
 
@@ -27,7 +36,9 @@ export function ChatInput({ onSend, disabled = false, placeholder = "Tanyakan ap
   };
 
   const handleCompositionStart = () => setIsComposing(true);
-  const handleCompositionEnd = (event: CompositionEvent<HTMLTextAreaElement>) => {
+  const handleCompositionEnd = (
+    event: CompositionEvent<HTMLTextAreaElement>,
+  ) => {
     setIsComposing(false);
     handleChange(event as unknown as ChangeEvent<HTMLTextAreaElement>);
   };
@@ -59,8 +70,15 @@ export function ChatInput({ onSend, disabled = false, placeholder = "Tanyakan ap
         </Button>
       </div>
       <p className="mt-1.5 text-[11px] text-center text-on-surface-variant/60">
-        Tekan <kbd className="px-1.5 py-0.5 rounded bg-surface-container-high font-mono">Enter</kbd> untuk kirim,
-        <kbd className="px-1.5 py-0.5 rounded bg-surface-container-high font-mono">Shift+Enter</kbd> untuk baris baru
+        Tekan{" "}
+        <kbd className="px-1.5 py-0.5 rounded bg-surface-container-high font-mono">
+          Enter
+        </kbd>{" "}
+        untuk kirim,
+        <kbd className="px-1.5 py-0.5 rounded bg-surface-container-high font-mono">
+          Shift+Enter
+        </kbd>{" "}
+        untuk baris baru
       </p>
     </form>
   );

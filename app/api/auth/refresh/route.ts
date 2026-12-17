@@ -1,6 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import { apiClient } from "@/lib/api-client";
-import { backendErrorMessage, normalizeTokens, backendBaseUrl } from "@/lib/backend-auth";
+import {
+  serverApiClient,
+  backendErrorMessage,
+  normalizeTokens,
+} from "@/lib/backend-auth";
 
 /** POST /api/auth/refresh — proxy ke backend Flask */
 export async function POST(request: NextRequest) {
@@ -17,9 +20,9 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Forward ke backend Flask
-    const response = await apiClient.post(
-      `${backendBaseUrl()}/auth/refresh`,
+    // Forward ke backend Flask (serverApiClient sudah pakai INTERNAL_API_URL)
+    const response = await serverApiClient.post(
+      "/auth/refresh",
       {},
       {
         headers: {
@@ -64,7 +67,9 @@ export async function POST(request: NextRequest) {
         // Hapus cookie kalau refresh gagal
         const res = NextResponse.json(
           {
-            error: backendErrorMessage(axiosError.response.data) ?? "Refresh token gagal",
+            error:
+              backendErrorMessage(axiosError.response.data) ??
+              "Refresh token gagal",
             statusCode: axiosError.response.status,
           },
           { status: axiosError.response.status },

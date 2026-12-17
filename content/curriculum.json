@@ -42,10 +42,7 @@
         {
           "doc": "tutorial/introduction",
           "label": "The Python Tutorial · An Informal Introduction to Python",
-          "sections": [
-            "numbers",
-            "text"
-          ]
+          "sections": ["numbers", "text"]
         },
         {
           "doc": "library/stdtypes",
@@ -110,27 +107,17 @@
         "Ekspresi x if kondisi else y memilih satu nilai tanpa menulis blok if.",
         "pass berguna saat sebuah cabang belum ingin diisi implementasinya."
       ],
-      "apiHighlights": [
-        "bool",
-        "all",
-        "any",
-        "print"
-      ],
+      "apiHighlights": ["bool", "all", "any", "print"],
       "sources": [
         {
           "doc": "tutorial/controlflow",
           "label": "The Python Tutorial · More Control Flow Tools",
-          "sections": [
-            "if-statements",
-            "pass-statements"
-          ]
+          "sections": ["if-statements", "pass-statements"]
         },
         {
           "doc": "reference/compound_stmts",
           "label": "The Python Language Reference · Compound statements",
-          "sections": [
-            "the-if-statement"
-          ]
+          "sections": ["the-if-statement"]
         },
         {
           "doc": "reference/expressions",
@@ -197,9 +184,7 @@
         {
           "doc": "tutorial/introduction",
           "label": "The Python Tutorial · First Steps Towards Programming",
-          "sections": [
-            "first-steps-towards-programming"
-          ]
+          "sections": ["first-steps-towards-programming"]
         },
         {
           "doc": "tutorial/controlflow",
@@ -214,10 +199,7 @@
         {
           "doc": "reference/compound_stmts",
           "label": "The Python Language Reference · Compound statements",
-          "sections": [
-            "the-while-statement",
-            "the-for-statement"
-          ]
+          "sections": ["the-while-statement", "the-for-statement"]
         }
       ],
       "episodes": [
@@ -262,29 +244,17 @@
         "Keyword argument membuat pemanggilan lebih terbaca; *args dan **kwargs menampung argumen tak terbatas.",
         "Docstring adalah string pertama di dalam fungsi dan bisa diakses lewat __doc__."
       ],
-      "apiHighlights": [
-        "len",
-        "print",
-        "help",
-        "dir",
-        "callable",
-        "sorted"
-      ],
+      "apiHighlights": ["len", "print", "help", "dir", "callable", "sorted"],
       "sources": [
         {
           "doc": "tutorial/controlflow",
           "label": "The Python Tutorial · Defining Functions",
-          "sections": [
-            "defining-functions",
-            "more-on-defining-functions"
-          ]
+          "sections": ["defining-functions", "more-on-defining-functions"]
         },
         {
           "doc": "reference/compound_stmts",
           "label": "The Python Language Reference · Function definitions",
-          "sections": [
-            "function-definitions"
-          ]
+          "sections": ["function-definitions"]
         }
       ],
       "episodes": [

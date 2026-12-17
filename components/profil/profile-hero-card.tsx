@@ -11,6 +11,7 @@ type ProfileHeroCardProps = {
  * Kartu Identitas Profil Pengguna dengan Avatar Ber-Aura Holografis,
  * Level Badge, Bio Interaktif, dan Aksi Sunting Profil.
  * Data datang dari backend via useProfile hook.
+ * Desain sesuai referensi lofi pixel v2.
  */
 export function ProfileHeroCard({
   profile,
@@ -127,7 +128,11 @@ export function ProfileHeroCard({
                 <span>{profile.coins.toLocaleString("id-ID")} Koin</span>
               </span>
               <span className="flex items-center gap-1.5 rounded-full bg-primary/20 px-3 py-1 font-bold text-primary">
-                <Icon name="local_fire_department" filled className="text-[16px]" />
+                <Icon
+                  name="local_fire_department"
+                  filled
+                  className="text-[16px]"
+                />
                 <span>{profile.streak} Hari Streak</span>
               </span>
             </div>

@@ -1,11 +1,11 @@
-import { internalClient } from '@/lib/api-client';
-import type { UserProfileResponse, UIProfile } from '../types/profile.types';
+import { internalClient } from "@/lib/api-client";
+import type { UserProfileResponse, UIProfile } from "../types/profile.types";
 
 function getInitials(name: string): string {
   return name
-    .split(' ')
+    .split(" ")
     .map((part) => part[0])
-    .join('')
+    .join("")
     .toUpperCase()
     .slice(0, 2);
 }
@@ -28,7 +28,8 @@ function transformProfile(data: UserProfileResponse): UIProfile {
 
 export const profileService = {
   async getProfile(): Promise<UIProfile> {
-    const { data } = await internalClient.get<UserProfileResponse>('/user/profile');
+    const { data } =
+      await internalClient.get<UserProfileResponse>("/user/profile");
     return transformProfile(data);
   },
 };

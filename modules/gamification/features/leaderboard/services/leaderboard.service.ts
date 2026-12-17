@@ -1,12 +1,15 @@
-import { internalClient } from '@/lib/api-client';
-import type { LeaderboardResponse, UILeaderboardEntry } from '../types/leaderboard.types';
+import { internalClient } from "@/lib/api-client";
+import type {
+  LeaderboardResponse,
+  UILeaderboardEntry,
+} from "../types/leaderboard.types";
 
 function transformLeaderboard(data: LeaderboardResponse) {
   const entries: UILeaderboardEntry[] = data.leaderboard.map((entry, index) => {
     const initials = entry.name
-      .split(' ')
+      .split(" ")
       .map((part) => part[0])
-      .join('')
+      .join("")
       .toUpperCase()
       .slice(0, 2);
 
@@ -34,7 +37,8 @@ function transformLeaderboard(data: LeaderboardResponse) {
 
 export const leaderboardService = {
   async getLeaderboard(): Promise<{ leaderboard: UILeaderboardEntry[] }> {
-    const { data } = await internalClient.get<LeaderboardResponse>('/leaderboard');
+    const { data } =
+      await internalClient.get<LeaderboardResponse>("/leaderboard");
     return transformLeaderboard(data);
   },
 };

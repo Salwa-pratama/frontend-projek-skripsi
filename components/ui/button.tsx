@@ -6,7 +6,7 @@ export type ButtonVariant = "primary" | "secondary" | "gold" | "ghost";
 export type ButtonSize = "sm" | "md" | "lg";
 
 const baseStyles =
-  "group inline-flex items-center justify-center gap-space-sm rounded-xl font-black tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
+  "group inline-flex items-center justify-center gap-space-sm rounded-lg font-black tracking-wide transition-all disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface";
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:

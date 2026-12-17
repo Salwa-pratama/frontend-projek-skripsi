@@ -45,12 +45,6 @@ export const NAV_ITEMS: NavItem[] = [
     href: "/home/profil",
     icon: "account_circle",
   },
-  {
-    id: "chat",
-    label: "CHAT AI",
-    href: "/home/chat",
-    icon: "smart_toy",
-  },
 ];
 
 type AppBottomNavProps = {
@@ -146,7 +140,7 @@ export function AppBottomNav({
       <nav
         ref={containerRef}
         aria-label="Menu Navigasi Utama Pembelajaran"
-        className="pointer-events-auto relative flex items-center gap-1 overflow-hidden rounded-full border border-surface-container-high/80 bg-surface-container-lowest/90 p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:gap-space-xs"
+        className="pointer-events-auto relative flex items-center gap-1 overflow-hidden rounded-full border border-surface-container-high/80 bg-surface-container-lowest/90 p-1.5 shadow-tactile-lg backdrop-blur-xl sm:gap-space-xs"
       >
         {/* Kapsul Indikator Geser (Sliding Pill Indicator) */}
         <div

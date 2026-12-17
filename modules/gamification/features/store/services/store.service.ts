@@ -1,5 +1,5 @@
-import { internalClient } from '@/lib/api-client';
-import { getServerTimeRemaining, isServerDateActive } from '@/lib/server-date';
+import { internalClient } from "@/lib/api-client";
+import { getServerTimeRemaining, isServerDateActive } from "@/lib/server-date";
 import type {
   CatalogResponse,
   InventoryResponse,
@@ -12,9 +12,12 @@ import type {
   UICatalogItem,
   UIInventoryItem,
   ItemEffect,
-} from '../types/store.types';
+} from "../types/store.types";
 
-function transformCatalog(data: CatalogResponse): { coins: number; items: UICatalogItem[] } {
+function transformCatalog(data: CatalogResponse): {
+  coins: number;
+  items: UICatalogItem[];
+} {
   const items: UICatalogItem[] = data.items.map((item) => {
     const isBooster = item.kind === "booster";
     const isOwned = item.owned;
@@ -43,7 +46,10 @@ function transformCatalog(data: CatalogResponse): { coins: number; items: UICata
   return { coins: data.coins, items };
 }
 
-function transformInventory(data: InventoryResponse): { coins: number; items: UIInventoryItem[] } {
+function transformInventory(data: InventoryResponse): {
+  coins: number;
+  items: UIInventoryItem[];
+} {
   const items: UIInventoryItem[] = data.items.map((item) => {
     const isActive = isServerDateActive(item.active_until);
     const timeRemaining = getServerTimeRemaining(item.active_until);
@@ -71,27 +77,38 @@ function transformInventory(data: InventoryResponse): { coins: number; items: UI
 
 export const storeService = {
   async getCatalog(): Promise<{ coins: number; items: UICatalogItem[] }> {
-    const { data } = await internalClient.get<CatalogResponse>('/store/catalog');
+    const { data } =
+      await internalClient.get<CatalogResponse>("/store/catalog");
     return transformCatalog(data);
   },
 
   async getInventory(): Promise<{ coins: number; items: UIInventoryItem[] }> {
-    const { data } = await internalClient.get<InventoryResponse>('/store/inventory');
+    const { data } =
+      await internalClient.get<InventoryResponse>("/store/inventory");
     return transformInventory(data);
   },
 
   async purchase(request: PurchaseRequest): Promise<PurchaseResponse> {
-    const { data } = await internalClient.post<PurchaseResponse>('/store/purchase', request);
+    const { data } = await internalClient.post<PurchaseResponse>(
+      "/store/purchase",
+      request,
+    );
     return data;
   },
 
   async equip(request: EquipRequest): Promise<EquipResponse> {
-    const { data } = await internalClient.post<EquipResponse>('/store/equip', request);
+    const { data } = await internalClient.post<EquipResponse>(
+      "/store/equip",
+      request,
+    );
     return data;
   },
 
   async use(request: UseRequest): Promise<UseResponse> {
-    const { data } = await internalClient.post<UseResponse>('/store/use', request);
+    const { data } = await internalClient.post<UseResponse>(
+      "/store/use",
+      request,
+    );
     return data;
   },
 };

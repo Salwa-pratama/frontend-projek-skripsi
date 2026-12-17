@@ -1,3 +1,3 @@
 export const searchKeys = {
-  index: ['materi', 'search-index'] as const,
+  index: ["materi", "search-index"] as const,
 };

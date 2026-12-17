@@ -12,7 +12,7 @@ function PathVisual() {
   return (
     <div className="flex items-center justify-around rounded-xl bg-surface-container-low p-space-md">
       <div className="flex flex-col items-center gap-1">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-secondary font-bold text-on-secondary shadow-rim-secondary">
+        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-secondary font-bold text-on-secondary shadow-rim-secondary">
           <Icon name="check" className="text-[24px]" />
         </div>
         <span className="whitespace-nowrap font-mono text-body-sm font-bold text-secondary">
@@ -21,7 +21,7 @@ function PathVisual() {
       </div>
       <div className="mx-2 h-1 flex-1 rounded-full bg-secondary" />
       <div className="relative flex flex-col items-center gap-1">
-        <div className="flex h-12 w-12 animate-pulse items-center justify-center rounded-full bg-primary font-bold text-on-primary shadow-rim-primary-lg ring-4 ring-primary/25">
+        <div className="flex h-12 w-12 animate-pulse items-center justify-center rounded-lg bg-primary font-bold text-on-primary shadow-rim-primary-lg ring-4 ring-primary/25">
           <Icon name="play_arrow" className="text-[26px]" />
         </div>
         <span className="whitespace-nowrap font-mono text-body-sm font-bold text-primary">
@@ -30,7 +30,7 @@ function PathVisual() {
       </div>
       <div className="mx-2 h-1 flex-1 rounded-full bg-surface-container-highest" />
       <div className="flex flex-col items-center gap-1">
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-container-highest text-outline shadow-tactile">
+        <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-surface-container-highest text-outline shadow-tactile">
           <Icon name="lock" className="text-[20px]" />
         </div>
         <span className="whitespace-nowrap font-mono text-body-sm text-outline">
@@ -160,7 +160,7 @@ function FeaturePreview({ visual }: { visual: FeatureVisual }) {
   return <QuizVisual />;
 }
 
-/** Bento grid fitur unggulan. */
+/** Bento grid fitur unggulan — v2 Lofi Pixel. */
 export function FeaturesSection() {
   return (
     <section id="fitur" className="w-full py-space-2xl">

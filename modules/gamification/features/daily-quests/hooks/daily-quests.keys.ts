@@ -1,3 +1,3 @@
 export const dailyQuestsKeys = {
-  all: ['gamification', 'daily-quests'] as const,
+  all: ["gamification", "daily-quests"] as const,
 };

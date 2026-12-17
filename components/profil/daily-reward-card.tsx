@@ -17,6 +17,7 @@ interface ToastMessage {
  * Kartu Hadiah Harian (Daily Reward / Check-in).
  * Menampilkan nominal hari ini, day_in_cycle, streak, countdown ke next_claim_at.
  * Data dari backend via useDailyReward hook.
+ * Desain sesuai referensi lofi pixel v2.
  */
 export function DailyRewardCard() {
   const { data: reward, isLoading, error, refetch } = useDailyReward();
@@ -73,13 +74,20 @@ export function DailyRewardCard() {
     try {
       const result = await claimMutation.mutateAsync();
       if (result?.claimed && result.coinsAwarded > 0) {
-        showToast("success", `Berhasil klaim ${result.coinsAwarded} Koin! Streak: ${result.streak} hari.`);
+        showToast(
+          "success",
+          `Berhasil klaim ${result.coinsAwarded} Koin! Streak: ${result.streak} hari.`,
+        );
       } else {
         showToast("info", "Hadiah hari ini sudah diklaim.");
       }
     } catch (err: unknown) {
-      const axiosError = err as { response?: { data?: { error?: { message?: string } } } };
-      const message = axiosError.response?.data?.error?.message ?? "Gagal klaim hadiah. Coba lagi.";
+      const axiosError = err as {
+        response?: { data?: { error?: { message?: string } } };
+      };
+      const message =
+        axiosError.response?.data?.error?.message ??
+        "Gagal klaim hadiah. Coba lagi.";
       showToast("error", message);
     }
   };
@@ -208,11 +216,19 @@ export function DailyRewardCard() {
                     }`}
                   >
                     {amount}
-                    {isCurrent && <span className="ml-0.5 text-[10px]">Koin</span>}
+                    {isCurrent && (
+                      <span className="ml-0.5 text-[10px]">Koin</span>
+                    )}
                   </div>
-                  <span className={`font-label-badge text-[9px] ${
-                    isCurrent ? "text-secondary" : isPast ? "text-on-surface-variant" : "text-outline"
-                  }`}>
+                  <span
+                    className={`font-label-badge text-[9px] ${
+                      isCurrent
+                        ? "text-secondary"
+                        : isPast
+                          ? "text-on-surface-variant"
+                          : "text-outline"
+                    }`}
+                  >
                     H{day}
                   </span>
                 </div>

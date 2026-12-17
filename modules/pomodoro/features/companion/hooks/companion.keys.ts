@@ -1,3 +1,3 @@
 export const companionKeys = {
-  status: ['pomodoro', 'status'] as const,
+  status: ["pomodoro", "status"] as const,
 };

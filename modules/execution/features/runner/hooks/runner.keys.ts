@@ -1,3 +1,3 @@
 export const runnerKeys = {
-  all: ['execution', 'runner'] as const,
+  all: ["execution", "runner"] as const,
 };

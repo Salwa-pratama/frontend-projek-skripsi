@@ -1,3 +1,3 @@
 export const leaderboardKeys = {
-  all: ['gamification', 'leaderboard'] as const,
+  all: ["gamification", "leaderboard"] as const,
 };

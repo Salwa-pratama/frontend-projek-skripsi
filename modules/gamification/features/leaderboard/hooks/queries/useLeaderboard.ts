@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useQuery } from '@tanstack/react-query';
-import { leaderboardService } from '../../services/leaderboard.service';
-import { leaderboardKeys } from '../leaderboard.keys';
+import { useQuery } from "@tanstack/react-query";
+import { leaderboardService } from "../../services/leaderboard.service";
+import { leaderboardKeys } from "../leaderboard.keys";
 
 /** Hanya fetch saat modal dibuka. */
 export function useLeaderboard(enabled: boolean) {

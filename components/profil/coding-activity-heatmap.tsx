@@ -9,11 +9,13 @@ const DAY_LABELS = ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"];
 /**
  * Matriks Heatmap Riwayat & Ritme Koding Mingguan ala GitHub Contribution.
  * Data dari backend via useActivity hook (4 minggu, Senin–Minggu, UTC).
+ * Desain sesuai referensi lofi pixel v2.
  */
 export function CodingActivityHeatmap() {
   const { data: activity, isLoading, error } = useActivity(4);
 
-  const totalSessions = activity?.weeks.flat().reduce((sum, cell) => sum + cell.count, 0) ?? 0;
+  const totalSessions =
+    activity?.weeks.flat().reduce((sum, cell) => sum + cell.count, 0) ?? 0;
 
   if (isLoading) {
     return (
@@ -111,7 +113,10 @@ export function CodingActivityHeatmap() {
             ))}
           </div>
           <div className="mt-4 text-center text-on-surface-variant">
-            <Icon name="calendar_month" className="text-[32px] mx-auto mb-2 opacity-50" />
+            <Icon
+              name="calendar_month"
+              className="text-[32px] mx-auto mb-2 opacity-50"
+            />
             <p className="font-body-md">Belum ada aktivitas koding</p>
             <p className="mt-1 font-body-sm">
               Mulai kerjakan misi untuk melihat ritme kodmu di sini.

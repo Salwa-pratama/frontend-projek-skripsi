@@ -15,7 +15,10 @@ export function useAuth(enabled = true) {
     gcTime: 5 * 60_000,
     retry: (failureCount, error) => {
       // Jangan retry kalau 401 (unauthorized) — user perlu login ulang
-      if (error.message.includes("401") || error.message.includes("Unauthorized")) {
+      if (
+        error.message.includes("401") ||
+        error.message.includes("Unauthorized")
+      ) {
         return false;
       }
       return failureCount < 1;
@@ -28,8 +31,10 @@ export function useInvalidateAuth() {
   const queryClient = useQueryClient();
 
   return {
-    invalidateMe: () => queryClient.invalidateQueries({ queryKey: authKeys.me() }),
-    invalidateAll: () => queryClient.invalidateQueries({ queryKey: authKeys.all }),
+    invalidateMe: () =>
+      queryClient.invalidateQueries({ queryKey: authKeys.me() }),
+    invalidateAll: () =>
+      queryClient.invalidateQueries({ queryKey: authKeys.all }),
     setMeData: (data: MeResponse) =>
       queryClient.setQueryData(authKeys.me(), data),
     removeMeData: () => queryClient.removeQueries({ queryKey: authKeys.me() }),

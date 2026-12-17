@@ -1,9 +1,9 @@
-import { internalClient } from '@/lib/api-client';
-import type { PeersResponse, UIPeer, UIPeers } from '../types/peers.types';
+import { internalClient } from "@/lib/api-client";
+import type { PeersResponse, UIPeer, UIPeers } from "../types/peers.types";
 
 function transformPeers(data: PeersResponse): UIPeers {
   const peers: UIPeer[] = data.peers.map((peer) => ({
-    id: peer.name.toLowerCase().replace(/\s+/g, '-'),
+    id: peer.name.toLowerCase().replace(/\s+/g, "-"),
     name: peer.name,
     level: peer.level,
     focusXp: peer.focus_xp,
@@ -15,7 +15,7 @@ function transformPeers(data: PeersResponse): UIPeers {
 
 export const peersService = {
   async getPeers(): Promise<UIPeers> {
-    const { data } = await internalClient.get<PeersResponse>('/peers');
+    const { data } = await internalClient.get<PeersResponse>("/peers");
     return transformPeers(data);
   },
 };

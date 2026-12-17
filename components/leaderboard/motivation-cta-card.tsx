@@ -7,6 +7,7 @@ type MotivationCtaCardProps = {
 
 /**
  * Kartu Ajakan Bertindak (CTA) Motivasi Gamifikasi di Bagian Bawah Papan Skor.
+ * Desain sesuai referensi lofi pixel v2.
  */
 export function MotivationCtaCard({
   targetHref = "/home/misi",
@@ -14,7 +15,7 @@ export function MotivationCtaCard({
   return (
     <section className="mt-6 flex flex-col items-center justify-between gap-space-md rounded-2xl border border-surface-container-high/80 bg-surface-container-low p-space-lg shadow-tactile md:flex-row">
       <div className="flex items-center gap-space-md">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-secondary text-on-secondary shadow-tactile-md">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-secondary border-2 border-secondary-fixed text-on-secondary shadow-tactile-md">
           <Icon name="bolt" filled className="text-[32px] text-on-secondary" />
         </div>
 
@@ -31,7 +32,7 @@ export function MotivationCtaCard({
 
       <Link
         href={targetHref}
-        className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border-b-[4px] border-[#00285c] bg-primary px-space-xl py-3 font-sans text-body-md font-black uppercase text-on-primary shadow-tactile transition-all hover:brightness-110 active:translate-y-[2px] active:border-b-[2px] active:shadow-none md:w-auto"
+        className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl border-2 border-primary bg-primary-container px-space-xl py-3 font-sans text-body-md font-black uppercase text-on-primary-container shadow-[4px_4px_0_0_#110b1e] active:translate-y-1 active:shadow-none transition-all flex-shrink-0"
       >
         <Icon name="terminal" className="text-[20px]" />
         <span>MULAI LATIHAN KILAT</span>

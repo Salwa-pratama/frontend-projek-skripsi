@@ -8,7 +8,6 @@ import { RankingsTable } from "./rankings-table";
 import { MotivationCtaCard } from "./motivation-cta-card";
 import { useLeaderboard } from "@/modules/gamification/features/leaderboard/hooks/queries/useLeaderboard";
 
-
 type LeagueTabId = "emas" | "perak" | "perunggu" | "semua";
 
 const LEAGUE_TABS: { id: LeagueTabId; label: string; icon: string }[] = [
@@ -39,7 +38,6 @@ export function LeaderboardView() {
   }, [data?.leaderboard]);
 
   // Find current user (assuming first entry with isUser or matching NPM)
-  // For now, we'll mark the first entry as user if needed
   const userEntry = leaderboard.find((e) => e.isUser) ?? leaderboard[0];
 
   // Split into zones
@@ -50,12 +48,16 @@ export function LeaderboardView() {
   // Top 3 for podium
   const topWinners = useMemo(() => {
     const top3 = leaderboard.slice(0, 3);
-    const winner = (entry: (typeof top3)[number] | undefined, rank: 1 | 2 | 3) =>
+    const winner = (
+      entry: (typeof top3)[number] | undefined,
+      rank: 1 | 2 | 3,
+    ) =>
       entry
         ? {
             rank,
             name: entry.name,
-            subtitle: entry.subtitle ?? `Level ${entry.level}: ${entry.level_title}`,
+            subtitle:
+              entry.subtitle ?? `Level ${entry.level}: ${entry.level_title}`,
             xp: entry.focus_xp,
             streak: entry.daily_streak,
             avatarUrl: avatarUrlOrUndefined(entry.avatar),
@@ -73,7 +75,9 @@ export function LeaderboardView() {
     return (
       <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-space-xl pb-16">
         <div className="flex h-40 items-center justify-center rounded-2xl border border-surface-container-high/60 bg-surface-container-low/40 animate-pulse">
-          <span className="font-mono text-body-md text-on-surface-variant">Memuat papan skor...</span>
+          <span className="font-mono text-body-md text-on-surface-variant">
+            Memuat papan skor...
+          </span>
         </div>
         <div className="grid grid-cols-3 gap-4 animate-pulse">
           <div className="h-32 rounded-xl border border-surface-container-high/60 bg-surface-container-low/40" />
@@ -89,8 +93,12 @@ export function LeaderboardView() {
       <div className="mx-auto flex w-full max-w-[1500px] flex-col gap-space-xl pb-16">
         <div className="flex h-40 items-center justify-center rounded-2xl border border-error/30 bg-surface-container-low/40">
           <div className="text-center text-error">
-            <p className="font-sans text-body-lg font-bold">Gagal memuat papan skor</p>
-            <p className="mt-1 font-sans text-body-sm text-on-surface-variant">Silakan refresh halaman atau coba lagi nanti.</p>
+            <p className="font-sans text-body-lg font-bold">
+              Gagal memuat papan skor
+            </p>
+            <p className="mt-1 font-sans text-body-sm text-on-surface-variant">
+              Silakan refresh halaman atau coba lagi nanti.
+            </p>
           </div>
         </div>
       </div>
@@ -126,14 +134,14 @@ export function LeaderboardView() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex shrink-0 items-center gap-1.5 rounded-xl px-space-md py-2 font-sans text-body-sm font-bold uppercase tracking-wider transition-all active:translate-y-0.5 ${
                 isActive
-                  ? "border-b-[3px] border-[#d1aa00] bg-secondary text-on-secondary shadow-tactile-sm"
+                  ? "border-b-[3px] border-secondary bg-secondary-container text-on-secondary-container shadow-tactile-sm"
                   : "border border-surface-container-high bg-surface-container text-on-surface-variant hover:bg-surface-bright hover:text-on-surface shadow-tactile-xs"
               }`}
             >
               <Icon
                 name={tab.icon}
                 className={`text-[18px] ${
-                  isActive ? "text-on-secondary" : "text-outline"
+                  isActive ? "text-on-secondary-container" : "text-outline"
                 }`}
               />
               <span>{tab.label}</span>
@@ -144,9 +152,15 @@ export function LeaderboardView() {
 
       {/* SECTION 3: Podium Gamified Top 3 */}
       <PodiumSection
-        topWinners={topWinners.first && topWinners.second && topWinners.third
-          ? { first: topWinners.first, second: topWinners.second, third: topWinners.third }
-          : undefined}
+        topWinners={
+          topWinners.first && topWinners.second && topWinners.third
+            ? {
+                first: topWinners.first,
+                second: topWinners.second,
+                third: topWinners.third,
+              }
+            : undefined
+        }
       />
 
       {/* SECTION 4: Tabel Peringkat Lengkap dengan Zona Promosi & Degradasi */}

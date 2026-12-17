@@ -14,7 +14,10 @@ export async function GET(
 
     if (!accessToken) {
       return NextResponse.json(
-        { success: false, error: { code: "unauthorized", message: "Tidak terautentikasi" } },
+        {
+          success: false,
+          error: { code: "unauthorized", message: "Tidak terautentikasi" },
+        },
         { status: 401 },
       );
     }
@@ -32,24 +35,38 @@ export async function GET(
 
     if (error && typeof error === "object" && "response" in error) {
       const axiosError = error as {
-        response?: { status: number; data: { success?: boolean; error?: { code: string; message: string } } };
+        response?: {
+          status: number;
+          data: {
+            success?: boolean;
+            error?: { code: string; message: string };
+          };
+        };
       };
       if (axiosError.response) {
         if (axiosError.response.status === 401) {
           const res = NextResponse.json(
-            { success: false, error: { code: "unauthorized", message: "Sesi berakhir" } },
+            {
+              success: false,
+              error: { code: "unauthorized", message: "Sesi berakhir" },
+            },
             { status: 401 },
           );
           res.cookies.delete("access_token");
           res.cookies.delete("refresh_token");
           return res;
         }
-        return NextResponse.json(axiosError.response.data, { status: axiosError.response.status });
+        return NextResponse.json(axiosError.response.data, {
+          status: axiosError.response.status,
+        });
       }
     }
 
     return NextResponse.json(
-      { success: false, error: { code: "internal_error", message: "Terjadi kesalahan server" } },
+      {
+        success: false,
+        error: { code: "internal_error", message: "Terjadi kesalahan server" },
+      },
       { status: 500 },
     );
   }
@@ -67,7 +84,10 @@ export async function POST(
 
     if (!accessToken) {
       return NextResponse.json(
-        { success: false, error: { code: "unauthorized", message: "Tidak terautentikasi" } },
+        {
+          success: false,
+          error: { code: "unauthorized", message: "Tidak terautentikasi" },
+        },
         { status: 401 },
       );
     }
@@ -87,24 +107,38 @@ export async function POST(
 
     if (error && typeof error === "object" && "response" in error) {
       const axiosError = error as {
-        response?: { status: number; data: { success?: boolean; error?: { code: string; message: string } } };
+        response?: {
+          status: number;
+          data: {
+            success?: boolean;
+            error?: { code: string; message: string };
+          };
+        };
       };
       if (axiosError.response) {
         if (axiosError.response.status === 401) {
           const res = NextResponse.json(
-            { success: false, error: { code: "unauthorized", message: "Sesi berakhir" } },
+            {
+              success: false,
+              error: { code: "unauthorized", message: "Sesi berakhir" },
+            },
             { status: 401 },
           );
           res.cookies.delete("access_token");
           res.cookies.delete("refresh_token");
           return res;
         }
-        return NextResponse.json(axiosError.response.data, { status: axiosError.response.status });
+        return NextResponse.json(axiosError.response.data, {
+          status: axiosError.response.status,
+        });
       }
     }
 
     return NextResponse.json(
-      { success: false, error: { code: "internal_error", message: "Terjadi kesalahan server" } },
+      {
+        success: false,
+        error: { code: "internal_error", message: "Terjadi kesalahan server" },
+      },
       { status: 500 },
     );
   }

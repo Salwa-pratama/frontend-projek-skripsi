@@ -6,6 +6,7 @@
  * Frontend: { accessToken, refreshToken, tokenType, expiresIn }
  */
 
+import axios, { AxiosError, type AxiosInstance } from "axios";
 import { env } from "@/env";
 
 type Raw = Record<string, unknown>;
@@ -16,8 +17,48 @@ type Raw = Record<string, unknown>;
  * host tempat API Flask berjalan — pakai INTERNAL_API_URL.
  */
 export function backendBaseUrl(): string {
-  return (process.env.INTERNAL_API_URL || env.NEXT_PUBLIC_API_URL).replace(/\/$/, "");
+  return (process.env.INTERNAL_API_URL || env.NEXT_PUBLIC_API_URL).replace(
+    /\/$/,
+    "",
+  );
 }
+
+/**
+ * Axios instance khusus untuk panggilan server-side (route handlers) ke backend Flask.
+ * Menggunakan INTERNAL_API_URL sebagai baseURL agar bisa diakses dari dalam devcontainer.
+ */
+function createServerClient(): AxiosInstance {
+  const baseURL = backendBaseUrl();
+  const instance = axios.create({
+    baseURL,
+    timeout: 30_000,
+    headers: { "Content-Type": "application/json" },
+  });
+
+  if (process.env.NODE_ENV === "development") {
+    instance.interceptors.request.use((config) => {
+      console.log(
+        `🚀 [SERVER] ${config.method?.toUpperCase()} ${config.baseURL}${config.url}`,
+      );
+      return config;
+    });
+
+    instance.interceptors.response.use(
+      (response) => response,
+      (error: AxiosError) => {
+        console.error(
+          `❌ [SERVER] ${error.config?.method?.toUpperCase()} ${error.config?.url} → ${error.response?.status ?? "network error"}`,
+        );
+        return Promise.reject(error);
+      },
+    );
+  }
+
+  return instance;
+}
+
+/** Server-side axios client untuk backend Flask (route handlers). */
+export const serverApiClient = createServerClient();
 
 function unwrap(payload: unknown): Raw {
   if (payload && typeof payload === "object" && "data" in payload) {
@@ -69,7 +110,11 @@ export function normalizeUser(payload: unknown): NormalizedUser {
     role: (data.role ?? "student") as "student" | "admin",
     isActive: Boolean(data.is_active ?? data.isActive ?? true),
     createdAt: (data.created_at ?? data.createdAt ?? "") as string,
-    updatedAt: (data.updated_at ?? data.updatedAt ?? data.created_at ?? data.createdAt ?? "") as string,
+    updatedAt: (data.updated_at ??
+      data.updatedAt ??
+      data.created_at ??
+      data.createdAt ??
+      "") as string,
   };
 }
 

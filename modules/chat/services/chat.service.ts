@@ -15,30 +15,41 @@ import type {
 export const chatService = {
   /** Buat sesi chat baru */
   async createSession(input: CreateSessionInput = {}): Promise<ChatSession> {
-    const { data } = await internalClient.post<SessionEnvelope>("/chat/sessions", input);
+    const { data } = await internalClient.post<SessionEnvelope>(
+      "/chat/sessions",
+      input,
+    );
     return data.data;
   },
 
   /** Daftar sesi chat user (paginasi di backend) */
   async listSessions(): Promise<ChatSession[]> {
-    const { data } = await internalClient.get<SessionListEnvelope>("/chat/sessions");
+    const { data } =
+      await internalClient.get<SessionListEnvelope>("/chat/sessions");
     return data.data;
   },
 
   /** Ambil detail sesi chat */
   async getSession(sessionId: number): Promise<ChatSession> {
-    const { data } = await internalClient.get<SessionEnvelope>(`/chat/sessions/${sessionId}`);
+    const { data } = await internalClient.get<SessionEnvelope>(
+      `/chat/sessions/${sessionId}`,
+    );
     return data.data;
   },
 
   /** Daftar pesan dalam sesi */
   async listMessages(sessionId: number): Promise<ChatMessage[]> {
-    const { data } = await internalClient.get<MessageListEnvelope>(`/chat/sessions/${sessionId}/messages`);
+    const { data } = await internalClient.get<MessageListEnvelope>(
+      `/chat/sessions/${sessionId}/messages`,
+    );
     return data.data;
   },
 
   /** Kirim pesan ke AI, dapatkan jawaban + sumber */
-  async sendMessage(sessionId: number, input: SendMessageInput): Promise<ChatReply> {
+  async sendMessage(
+    sessionId: number,
+    input: SendMessageInput,
+  ): Promise<ChatReply> {
     const { data } = await internalClient.post<ReplyEnvelope>(
       `/chat/sessions/${sessionId}/messages`,
       input,
@@ -48,7 +59,9 @@ export const chatService = {
 };
 
 /** Helper untuk handle error response dari backend */
-export function isChatError(error: unknown): error is { success: false; error: { code: string; message: string } } {
+export function isChatError(
+  error: unknown,
+): error is { success: false; error: { code: string; message: string } } {
   return (
     typeof error === "object" &&
     error !== null &&

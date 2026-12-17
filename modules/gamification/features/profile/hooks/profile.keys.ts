@@ -1,3 +1,3 @@
 export const profileKeys = {
-  all: ['gamification', 'profile'] as const,
+  all: ["gamification", "profile"] as const,
 };

@@ -11,6 +11,7 @@ import {
 import { WorkspaceSlider } from "@/components/dashboard/workspace-slider";
 import { DashboardLayoutContext } from "@/components/dashboard/dashboard-shell";
 import { AuthGuard } from "@/components/auth/auth-guard";
+import { ChatFAB } from "@/modules/chat/components/chat-fab";
 
 const TAB_MAP: Record<string, NavTabId> = {
   "/home": "belajar",
@@ -35,6 +36,10 @@ export function HomeLayoutClient({ children }: { children: ReactNode }) {
   const routeTab = TAB_MAP[pathname];
   const isTabRoute = Boolean(routeTab);
 
+  const isFullscreenWorkspace =
+    pathname === "/home/masuk-materi" ||
+    pathname.startsWith("/home/studi-kasus/");
+
   const [prevRouteTab, setPrevRouteTab] = useState<NavTabId | null>(
     routeTab ?? null,
   );
@@ -46,11 +51,30 @@ export function HomeLayoutClient({ children }: { children: ReactNode }) {
     setActiveTab(routeTab);
   }
 
-  // Jika berada di rute workspace fullscreen (masuk-materi, studi-kasus, dsb.)
-  if (!isTabRoute || !routeTab) {
+  // Jika bukan rute tab dan bukan fullscreen workspace → tampilkan children saja
+  // (tanpa header/bottom nav, tapi tetap bisa muncul FAB)
+  if (!isTabRoute && !isFullscreenWorkspace) {
     return (
       <AuthGuard>
+        <ChatFAB />
         <>{children}</>
+      </AuthGuard>
+    );
+  }
+
+  // Fullscreen workspace (masuk-materi, studi-kasus) → render children langsung tanpa WorkspaceSlider
+  if (isFullscreenWorkspace) {
+    return (
+      <AuthGuard>
+        <DashboardLayoutContext.Provider value={true}>
+          <div className="relative flex min-h-screen flex-col bg-surface font-sans text-on-surface">
+            <AppHeader />
+            <main className="relative z-10 flex w-full flex-1 flex-col overflow-x-hidden pt-20">
+              {children}
+            </main>
+            <ChatFAB />
+          </div>
+        </DashboardLayoutContext.Provider>
       </AuthGuard>
     );
   }
@@ -79,6 +103,9 @@ export function HomeLayoutClient({ children }: { children: ReactNode }) {
               {children}
             </div>
           </main>
+
+          {/* Floating AI Chat button kanan-bawah }}
+          <ChatFAB />
 
           {/* Persistent Floating Bottom Dock dengan Kapsul Indikator Geser */}
           <AppBottomNav

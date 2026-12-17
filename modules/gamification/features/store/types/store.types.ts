@@ -3,11 +3,7 @@ export type StoreItemKind = "theme" | "accessory" | "booster";
 
 /** Effect enum for booster items. */
 export type ItemEffect =
-  | "streak_freeze"
-  | "xp_boost"
-  | "hearts_refill"
-  | "hearts_unlimited"
-  | null;
+  "streak_freeze" | "xp_boost" | "hearts_refill" | "hearts_unlimited" | null;
 
 /** Catalog item from backend `/store/catalog`. */
 export interface CatalogItemResponse {
@@ -128,7 +124,8 @@ export interface UIInventoryItem {
 }
 
 /** Category filter for shop UI. */
-export type CategoryFilter = "all" | "booster" | "theme" | "accessory" | "bundle";
+export type CategoryFilter =
+  "all" | "booster" | "theme" | "accessory" | "bundle";
 
 /** Toast notification type. */
 export type ToastType = "success" | "error" | "info";

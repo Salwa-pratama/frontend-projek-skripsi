@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { storeService } from '../../services/store.service';
-import { storeKeys } from '../store.keys';
-import { profileKeys } from '@/modules/gamification/features/profile/hooks/profile.keys';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { storeService } from "../../services/store.service";
+import { storeKeys } from "../store.keys";
+import { profileKeys } from "@/modules/gamification/features/profile/hooks/profile.keys";
 
 /**
  * Mutation use consumable booster (xp-potion, streak-freeze, refill-hearts, infinite-hearts).
@@ -18,7 +18,7 @@ export function useUseItem() {
       queryClient.invalidateQueries({ queryKey: storeKeys.catalog() });
       queryClient.invalidateQueries({ queryKey: storeKeys.inventory() });
       queryClient.invalidateQueries({ queryKey: profileKeys.all });
-      queryClient.invalidateQueries({ queryKey: ['gamification', 'hearts'] });
+      queryClient.invalidateQueries({ queryKey: ["gamification", "hearts"] });
     },
   });
 }

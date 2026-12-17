@@ -530,27 +530,11 @@
         },
         {
           "type": "table",
-          "head": [
-            "Operasi",
-            "Hasil",
-            "Catatan"
-          ],
+          "head": ["Operasi", "Hasil", "Catatan"],
           "rows": [
-            [
-              "`x or y`",
-              "jika x benar, maka x, selain itu y",
-              "(1)"
-            ],
-            [
-              "`x and y`",
-              "jika x salah, maka x, selain itu y",
-              "(2)"
-            ],
-            [
-              "`not x`",
-              "jika x salah, maka True, selain itu False",
-              "(3)"
-            ]
+            ["`x or y`", "jika x benar, maka x, selain itu y", "(1)"],
+            ["`x and y`", "jika x salah, maka x, selain itu y", "(2)"],
+            ["`not x`", "jika x salah, maka True, selain itu False", "(3)"]
           ],
           "id": "boolean-operations-and-or-not.1"
         },
@@ -612,43 +596,16 @@
         },
         {
           "type": "table",
-          "head": [
-            "Operasi",
-            "Makna"
-          ],
+          "head": ["Operasi", "Makna"],
           "rows": [
-            [
-              "`<`",
-              "lebih kecil dari (ketat)"
-            ],
-            [
-              "`<=`",
-              "lebih kecil dari atau sama dengan"
-            ],
-            [
-              "`>`",
-              "lebih besar dari (ketat)"
-            ],
-            [
-              "`>=`",
-              "lebih besar dari atau sama dengan"
-            ],
-            [
-              "`==`",
-              "sama dengan"
-            ],
-            [
-              "`!=`",
-              "tidak sama dengan"
-            ],
-            [
-              "`is`",
-              "identitas objek"
-            ],
-            [
-              "`is not`",
-              "negasi identitas objek"
-            ]
+            ["`<`", "lebih kecil dari (ketat)"],
+            ["`<=`", "lebih kecil dari atau sama dengan"],
+            ["`>`", "lebih besar dari (ketat)"],
+            ["`>=`", "lebih besar dari atau sama dengan"],
+            ["`==`", "sama dengan"],
+            ["`!=`", "tidak sama dengan"],
+            ["`is`", "identitas objek"],
+            ["`is not`", "negasi identitas objek"]
           ],
           "id": "comparisons.2"
         },
@@ -717,73 +674,18 @@
         },
         {
           "type": "table",
-          "head": [
-            "Operasi",
-            "Hasil",
-            "Catatan",
-            "Dokumentasi lengkap"
-          ],
+          "head": ["Operasi", "Hasil", "Catatan", "Dokumentasi lengkap"],
           "rows": [
-            [
-              "`x + y`",
-              "jumlah x dan y",
-              "",
-              ""
-            ],
-            [
-              "`x - y`",
-              "selisih x dan y",
-              "",
-              ""
-            ],
-            [
-              "`x * y`",
-              "hasil kali x dan y",
-              "",
-              ""
-            ],
-            [
-              "`x / y`",
-              "hasil bagi x dan y",
-              "",
-              ""
-            ],
-            [
-              "`x // y`",
-              "hasil bagi yang di-floor dari x dan y",
-              "(1)(2)",
-              ""
-            ],
-            [
-              "`x % y`",
-              "sisa bagi x / y",
-              "(2)",
-              ""
-            ],
-            [
-              "`-x`",
-              "x dinegasikan",
-              "",
-              ""
-            ],
-            [
-              "`+x`",
-              "x tidak berubah",
-              "",
-              ""
-            ],
-            [
-              "`abs(x)`",
-              "nilai absolut atau magnitudo x",
-              "",
-              "`abs()`"
-            ],
-            [
-              "`int(x)`",
-              "x dikonversi ke bilangan bulat",
-              "(3)(6)",
-              "`int()`"
-            ],
+            ["`x + y`", "jumlah x dan y", "", ""],
+            ["`x - y`", "selisih x dan y", "", ""],
+            ["`x * y`", "hasil kali x dan y", "", ""],
+            ["`x / y`", "hasil bagi x dan y", "", ""],
+            ["`x // y`", "hasil bagi yang di-floor dari x dan y", "(1)(2)", ""],
+            ["`x % y`", "sisa bagi x / y", "(2)", ""],
+            ["`-x`", "x dinegasikan", "", ""],
+            ["`+x`", "x tidak berubah", "", ""],
+            ["`abs(x)`", "nilai absolut atau magnitudo x", "", "`abs()`"],
+            ["`int(x)`", "x dikonversi ke bilangan bulat", "(3)(6)", "`int()`"],
             [
               "`float(x)`",
               "x dikonversi ke floating point",
@@ -796,30 +698,10 @@
               "(6)",
               "`complex()`"
             ],
-            [
-              "`c.conjugate()`",
-              "konjugat dari bilangan kompleks c",
-              "",
-              ""
-            ],
-            [
-              "`divmod(x, y)`",
-              "pasangan (x // y, x % y)",
-              "(2)",
-              "`divmod()`"
-            ],
-            [
-              "`pow(x, y)`",
-              "x pangkat y",
-              "(5)",
-              "`pow()`"
-            ],
-            [
-              "`x ** y`",
-              "x pangkat y",
-              "(5)",
-              ""
-            ]
+            ["`c.conjugate()`", "konjugat dari bilangan kompleks c", "", ""],
+            ["`divmod(x, y)`", "pasangan (x // y, x % y)", "(2)", "`divmod()`"],
+            ["`pow(x, y)`", "x pangkat y", "(5)", "`pow()`"],
+            ["`x ** y`", "x pangkat y", "(5)", ""]
           ],
           "id": "numeric-types-int-float-complex.5"
         },
@@ -889,27 +771,15 @@
         },
         {
           "type": "table",
-          "head": [
-            "Operasi",
-            "Hasil"
-          ],
+          "head": ["Operasi", "Hasil"],
           "rows": [
-            [
-              "`math.trunc(x)`",
-              "x dipotong menjadi Integral"
-            ],
+            ["`math.trunc(x)`", "x dipotong menjadi Integral"],
             [
               "`round(x[, n])`",
               "x dibulatkan ke n digit, pembulatan setengah ke genap. Jika n dihilangkan, nilainya bawaan 0."
             ],
-            [
-              "`math.floor(x)`",
-              "Integral terbesar <= x"
-            ],
-            [
-              "`math.ceil(x)`",
-              "Integral terkecil >= x"
-            ]
+            ["`math.floor(x)`", "Integral terbesar <= x"],
+            ["`math.ceil(x)`", "Integral terkecil >= x"]
           ],
           "id": "numeric-types-int-float-complex.9"
         },

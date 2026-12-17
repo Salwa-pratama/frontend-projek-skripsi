@@ -80,7 +80,8 @@ export function SectionLessonView({
         if (data?.error?.code === "no_hearts") {
           setResult({
             stdout: "",
-            stderr: "Nyawa habis! Beli isi ulang nyawa di Toko untuk melanjutkan.",
+            stderr:
+              "Nyawa habis! Beli isi ulang nyawa di Toko untuk melanjutkan.",
             isError: true,
             duration: elapsed,
             isChallengePassed: false,
@@ -206,11 +207,11 @@ export function SectionLessonView({
                 </Link>
               ) : (
                 <Link
-                  href="/home"
+                  href={`/pelajaran-selesai/${chapterSlug}/${sectionId}`}
                   className="flex items-center justify-center gap-1 rounded-xl bg-primary px-3 py-2 font-sans text-xs font-bold uppercase tracking-wider text-on-primary shadow-tactile transition-all hover:brightness-110 active:translate-y-0.5 active:shadow-none"
                 >
                   <Icon name="check" className="text-[15px]" />
-                  Selesai & kembali ke peta
+                  Selesai & lihat ringkasan
                 </Link>
               )}
             </div>

@@ -37,7 +37,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
           // Sinkronisasi awal dari localStorage memang butuh setState setelah mount.
           // eslint-disable-next-line react-hooks/set-state-in-effect
           setCompleted(
-            new Set(parsed.filter((value): value is string => typeof value === "string")),
+            new Set(
+              parsed.filter(
+                (value): value is string => typeof value === "string",
+              ),
+            ),
           );
         }
       }
@@ -81,7 +85,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     [completed, ready, toggle],
   );
 
-  return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
+  return (
+    <ProgressContext.Provider value={value}>
+      {children}
+    </ProgressContext.Provider>
+  );
 }
 
 export function useProgress(): ProgressContextValue {

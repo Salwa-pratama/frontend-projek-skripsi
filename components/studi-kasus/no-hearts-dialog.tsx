@@ -30,7 +30,7 @@ export function NoHeartsDialog({
 
   // Local countdown state that ticks down
   const [countdown, setCountdown] = useState(
-    regenTimerSeconds ?? REGEN_INTERVAL_SECONDS
+    regenTimerSeconds ?? REGEN_INTERVAL_SECONDS,
   );
 
   // Countdown timer - decrements every second
@@ -101,14 +101,17 @@ export function NoHeartsDialog({
         </div>
 
         {/* Title */}
-        <h2 id="no-hearts-title" className="text-center font-sans text-headline-md font-bold text-on-surface">
+        <h2
+          id="no-hearts-title"
+          className="text-center font-sans text-headline-md font-bold text-on-surface"
+        >
           Nyawa Habis!
         </h2>
 
         {/* Message */}
         <p className="mt-2 text-center font-sans text-body-md text-on-surface-variant">
-          Kamu tidak memiliki nyawa tersisa untuk mencoba latihan ini.
-          Nyawa berkurang 1 setiap kali misi gagal dieksekusi.
+          Kamu tidak memiliki nyawa tersisa untuk mencoba latihan ini. Nyawa
+          berkurang 1 setiap kali misi gagal dieksekusi.
         </p>
 
         {/* Regen Timer */}
@@ -164,9 +167,13 @@ export function NoHeartsDialog({
         <div className="mt-4 rounded-xl bg-surface-container-low p-3 text-center">
           <p className="font-sans text-body-sm text-on-surface-variant">
             Di Toko tersedia:{" "}
-            <span className="font-bold text-secondary">Isi Penuh Nyawa (5/5)</span>{" "}
+            <span className="font-bold text-secondary">
+              Isi Penuh Nyawa (5/5)
+            </span>{" "}
             &amp;{" "}
-            <span className="font-bold text-primary">Nyawa Tak Terbatas (60 menit)</span>
+            <span className="font-bold text-primary">
+              Nyawa Tak Terbatas (60 menit)
+            </span>
           </p>
         </div>
       </div>

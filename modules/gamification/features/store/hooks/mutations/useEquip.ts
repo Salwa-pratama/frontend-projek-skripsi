@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { storeService } from '../../services/store.service';
-import { storeKeys } from '../store.keys';
-import { profileKeys } from '@/modules/gamification/features/profile/hooks/profile.keys';
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { storeService } from "../../services/store.service";
+import { storeKeys } from "../store.keys";
+import { profileKeys } from "@/modules/gamification/features/profile/hooks/profile.keys";
 
 /**
  * Mutation equip item (theme/accessory).
